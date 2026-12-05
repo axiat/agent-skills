@@ -1,0 +1,12 @@
+# Caches / build artifacts
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.DS_Store
+
+# Local environment / secrets (placeholders template is allowed)
+.env
+.env.local
+.env.*.local
+!.env.example

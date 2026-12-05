@@ -1,0 +1,1 @@
+- [正式陈述风格默认适用](formal-declarative-writing-default.md) — 半正式、正式及语体不确定时，默认采用完整、明确、克制的书面陈述风格。

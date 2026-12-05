@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <g id="bg-base">
+    <rect x="0" y="0" width="1280" height="720" fill="#FFFFFF"/>
+    <polygon points="0,0 430,0 0,180" fill="#F2F4F7"/>
+    <polygon points="1280,720 1280,600 900,720" fill="#F2F4F7"/>
+    <rect x="0" y="205" width="1280" height="390" fill="#025196"/>
+  </g>
+  <g id="logo-area">
+    <image href="buaa_logo_horizontal.png" x="930" y="34" width="310" height="58" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="logo-emblem">
+    <image href="buaa_emblem.png" x="568" y="122" width="144" height="144" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+  <g id="title-block">
+    <text x="640" y="332" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="52" font-weight="bold" fill="#FFFFFF">{{TITLE}}</text>
+    <text x="640" y="398" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="52" font-weight="bold" fill="#FFFFFF">{{SUBTITLE}}</text>
+  </g>
+  <g id="work-author-block">
+    <text x="640" y="448" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="22" fill="#FFFFFF">论文作者：{{WORK_AUTHORS}}<tspan>；通讯作者：{{CORRESPONDING_AUTHORS}}</tspan></text>
+    <text x="640" y="482" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="22" fill="#FFFFFF">作者单位：{{AUTHOR_AFFILIATIONS}}</text>
+  </g>
+  <g id="author-block">
+    <text x="640" y="538" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="28" fill="#FFFFFF">汇报人：{{AUTHOR}}</text>
+    <text x="640" y="576" text-anchor="middle" font-family="'Microsoft YaHei', 'PingFang SC', Arial" font-size="28" fill="#FFFFFF">{{DATE}}</text>
+  </g>
+</svg>
