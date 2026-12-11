@@ -497,10 +497,12 @@ The script renders PNGs into `images/`, trying `codecogs`, `quicklatex`, `mathpa
 | Option | Approach | Suitable Scenarios |
 |--------|----------|-------------------|
 | **A** | No images | Data reports, process documentation |
-| **B** | User-provided | Has existing image assets |
+| **B** | User-provided / source crops | Has existing image assets, or the source contains figures, tables, or diagrams the slides will show (mandatory for those figures) |
 | **C** | AI-generated | Custom illustrations, backgrounds needed |
 | **D** | Web-sourced | Real-world reference imagery, editorial support, stock-style needs (no API key required for default providers) |
 | **E** | Placeholders | Images to be added later |
+
+> 🔒 **Source-figure priority applies before choosing A–E** (SKILL.md §Source-Figure Priority). Any figure, table, chart, or architecture diagram that exists in the source is cropped from the original and listed as a `user` row (`Reference: source crop — <file> p.<N> <Fig./Table id>`, `| no-crop` in `spec_lock.md`). Options C and D, and native SVG diagrams, cover only content with no source figure, or the documented redraw exceptions.
 
 > 🚧 **GATE — know your resources before recommending.** `images/` is a live working folder (source-extracted pictures, user drops, later replacements), so its facts are **re-derived on use, never trusted from a stale store**. Before recommending image usage, if `images/` is non-empty, regenerate the inventory from whatever is currently in it, then read it back:
 >

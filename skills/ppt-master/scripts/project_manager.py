@@ -49,6 +49,7 @@ TEXT_SOURCE_SUFFIXES = {".md", ".markdown", ".txt"}
 TABLE_TEXT_SUFFIXES = {".csv", ".tsv"}
 PDF_SUFFIXES = {".pdf"}
 PRESENTATION_SUFFIXES = {".pptx", ".pptm", ".ppsx", ".ppsm", ".potx", ".potm"}
+LEGACY_PPT_SUFFIXES = {".ppt"}
 EXCEL_SUFFIXES = {".xlsx", ".xlsm"}
 LEGACY_EXCEL_SUFFIXES = {".xls"}
 DOC_SUFFIXES = {
@@ -743,15 +744,21 @@ class ProjectManager:
                     self._propagate_companion_image_assets(markdown_path, project_dir)
                 except Exception as exc:  # pragma: no cover - summary path
                     summary["skipped"].append(f"{item}: PDF conversion failed ({exc})")
-            elif suffix in PRESENTATION_SUFFIXES:
+            elif suffix in PRESENTATION_SUFFIXES or suffix in LEGACY_PPT_SUFFIXES:
                 canonical_markdown_path = sources_dir / f"{archived_path.stem}.md"
-                try:
-                    intake_dir = self._import_pptx_intake(archived_path, project_dir)
-                    intake_str = str(intake_dir)
-                    if intake_str not in summary["analysis"]:
-                        summary["analysis"].append(intake_str)
-                except Exception as exc:  # pragma: no cover - summary path
-                    summary["notes"].append(f"{item}: PPTX intake analysis failed ({exc})")
+                if suffix in PRESENTATION_SUFFIXES:
+                    try:
+                        intake_dir = self._import_pptx_intake(archived_path, project_dir)
+                        intake_str = str(intake_dir)
+                        if intake_str not in summary["analysis"]:
+                            summary["analysis"].append(intake_str)
+                    except Exception as exc:  # pragma: no cover - summary path
+                        summary["notes"].append(f"{item}: PPTX intake analysis failed ({exc})")
+                else:
+                    summary["notes"].append(
+                        f"{item}: legacy .ppt slide text and speaker notes extracted directly via OLE2; "
+                        "OOXML slide-library intake skipped"
+                    )
                 if archived_path.stem in explicit_markdown_stems:
                     summary["notes"].append(
                         f"{item}: skipped presentation auto-conversion because a same-stem Markdown source was provided"

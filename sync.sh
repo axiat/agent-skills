@@ -83,6 +83,14 @@ scrub "$DST/skills/academic-report-style/SKILL.md" "s|${HOME}/|~/|g"
 scrub "$DST/skills/academic-report-style/references/language.md" "s|${HOME}/|~/|g"
 
 scrub "$DST/skills/ppt-master/workflows/expert-presentation.md" "s|${HOME}/|~/|g"
+
+# Generic pass: local absolute home paths in any synced skill text file become ~/.
+# Only files that contain the path are rewritten (scrub's temp-file swap would otherwise reset modes).
+for s in "${SKILLS[@]}"; do
+  [ -d "$DST/skills/$s" ] || continue
+  { grep -rlF --include='*.md' --include='*.txt' --include='*.json' "${HOME}/" "$DST/skills/$s" 2>/dev/null || true; } |
+    while IFS= read -r f; do scrub "$f" "s|${HOME}/|~/|g"; done
+done
 scrub "$DST/skills/ppt-master/SKILL.md" \
   's|whose subject is explicitly the current user or [^,]+,|whose subject is explicitly the current user (matching `local-personal-profile.md`),|'
 scrub "$DST/skills/ppt-master/workflows/personal-presentation.md" \

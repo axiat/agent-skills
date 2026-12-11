@@ -59,7 +59,7 @@ external system. Distinguish an unreported validation from a missing capability.
 ### 2.1 Title
 
 Name the research object and, when useful, the analytical angle or main relationship. Avoid slogans, oversized claims, and titles that
-promise more than the evidence delivers.
+promise more than the evidence delivers. Avoid uncommon abbreviations, acronyms, codes, and formulas in titles (GB/T 7713.2—2022).
 
 ### 2.2 Abstract
 
@@ -73,6 +73,11 @@ Include only the information needed to understand the work independently:
 
 Do not add background that is not used later or generic significance statements; follow the assignment or venue convention on whether
 citations may appear in the abstract.
+
+The abstract is independent and self-explanatory (GB/T 7713.2—2022): a reader understands it without the body. It uses no
+non-common symbols or terms; an unavoidable non-common term or abbreviation is explained at its first occurrence in the abstract
+(`language.md` §3.2a tier 3). It carries no equation, figure, or table numbers. GB/T 7713.2—2022 also excludes reference numbers;
+apply that default unless the assignment or venue convention explicitly allows citations in the abstract.
 
 ### 2.3 Keywords
 

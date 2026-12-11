@@ -168,10 +168,30 @@ bullets, or headings look symmetrical. Semantic precision and intelligibility ou
 
 When coordinating two items before a shared head noun (`A 和 B + 中心语`), verify that `A + 中心语` and `B + 中心语` are each idiomatic on their own. If `A` is a physical substance or object whose failure or action requires its own event noun, retain `A`'s event noun rather than truncating it into the shared head (for example, write “刹车油泄漏和充电故障”, not “刹车油和充电故障”), and retain required noun heads rather than truncating modifiers or verbs into bare objects (for example, “传感器标定与滤波技术” after “学习”, or “参考公开招聘信息” rather than “参考公开招聘”).
 
-### 2.7 Long sentences
+### 2.7 Long sentences (soft preference, lowest priority)
 
-Split a sentence when it contains multiple independent claims, a hidden subject change, several nested conditions, or more than one
-causal step. Do not split a compact mechanism merely to make sentences short.
+Sentence length is a soft readability preference. It ranks below meaning, grammatical completeness, every hard rule in this file,
+and in particular below the ban on compressed coinages (§3.1) and the term-introduction rules (§3.2a). When shortening a sentence
+would conflict with any of them, keep the longer sentence.
+
+- **When to split**: the sentence contains multiple independent claims, a hidden subject change, several nested conditions, more than
+  one causal step, or a semicolon chain of independent propositions, and each resulting sentence stays clear and unambiguous. Keep a
+  compact mechanism in one sentence; splitting it only to reduce length loses the relation between its parts.
+- **Allowed shortening operations (only these two)**:
+  1. split at a clear logical joint and restore in the new sentence the subject, condition, or referent it needs (for example, open the
+     second sentence with “该设定下……” so the premise of the first sentence still governs it);
+  2. delete a qualifier that the context already establishes or that repeats within the sentence (`未裁剪的完整通信图` →
+     `完整通信图`; a condition the reader assumes by default, or one stated in the preceding sentence, need not be restated; a phrase
+     repeated across three parallel items can be stated once in the lead sentence).
+- **Compression is not a shortening operation**: shortening never introduces a new coinage, abbreviation, or literal calque of an
+  English term, never drops a required noun head or verb (§2.6), never stacks verb phrases with `、`, and never replaces a defined
+  descriptive phrase with an undefined short label. If compression is the only way to shorten a sentence, keep it long.
+- **Restraint**: when most sentences are already readable, target only sentences of roughly five or more clauses; leave sentences of
+  one to three clauses unchanged. Parallel definitions carrying explicit enumerators (`（1）……（2）……`) may stay in one sentence. If a
+  split makes the meaning harder to follow, keep the original sentence.
+- **Severity**: a long written sentence is at most `建议`. A coinage, calque, or dropped noun head introduced while shortening is
+  `需修`. The spoken-script rules in §1.6 (splitting long pre-nominal modifiers for listeners) keep their own severity, and their
+  fixes follow the same two shortening operations.
 
 ### 2.8 Surface accuracy (typos, missing characters, and truncated words)
 
@@ -196,6 +216,7 @@ Examples:
   - 例：「跨外形粗搬运」→「搬运不同外形的样件」；
   - 例：「热测」「精停」「测后」「翅片几何」「留档剔除」→ 分别展开为「散热测试」「精确停靠」「测试后」「散热样件外形」「保留原始记录并排除在比较之外」。
   - 判定标准：如果一个二至四字压缩词或四字短语既不是标准中文词，也不是该学科文献中稳定通用的固定术语，而是写作时临时拼凑出来的压缩标签，一律判定为严重违反（`需修`）并展开重写。
+  - 适用范围：为缩短句长（§2.7）、追求对称或节省版面而产生的压缩同样适用本条；英文术语的字面直译压缩并拟人化的造词（例如把 homogeneous agents 写成未经界定的「同质成员」）也属于本条，按 §3.2a 的三档方式处理。本条优先级高于 §2.7 的句长偏好：二者冲突时保留较长但不含压缩词的表达。
 
 Label a component by its actual role: 运行框架、系统软件、计算硬件、通信协议、决策模块. Do not repeat a vendor or project prefix already
 carried by the heading unless needed for disambiguation.
@@ -222,7 +243,47 @@ Match lexical specificity to the target audience's discipline (identified in the
 Translate from the source's meaning and context, not from isolated word frequency. Preserve distinctions such as evaluation versus
 performance, capability versus reported demonstration, framework versus operating system, and latency versus throughput.
 
-Keep an established English term or abbreviation when it is clearer to the intended audience in written reports or on slide canvases. At first use, provide a Chinese explanation or expansion when the audience may not know it; afterwards keep one form. For spoken scripts and speaker notes, apply the two-step calibration in §1.6: leave secondary stack/format/protocol tokens (`TensorRT / ONNX`, `ELF`, `RSP`, `JsonLogic`) on the slide canvas while stating the capability functionally in speech; for concepts actually spoken, expand workflow shorthand (`CI` → `持续集成平台`) and retain foundational CS/systems/robotics identifiers (`DAG`, `gdb-stub`, `IMU/GNSS`, `RISC-V`, `ARM`) alongside established venue/platform proper names (`IJCAI`), optionally paired with a short category noun (`DAG 数据结构`).
+Keep an established English term or abbreviation when it is clearer to the intended audience in written reports or on slide canvases. At first use, provide a Chinese explanation or expansion in the §3.2a format when the term is not common knowledge in the audience's field; afterwards keep one form. For spoken scripts and speaker notes, apply the two-step calibration in §1.6: leave secondary stack/format/protocol tokens (`TensorRT / ONNX`, `ELF`, `RSP`, `JsonLogic`) on the slide canvas while stating the capability functionally in speech; for concepts actually spoken, expand workflow shorthand (`CI` → `持续集成平台`) and retain foundational CS/systems/robotics identifiers (`DAG`, `gdb-stub`, `IMU/GNSS`, `RISC-V`, `ARM`) alongside established venue/platform proper names (`IJCAI`), optionally paired with a short category noun (`DAG 数据结构`).
+
+### 3.2a English technical concepts entering Chinese prose (three tiers)
+
+Aligned with GB/T 7713.2—2022《学术论文编写规则》 and common Chinese graduate-thesis conventions: scientific and technical terms
+follow the standard names published by the 全国科学技术名词审定委员会 (searchable at 术语在线) or, where none is published, the name
+widely used in the field's Chinese literature; a term stays consistent throughout the document; a non-common foreign term or
+abbreviation is annotated with its original form and explained at first occurrence; the abstract, titles, and figure/table captions
+are self-explanatory. Handle each English concept by one of three tiers.
+
+1. **Ordinary technical objects: use the field's standard everyday Chinese word, without personification or coinage.** Translate
+   `agents` as “智能体”, `peer agents` as “其他智能体” or “相邻节点” (match the source's graph or protocol meaning), and
+   `minority response` as “少数智能体生成的候选答案”. Name the actual technical entity (智能体、模型、节点、样本、候选答案); social or
+   human nouns applied to agents, models, or their outputs, such as “成员”“同伴”“其余 $n-1$ 人”“少数派”“团队”“点名”, are
+   personification and count as `需修`, unless the source itself defines that metaphor as a term.
+2. **Core foreign terms reused later: anchor them at first occurrence in the body as `**中文术语**（English Term，缩写，即……）`.** This
+   tier covers terms with no accepted unique Chinese translation, terms whose literal translation is not self-explanatory, and
+   standard terms from another discipline that the target audience may not know (for example “鞅” for a computer-science audience).
+   Bold only the
+   Chinese term; inside full-width parentheses give the English original (with its common abbreviation, if any), then a half-sentence
+   operational definition introduced by “，即……”. Afterwards reuse the same Chinese term in plain text without repeating the
+   parentheses or bold. Examples:
+   - **同质智能体**（Homogeneous Agents，即各节点共享同一基础模型与相同提示词配置的智能体，对应 $\pi_i=\pi_0$）
+   - **异质智能体**（Heterogeneous Agents，即采用不同基础模型、不同角色提示词或经参数训练分化出独立策略 $\pi_i$ 的智能体）
+   - **鞅**（Martingale，即给定当前历史信息时，下一轮正确信念概率的条件期望恒等于当前轮信念概率的随机过程）
+   - **多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）
+   A non-common abbreviation used later follows the same anchor (`**多智能体辩论**（Multi-Agent Debate，MAD，即……）`) and is then
+   used in one fixed form. Abbreviations that are common knowledge in the field (for example GPU, CPU) need no anchor. Bold is the
+   anchor mark in formats that support it (Markdown, Word, LaTeX `\textbf`); in plain-text targets keep the parenthesized form only.
+   Use the anchor for core terms the argument relies on repeatedly; a term mentioned once is better written as a plain description.
+3. **Abstract, titles, and figure/table captions: self-explanatory on their own.** Readers often scan these first, so they carry no
+   bare non-common abbreviation or rare term. In the abstract, write plain descriptions (“各智能体”“少数智能体”); if a non-common
+   term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, because the
+   abstract is read independently of the body. Captions state the meaning directly (for example, 图 2.1 的图题写“五个共享同一模型与
+   提示词的同质智能体”). Titles avoid uncommon abbreviations, acronyms, codes, and formulas. The formal bold + English + definition
+   anchor belongs at the first definition in the body, not in the abstract, titles, or captions.
+
+Channel-specific use: slide canvases may use the parenthesized English (`同质智能体（Homogeneous Agents）`) with the definition in a
+short label or the speaker notes, without bold anchors; speaker notes and spoken scripts state the Chinese meaning in speech and
+omit the parenthesized English (§1.6). A calque that is neither a standard term nor anchored at first use is an ad-hoc compression
+under §3.1 (`需修`).
 
 ### 3.3 One concept, one name
 
@@ -244,8 +305,8 @@ the difference instead of merging their names.
 
 ### 3.4 Terms are defined before reliance
 
-As general academic-writing guidance (not a rigid rule from the upstream style sources), define an unfamiliar term's role and context
-before relying on it in later analysis.
+Define an unfamiliar term's role and context at or before its first use, before later analysis relies on it (GB/T 7713.2—2022 requires
+non-common terms and abbreviations to be explained at first occurrence; §3.2a gives the format).
 
 Avoid introducing non-standard acronyms that are rarely reused. Retain source terminology unless a local terminology list says
 otherwise.
@@ -383,6 +444,9 @@ when the content does not require them.
 - Titles and section headings name the subject or claim category without narrating the document. Restrict “从 A 到 B” titles to a single entity progressing along one continuum (e.g., coarse to fine, simulation to hardware); never pair an input and an output or two distinct objects into a decorative “从 A 到 B” title (e.g., “从获准程序到可信记录”). Name the core object directly as a noun phrase.
 - Figure captions identify what the figure shows and any condition needed to read it. Prefer a concise noun phrase; do not merely
   retell visible layout, and on slides do not retell the process already shown in the figure.
+- Figures, tables, and their captions in written reports are self-explanatory when read apart from the body (GB/T 7713.2—2022): no bare
+  non-common abbreviation or undefined term in a caption, table title, axis label, or legend (§3.2a tier 3). Quantity–unit labels on
+  axes and table columns use the form `量的名称或符号/单位符号`.
 - Table headers name dimensions precisely and avoid repeating the same filler word across adjacent columns.
 - Bullets in analytical prose are complete statements when they describe mechanism, evidence, or consequence.
 - Labels and noun-phrase titles remain concise; full sentences are reserved for content that asserts a relation or result.
@@ -393,7 +457,8 @@ when the content does not require them.
 1. Subjects, predicates, objects, pronouns, and modifier scopes are clear; no dangling opening clause, meta-subject switch, typo, missing character, or truncated word remains.
 2. No hidden subject switch or misaligned comparison remains.
 3. Terms have ordinary, source-faithful meanings, one canonical form without same-word different-sense collisions, audience-appropriate specificity (no unnecessary out-of-domain jargon or context-free internal terms such as “三阶段”“四方链路”“自愈”), and aligned label-to-body logic.
-4. Zero AI-coined compressed four-character compounds or unnatural ad-hoc 2–4 character compressions remain (`需修`).
+4. Zero AI-coined compressed four-character compounds, unnatural ad-hoc 2–4 character compressions, or undefined/personified calques of English terms remain (`需修`), including any introduced while shortening sentences; English concepts follow the three tiers of §3.2a (standard everyday term, first-use bold anchor `**中文术语**（English Term，缩写，即……）` for reused core terms, self-explanatory abstract/titles/captions).
+4a. Sentence length is handled as a soft preference (§2.7): only clean splits and deletion of default or repeated qualifiers; long sentences that cannot be shortened without compression or ambiguity stay long.
 5. Technical verbs describe actual operations; spoken scripts and speaker notes pass a read-aloud check in natural spoken Chinese distinct from slide shorthand and follow all §1.6 and §2.6 rules (canvas-vs-spoken division preserving sole/primary quantitative results and formal resource phrasing, audience-calibrated abbreviations without patronizing glosses, shared-head collocations and required noun heads, valid clause subjects across distinct test stages, substantive transitions or macro-section signposts without cold cuts, prospective markers on future plans, sentence-per-line rehearsal `.md` vs. pure-prose embedded notes, and bidirectional companion-file checks).
 6. Causal connectives (`因此`/`所以`/`从而`/`因而`/`由此可见`) satisfy premise-conclusion scope coverage; all connectives encode real relations.
 7. Core substance leads each section/page according to its page-type skeleton (§1.6, §5.4), and each slide stays focused on its single topic without peripheral checks, long entity/component lists, low-level tooling details, uncontextualized fault triggers, or field/ID inventories.

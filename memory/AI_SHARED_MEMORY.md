@@ -47,7 +47,7 @@ Formal declarative register (**high priority**, default for all semi-formal and 
 - Contrast in academic frames: "而我们关注…", "多为…，而非…", "但均基于…，尚未…". No personified antithesis.
 - Verbs are technical terms (部署、注入、编码、分割、融合、推测), not colloquial ones (挂在…上、压成、抠出、扫一圈、猜、喂给).
 - Slides carry no spoken-performance or navigation instructions (看三条证据、记住这个结构、这个数先记下), and no meta-navigation badges about the talk itself (【本次重点】、【思考落点】、本次不讲). Such pointers belong in speaker notes at most.
-- Speaker notes (讲稿) are formal spoken prose about the subject: what it is → one representative example (naming the figure only while citing it) → its core value. No walkthrough of the slide (“第一行是…”“标红部分…”), no inventories, no source line.
+- Speaker notes and spoken scripts (讲稿 / 口述稿) follow `~/.agents/skills/academic-report-style/references/language.md` §1.6 (and §3 for self-explaining slide content): natural, speakable Chinese prose with substantive cross-slide transitions, page-type skeletons (e.g., overall objective → concrete actions → genuine difficulty for project/experience slides), expanded Chinese terms for unfamiliar English abbreviations, concrete factual descriptions over evaluative labels (e.g., naming the venue and topic rather than “顶会”), accurate work-share phrasing, and no slide walkthrough (“第一行是…”“标红部分…”), inventories, or source line.
 - Audience-facing material never cites the author's local repo, file paths, or personal notes as sources (本仓库调研、见 research/….md) — the audience cannot resolve them. Cite the primary source (paper + section/table) or omit.
 
 For templates and workflows:

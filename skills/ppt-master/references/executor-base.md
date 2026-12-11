@@ -347,6 +347,8 @@ Handle images by their status in the Design Spec's Image Resource List. Status e
 
 **Formula images**: rows with `Acquire Via: formula` or `Type: Latex Formula` MUST be treated as no-crop even if a legacy `spec_lock.md` forgot the flag. Use the dimensions from `design_spec.md §VIII`, `analysis/image_analysis.csv`, or `images/formula_manifest.json`; do not normalize all formulas to one height unless the spec explicitly states that layout choice.
 
+**Source crops**: rows whose `Reference` begins with `source crop` are original figures cropped from the source (SKILL.md §Source-Figure Priority). Place the image with `preserveAspectRatio="xMidYMid meet"`; never rebuild the same figure from SVG shapes, text, or a chart template beside or instead of it. Emphasis uses native overlays (box, arrow, scrim) on top of the image. If a page needs a source figure that is missing from `images/`, surface it rather than drawing a substitute.
+
 ### 6.1 Inline Attribution for Sourced Images (web path)
 
 Whenever the slide uses an image with `Status: Sourced`, look up the corresponding entry in `project/images/image_sources.json` and act on `license_tier`:
@@ -384,7 +386,7 @@ After all SVG pages are finalized, enter Logic Construction Phase and write the 
 
 **Pure spoken narration**: notes are read aloud verbatim by `notes_to_audio.py` (TTS). Write only what should be spoken. No visible markers, no labeled meta-lines, no enumerated key-point lists, no duration annotations — anything you write outside the heading will be vocalized.
 
-**Per-page structure**: `# <number>_<page_title>` heading (the `#` heading line is the only thing stripped before TTS), pages separated by `---`. Body is 2–5 natural sentences carrying the page's core message. Page-to-page transitions live inside the opening sentence as natural prose ("接下来……" / "Having framed X, let's turn to Y") — no bracketed `[过渡]` / `[Transition]` tags.
+**Per-page structure**: `# <number>_<page_title>` heading (the `#` heading line is the only thing stripped before TTS), pages separated by `---`. Body is 2–5 natural sentences carrying the page's core message. Page-to-page transitions live inside the opening sentence as natural substantive prose ("在行业增速放缓的背景下……" / "Having framed X, let's turn to Y") — no bracketed `[过渡]` / `[Transition]` tags. For Chinese decks, follow [`~/.agents/skills/academic-report-style/references/language.md`](~/.agents/skills/academic-report-style/references/language.md) §1.6 and §3 for spoken register, canvas-vs-spoken detail division, page-type skeletons, substantive transitions, audience-calibrated abbreviation handling, and self-explaining rules.
 
 **Concrete examples** — same shape applies to any language; just write naturally in that language.
 
@@ -393,7 +395,7 @@ After all SVG pages are finalized, enter Logic Construction Phase and write the 
 ```
 # 02_市场格局
 
-在明确了行业背景之后，我们来看具体的市场格局。当前线上零售集中度持续上升，前三大平台合计份额已经达到百分之六十八，腰部玩家正在被快速挤压，留给新进入者的窗口期不超过十八个月。这意味着我们的策略必须聚焦，而不是铺开。
+在行业增速放缓的背景下，线上零售的市场格局正在加速向头部集中。当前排名前三的平台合计份额已经达到百分之六十八，中等规模平台的空间持续收窄，留给新进入者的窗口期不超过十八个月。受限于这一窗口期，后续业务投入需要集中到核心方向上。
 ```
 
 英文 deck：

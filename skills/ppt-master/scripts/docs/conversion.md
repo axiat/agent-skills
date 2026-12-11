@@ -104,9 +104,10 @@ CSV/TSV files are already plain-text table sources and do not require this conve
 
 ## `source_to_md/ppt_to_md.py`
 
-Structured PowerPoint-to-Markdown converter for Open XML slide decks.
+Structured PowerPoint-to-Markdown converter for Open XML slide decks and legacy `.ppt` binaries.
 
 Supported formats include:
+- `.ppt` (legacy 97-2003 OLE2 binary — slide text and speaker notes extracted via stdlib without LibreOffice conversion)
 - `.pptx`, `.pptm`
 - `.ppsx`, `.ppsm`
 - `.potx`, `.potm`
@@ -129,10 +130,10 @@ Behavior:
 Dependency:
 
 ```bash
-pip install python-pptx
+pip install python-pptx   # Open XML formats; legacy .ppt uses Python's standard library
 ```
 
-Legacy `.ppt` is not parsed directly. Resave it as `.pptx` or export it to PDF first.
+Note: LibreOffice `soffice --convert-to pptx` can drop `RT_Notes` when converting `.ppt` files saved by PowerPoint or WPS. Pass `.ppt` directly to `ppt_to_md.py` rather than roundtripping through `soffice` or PDF export when speaker notes matter.
 
 ## `pptx_intake.py`
 

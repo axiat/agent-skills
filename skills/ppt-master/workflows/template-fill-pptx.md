@@ -183,12 +183,12 @@ The plan structure:
 
 **Speaker notes (the `notes` field)** — distilled from the main pipeline's Logic Construction Phase, scaled to one note per planned slide:
 
-Each `notes` value is **pure spoken narration**: write only what a presenter would say aloud, so the same text also works if the deck is later sent through `notes_to_audio.py`. The note explains and connects; it must not just restate the words already on the slide.
+Each `notes` value is **pure spoken narration**: write only what a presenter would say aloud, so the same text also works if the deck is later sent through `notes_to_audio.py`. The note explains and connects; it must not just restate the words already on the slide. For Chinese decks, follow [`~/.agents/skills/academic-report-style/references/language.md`](~/.agents/skills/academic-report-style/references/language.md) §1.6 and §3 for spoken register, canvas-vs-spoken detail division, page-type skeletons, substantive transitions, audience-calibrated abbreviation handling, and self-explaining rules.
 
 | Rule | Detail |
 |---|---|
 | Length | 2–5 natural sentences carrying the page's core message; cover / chapter / ending pages can be one or two sentences |
-| Transitions | Carry page-to-page flow in the opening sentence as natural prose ("在明确了背景之后……" / "Having framed X, let's turn to Y") — never bracketed `[过渡]` / `[Transition]` tags |
+| Transitions | Carry page-to-page flow in the opening sentence as natural substantive prose ("在整体市场成交趋缓的背景下……" / "Having framed X, let's turn to Y") — never bracketed `[过渡]` / `[Transition]` tags |
 | Plain prose only | No `#` heading line, no `- ` bullet lists, no `要点：① …` / `Key points:` lines, no `时长：2分钟` / `Duration:` annotations — embedded notes keep them verbatim and TTS would read them aloud |
 | Number readability | Spell out figures when literal TTS pronunciation is awkward (Chinese "百分之六十八" over "68%"; plain English integers and percentages are fine) |
 | One language | Match the deck's language; do not mix languages inside one note |
@@ -197,7 +197,7 @@ Each `notes` value is **pure spoken narration**: write only what a presenter wou
 Example `notes` value for a Chinese content slide:
 
 ```json
-"notes": "在看清整体市场格局之后，我们把镜头拉近到成都二手房的头部板块。当前挂牌均价同比上涨约百分之十二，但成交周期反而拉长到九十天以上，说明买方观望情绪在加重。这组数据是后面定价策略的基础，请重点留意。"
+"notes": "在整体市场成交趋缓的背景下，成都二手房核心板块呈现出挂牌价上涨、成交放缓的分化特征。当前挂牌均价同比上涨约百分之十二，但成交周期拉长到九十天以上，说明买方观望情绪正在加重，后续定价需要据此调整。"
 ```
 
 ---

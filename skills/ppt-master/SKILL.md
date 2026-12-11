@@ -52,7 +52,18 @@ Route by the evaluation purpose. A personal application may contain research res
 > - **Response language**: match the user's input and source materials. Explicit user override (e.g., "请用英文回答") takes precedence.
 > - **Template format**: `design_spec.md` MUST follow its original English template structure (section headings, field names) regardless of conversation language. Content values may be in the user's language.
 > - 论文分享首页须显示论文作者及其机构：默认列原署名前三位作者，以“等 / et al.”标明省略，并单独标出全部通讯作者。署名与通讯身份按原文核实，汇报人另列；综合汇报按所选论文分别署名。
-> - **Slide wording (all Chinese decks)**: follow [`workflows/expert-presentation.md`](workflows/expert-presentation.md) §5 — complete sentences, ordinary-Chinese word sense and faithful translation over symmetry, noun phrases for titles and captions (no decorative “从 A 到 B” titles across unrelated entities), statements for mechanism, no chapter-number or structural-count self-reference, no re-introducing the deck's shared running example, no captions/lead-ins/banners that retell the figure (reuse reclaimed space for richer visuals), no source annotations on slides (citations belong in written manuscripts or evidence notes), and a page significance distilled from the whole page and confirmed with the user (never self-filled from a minor point).
+> - **Slide wording & speaker notes (all Chinese decks)**: follow [`workflows/expert-presentation.md`](workflows/expert-presentation.md) §5 for slide wording, caption, and significance conventions — complete sentences, ordinary-Chinese word sense and faithful translation over symmetry, noun phrases for titles and captions (no decorative “从 A 到 B” titles across unrelated entities), statements for mechanism, no chapter-number or structural-count self-reference, no re-introducing the deck's shared running example, no captions/lead-ins/banners that retell the figure (reuse reclaimed space for richer visuals), no source annotations on slides (citations belong in written manuscripts or evidence notes), and a page significance distilled from the whole page and confirmed with the user (never self-filled from a minor point).
+> - **Chinese speaker notes, spoken scripts & canvas self-explaining (canonical source)**: follow [`~/.agents/skills/academic-report-style/references/language.md`](~/.agents/skills/academic-report-style/references/language.md) §1.6, §2.6, and §3 as the single canonical source for Chinese speaker notes, spoken scripts, and slide/spoken self-explaining rules (including §3.2a for English technical concepts on slides: standard field terms without personification, parenthesized English at first canvas use, no bold anchors on canvases).
+
+> [!IMPORTANT]
+> ## 🖼️ Source-Figure Priority (MANDATORY, all routes)
+>
+> When a slide shows a figure, table, architecture diagram, chart, algorithm box, or interface that exists in an original source — the paper PDF, a source PPTX/DOCX, an official documentation or project page, or a file the user supplied — place a crop or screenshot of that original. Redrawing it as SVG shapes, re-plotting it from a chart template, or generating an AI image of it is a violation.
+>
+> - **Crop from the source**: for PDF pages, render the figure region at 300 dpi — `pdftoppm -png -r 300 -f N -l N -x X -y Y -W W -H H -singlefile <file.pdf> <project_path>/images/<name>` (writes `<name>.png`; crop coordinates are pixels at that dpi, i.e. PDF points × 300/72) or PyMuPDF `page.get_pixmap(clip=fitz.Rect(x0, y0, x1, y1), dpi=300)`. Vector figures in papers are absent from `pdf_to_md.py` image output, so render them this way. For PPTX/DOCX sources, use the pictures already extracted into `images/` at import. For web pages, take a browser screenshot of the figure element. Crop to the figure with its axis labels and legend; leave out the caption line, running header, and surrounding body text. View each crop once to verify its edges (a scoped exception to Step 4's no-viewing rule).
+> - **Register the crop (main pipeline)**: a `design_spec.md §VIII` row with `Acquire Via: user`, `Status: Existing`, `Reference: source crop — <source file> p.<N> <Fig./Table id>`, and `| no-crop` on its `spec_lock.md images` entry. Personal and expert routes record the same source/page/figure facts in their private planning record.
+> - **Redraw only when** no source version exists; the original stays illegible at slide size even after cropping a sub-region at 300 dpi; the original contains an error the deck must correct (record the reason); the slide merges content from several sources into a new comparison; or the user explicitly asks for a redraw. In these cases a native diagram that arranges only the source's own text and data is acceptable; record the reason in the planning record.
+> - Matching the deck's visual style is not a reason to redraw. Emphasize part of an original with native overlays (box, arrow, scrim) placed on top of the crop.
 
 > [!IMPORTANT]
 > ## 🔌 Compatibility With Generic Coding Skills
@@ -68,7 +79,7 @@ Route by the evaluation purpose. A personal application may contain research res
 | `${SKILL_DIR}/scripts/source_to_md/pdf_to_md.py` | PDF to Markdown |
 | `${SKILL_DIR}/scripts/source_to_md/doc_to_md.py` | Documents to Markdown — native Python for DOCX/HTML/EPUB/IPYNB, pandoc fallback for legacy formats (.doc/.odt/.rtf/.tex/.rst/.org/.typ) |
 | `${SKILL_DIR}/scripts/source_to_md/excel_to_md.py` | Excel workbooks to Markdown — supports .xlsx/.xlsm; legacy .xls should be resaved as .xlsx |
-| `${SKILL_DIR}/scripts/source_to_md/ppt_to_md.py` | PowerPoint to Markdown |
+| `${SKILL_DIR}/scripts/source_to_md/ppt_to_md.py` | PowerPoint to Markdown — Open XML (`.pptx`/`.pptm`/`.ppsx`/`.potx`) via `python-pptx`, plus stdlib OLE2 extraction of slide text and speaker notes (`RT_Notes`) for legacy `.ppt` |
 | `${SKILL_DIR}/scripts/pptx_intake.py` | Standard PPTX intake enrichment — canvas / identity / slide geometry / tables / native chart data |
 | `${SKILL_DIR}/scripts/source_to_md/web_to_md.py` | Web page to Markdown (supports WeChat via `curl_cffi`) |
 | `${SKILL_DIR}/scripts/project_manager.py` | Project init / validate / manage |
@@ -145,7 +156,7 @@ When the user provides non-Markdown content, convert immediately:
 | DOCX / Word / Office document | `python3 ${SKILL_DIR}/scripts/source_to_md/doc_to_md.py <file>` |
 | XLSX / XLSM / Excel workbook | `python3 ${SKILL_DIR}/scripts/source_to_md/excel_to_md.py <file>` |
 | CSV / TSV | Read directly as plain-text table source |
-| PPTX / PowerPoint deck | `python3 ${SKILL_DIR}/scripts/source_to_md/ppt_to_md.py <file>` for Markdown content; after Step 2 `import-sources`, standard PPTX intake is also written to `<project>/analysis/` |
+| PPTX / PPT / PowerPoint deck | `python3 ${SKILL_DIR}/scripts/source_to_md/ppt_to_md.py <file>` extracts Markdown slide text and speaker notes for both `.pptx` and legacy `.ppt` (for `.pptx`, Step 2 `import-sources` also writes `<project>/analysis/` intake JSON; for legacy `.ppt`, `ppt_to_md.py` parses OLE2 `Current User` + `PowerPoint Document` incremental `UserEditAtom` chains directly, preserving both standard notes placeholders and free textboxes on notes pages—do not convert `.ppt` via `soffice --convert-to pptx`, which drops `RT_Notes`). |
 | EPUB / HTML / LaTeX / RST / other | `python3 ${SKILL_DIR}/scripts/source_to_md/doc_to_md.py <file>` |
 | Web link | `python3 ${SKILL_DIR}/scripts/source_to_md/web_to_md.py <URL>` |
 | WeChat / high-security site | `python3 ${SKILL_DIR}/scripts/source_to_md/web_to_md.py <URL>` (requires `curl_cffi`, included in `requirements.txt`) |
@@ -482,7 +493,7 @@ python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images
 
 > 🔁 **Image facts are regenerated on demand, never a durable store.** `images/` is a live working folder — pictures are extracted from the source at import, the user may drop or replace files at any time, and Step 5 writes web/AI images into it. The single source of truth is therefore the **current contents of `images/`**, and `analysis/image_analysis.csv` is a *regenerated view* of it, not a fact to keep in sync. Re-run `analyze_images.py <project_path>/images` immediately **before any step that reads image facts** so the view reflects the live folder: before the §h image-usage recommendation (see [strategist.md](references/strategist.md) §h), here before authoring §VIII, after Step 5 acquisition (so web/AI files join the view), and again any time the user says they added or replaced images. This is the staleness strategy — re-derive on use, no cache to invalidate.
 
-> ⚠️ **Image handling**: NEVER directly read / open / view image files (`.jpg`, `.png`, etc.). All image info comes from `analyze_images.py` output (`analysis/image_analysis.csv`) or the Design Spec's Image Resource List.
+> ⚠️ **Image handling**: NEVER directly read / open / view image files (`.jpg`, `.png`, etc.). All image info comes from `analyze_images.py` output (`analysis/image_analysis.csv`) or the Design Spec's Image Resource List. The single exception is viewing a source crop once to verify its edges (§Source-Figure Priority).
 
 **Output**:
 - `<project_path>/design_spec.md` — human-readable design narrative
@@ -496,6 +507,7 @@ python3 ${SKILL_DIR}/scripts/analyze_images.py <project_path>/images
 - [x] Every slide has one Core claim, Audience knowledge assumption, Knowledge gap, Reasoning path, and Supporting evidence
 - [x] Every slide closes one knowledge gap through one conceptual transition; rejected slides were cut, moved to notes, split, or narrowed
 - [x] New technical terms follow motivation → role → terminology; no slide introduces more than one audience-new concept-to-role mapping
+- [x] Every figure, table, or diagram available in a source is registered as a source crop (`Acquire Via: user`, `Reference: source crop — …`), not planned as a redraw or AI image
 - [x] Eight Confirmations completed (user confirmed via Confirm UI `result.json` or chat fallback)
 - [x] Split-mode note appended below the eight items (heavy or normal variant)
 - [x] Spec-refinement opt-in line appended (default OFF; only the user's explicit request enters the refine-spec workflow)

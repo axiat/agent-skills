@@ -393,3 +393,35 @@ Revised (embedded PowerPoint speaker notes):
 > 在研的双层记忆构想中，慢层总结通用规律；快层不再重复记，只记单靠共享知识和当前画面推不出的本轮事实，比如被遮挡物体的落点，完成“记忆”；系统周期性把新经验巩固到模型参数里，完成“学习”。
 
 Rule: (1) keep cover self-introductions compact when a dedicated requirements slide unpacks role scope later, allow concise spoken section signposts (`下面汇报……`、`下面介绍……`) in speaker notes while stating current doctoral focus neutrally (`方向是……`); (2) avoid cold cuts across macro-sections, connect industry tasks to the named role in job postings (`公开招聘启事`) and its typical scope (`一般覆盖……`), sample multi-card lists with `等` instead of reciting every card or abstract bucket (`跨团队工程治理`), and avoid redundant colloquial glosses (`让模型本地跑得快的`) on transparent technical terms (`端侧推理优化`); (3) on competency-match slides when the improvement-plan slide comes later, state supported fit plainly without self-undermining `有一定……还有一定……` repetition and close sampled capability gaps (`经验不足`) with a prospective forward commitment (`后续会……进一步加强储备`); (4) separate distinct test stages into clauses with valid human/system subjects (`完成了架车测试` vs. `在户外场地也完成了自动驾驶实车验证`, not `*现场自动驾驶完成了实车验证`) and ensure every coordinated item collocates with a shared head noun (`刹车油泄漏和充电故障`, not `*刹车油和充电故障`); (5) optionally close complementary research mechanisms with brief conceptual anchors (`完成“记忆”` / `完成“学习”`).
+
+## 30. Restrained sentence shortening without compression
+
+Original:
+
+> 当各智能体使用相同的短文本输入且缺少外部验证器时，理论分析表明多轮辩论不会提高期望正确率，在多项推理与问答基准上，直接对多次独立采样进行多数投票即可达到准确率峰值，继续增加辩论轮次不再提升准确率。
+
+Revised:
+
+> 当各智能体使用相同的短文本输入且缺少外部验证器时，理论分析表明多轮辩论不会提高期望正确率。该设定下，在多项推理与问答基准上，直接对多次独立采样进行多数投票即可达到准确率峰值，继续增加辩论轮次不再提升准确率。
+
+Rejected shortening (compression):
+
+> 同质短输入、无验证器时辩论不增益；多基准投票即达峰值。
+
+Rule: sentence length is a soft preference ranked below meaning and the ban on compressed coinages (`language.md` §2.7). Split at a clear logical joint and restore the premise in the new sentence (`该设定下`); delete only qualifiers the context already establishes (`未裁剪的完整通信图` → `完整通信图`). Never shorten by coining labels (`同质短输入`、`不增益`) or dropping noun heads; if that is the only way to shorten, keep the long sentence.
+
+## 31. English concepts: standard term, first-use anchor, self-explanatory captions
+
+Original:
+
+> 摘要：实验表明，同质成员之间的多轮辩论容易出现少数派被多数派同化的现象。
+> 正文：同质成员之间的多轮辩论容易让少数派的正确答案被覆盖。
+> 图 2.1 图题：同质成员辩论示意图
+
+Revised:
+
+> 摘要：实验表明，当各智能体共享同一模型与提示词时，少数智能体生成的正确答案在多轮辩论中容易被占多数的错误结论覆盖。
+> 正文（首次定义处）：本文研究**同质智能体**（Homogeneous Agents，即各节点共享同一基础模型与相同提示词配置的智能体，对应 $\pi_i=\pi_0$）之间的多轮辩论。同质智能体辩论时容易出现**多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）。
+> 图 2.1 图题：五个共享同一模型与提示词的同质智能体的多轮辩论过程
+
+Rule: follow the three tiers in `language.md` §3.2a, aligned with GB/T 7713.2—2022. Ordinary objects use the field's standard word without personification (`智能体`, not `成员`/`少数派`). A reused core term is anchored once at its first body definition as `**中文术语**（English Term，缩写，即……）` and then reused as plain text. The abstract and captions state the meaning directly, so they stay self-explanatory without the bold anchor.

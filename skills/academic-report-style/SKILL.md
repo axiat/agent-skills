@@ -45,7 +45,9 @@ uncompressed spoken prose, cross-section mechanism consistency, user-edit preser
 ## Working contract
 
 - Match the language of the source and request. Keep technical terms, citations, equations, and code in their original form unless
-  a translation or terminology change is requested.
+  a translation or terminology change is requested. When English technical concepts enter Chinese prose, follow the three tiers in
+  `references/language.md` §3.2a (standard field term without personification; first-use bold anchor for reused core terms;
+  self-explanatory abstract, titles, and captions), aligned with GB/T 7713.2—2022.
 - Preserve facts, numbers, citation targets, claim strength, and methodological qualifications during language revision.
 - Separate evidence from inference and recommendations. An unreported capability or experiment is recorded as unreported, not as a
   proven absence.
@@ -110,9 +112,9 @@ Apply `references/language.md` in this order:
 
 1. grammatical and semantic correctness (subject-predicate match, shared-head coordination collocations and required noun heads per `references/language.md` §2.6, no dangling opening clauses with meta-subject switches, zero typos/missing characters/truncated words, valid premise-conclusion scope on causal connectives such as `因此`/`所以`/`从而`/`因而`/`由此可见`);
 2. evidence strength, scope, and cross-section technical mechanism consistency (including companion-view sync);
-3. terminology consistency, **audience-calibrated vocabulary** (replacing unnecessary out-of-domain jargon with plain Chinese, glossing genuinely unfamiliar internal/cross-discipline terms while keeping load-bearing technical terms and never adding patronizing baby-talk glosses to self-explanatory domain terms), and **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions**;
+3. terminology consistency, **audience-calibrated vocabulary** (replacing unnecessary out-of-domain jargon with plain Chinese, glossing genuinely unfamiliar internal/cross-discipline terms while keeping load-bearing technical terms and never adding patronizing baby-talk glosses to self-explanatory domain terms), **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions** (including undefined or personified calques of English terms such as `同质成员`), and English concepts handled by the three tiers of `references/language.md` §3.2a;
 4. paragraph coherence, core-first abstraction, and information density;
-5. register, natural speakability, rhythm, and concision.
+5. register, natural speakability, rhythm, and concision. **Sentence length is a soft preference with the lowest priority** (`references/language.md` §2.7): shorten only by clean splits or by deleting default or repeated qualifiers, and keep a long sentence whenever shortening would compress wording (item 3) or blur meaning (item 1).
 
 Report prose normally uses complete declarative sentences. Titles, captions, table headers, and labels may use precise noun phrases.
 Speaker notes and spoken scripts use **natural, speakable Chinese prose** optimized for immediate listener comprehension—follow `references/language.md` §1.6 and §2.6 as the single canonical rule set.
