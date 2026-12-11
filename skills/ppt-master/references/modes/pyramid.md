@@ -36,7 +36,7 @@ SCQA opening, pyramid body:
 - Title (the conclusion) → one-line takeaway → supporting evidence beneath.
 - Each body page answers one question and states its own one-sentence conclusion.
 - Decomposition pages (driver tree / MECE breakdown / 2×2 matrix) carry the analytical load.
-- Source attribution on every data page.
+- Data taken from a paper carries only its in-paper locator (`Table 2`, `§4.2`) beside the chart; the paper citation appears only on the page that first introduces that paper, and no per-page `Source:` footer is added (SKILL.md §Source-Figure Priority).
 
 > Page structure is a tendency, not a coordinate template. Card / tree / chart / KPI geometry lives in [`templates/charts/`](../../templates/charts/) — adapt those skeletons, do not reinvent. This mode decides *what argument each page makes*, not pixel positions.
 
@@ -54,5 +54,5 @@ Conclusion-driven: the first sentence of each page's notes is the takeaway, then
 Title:    "Retention, not acquisition, now drives growth"   ← the conclusion
 Takeaway: one line — "CAC up 40% YoY, yet repurchase lifted 60% of revenue growth"
 Body:     3 MECE arguments, each with one contextualized datum
-Footer:   Source: … | page #
+Footer:   page #   (in-paper locator, if any, sits beside the chart)
 ```

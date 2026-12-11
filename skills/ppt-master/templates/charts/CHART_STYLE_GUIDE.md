@@ -276,6 +276,8 @@ font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Micr
 </text>
 ```
 
+该行仅为模板占位。生成幻灯片时按 SKILL.md §Source-Figure Priority 处理：论文数据改为图旁的原文位置标注（如 `Table 2`、`§4.2`），论文出处只出现在初次引入该论文的页面；其余情况删除该行。
+
 ---
 
 ## 6. SVG 禁用特性与兼容性（shared-standards SS1-2）

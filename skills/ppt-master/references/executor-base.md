@@ -156,7 +156,7 @@ Do **not** invent a layout entry, and do **not** assume a template just because 
 
 Before drawing each page, look up its entry in `page_charts` to decide which chart structure applies (the SVG itself was loaded in §1.0):
 
-- Entry present (e.g., `P09: timeline_horizontal`) → adapt the corresponding chart SVG already in context. Apply project colors/typography/density; do not copy verbatim. Cross-reference `templates/charts/charts_index.json` for the chart's purpose summary if needed.
+- Entry present (e.g., `P09: timeline_horizontal`) → adapt the corresponding chart SVG already in context. Apply project colors/typography/density; do not copy verbatim. Cross-reference `templates/charts/charts_index.json` for the chart's purpose summary if needed. The template's bottom source line (`Source:` / `数据来源:`) and any layout `{{SOURCE}}` footer follow SKILL.md §Source-Figure Priority: for data from a paper, replace it with the in-paper locator beside the chart (or the paper citation on that paper's first-introduction page); otherwise delete it.
 - No entry for this page → either no chart on this page, or a chart that didn't match any catalog template (Strategist's `no-template-match` fallback). Design the visualization from scratch using `design_spec.md §VII` for guidance.
 - Whole section absent → no chart pages in this deck.
 
@@ -347,7 +347,7 @@ Handle images by their status in the Design Spec's Image Resource List. Status e
 
 **Formula images**: rows with `Acquire Via: formula` or `Type: Latex Formula` MUST be treated as no-crop even if a legacy `spec_lock.md` forgot the flag. Use the dimensions from `design_spec.md §VIII`, `analysis/image_analysis.csv`, or `images/formula_manifest.json`; do not normalize all formulas to one height unless the spec explicitly states that layout choice.
 
-**Source crops**: rows whose `Reference` begins with `source crop` are original figures cropped from the source (SKILL.md §Source-Figure Priority). Place the image with `preserveAspectRatio="xMidYMid meet"`; never rebuild the same figure from SVG shapes, text, or a chart template beside or instead of it. Emphasis uses native overlays (box, arrow, scrim) on top of the image. If a page needs a source figure that is missing from `images/`, surface it rather than drawing a substitute.
+**Source crops**: rows whose `Reference` begins with `source crop` are original figures cropped from the source (SKILL.md §Source-Figure Priority). Place the image with `preserveAspectRatio="xMidYMid meet"`, optionally with the short gray in-paper locator beside it (`原文 Fig. 3`, `§4.2`) as defined there; never rebuild the same figure from SVG shapes, text, or a chart template beside or instead of it. Emphasis uses native overlays (box, arrow, scrim) on top of the image. If a page needs a source figure that is missing from `images/`, surface it rather than drawing a substitute.
 
 ### 6.1 Inline Attribution for Sourced Images (web path)
 
