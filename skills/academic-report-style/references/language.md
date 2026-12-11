@@ -116,7 +116,7 @@ Speaker notes and spoken rehearsal scripts are **natural, speakable Chinese pros
 ### 1.7 Audience-resolvable citations (manuscripts vs. slides)
 
 - **Written reports and manuscripts**: cite papers, standards, official documents, datasets, or source code in the requested citation format. Local repositories, private notes, and file paths can guide retrieval but cannot serve as audience-facing evidence.
-- **Slides**: never place source lines, citation footnotes, or provenance labels on slide canvases. Keep citations in the written manuscript or task evidence notes.
+- **Slides**: a figure or table taken from a paper may carry its in-paper locator beside it (figure/table number or section, e.g., `原文 Fig. 3`、`§4.2`); the paper's own source (title, authors, venue, year, arXiv id) is annotated only on the slide that first introduces that paper. No other source lines, citation footnotes, or provenance labels appear on slide canvases; keep those citations in the written manuscript or task evidence notes.
 
 ## 2. Grammar and sentence relations
 
@@ -268,8 +268,8 @@ are self-explanatory. Handle each English concept by one of three tiers.
    tier covers terms with no accepted unique Chinese translation, terms whose literal translation is not self-explanatory, and
    standard terms from another discipline that the target audience may not know (for example “鞅” for a computer-science audience).
    Bold only the
-   Chinese term; inside full-width parentheses give the English original (with its common abbreviation, if any), then a half-sentence
-   operational definition introduced by “，即……”. Afterwards reuse the same Chinese term in plain text without repeating the
+   Chinese term; inside full-width parentheses give the English original (with its common abbreviation, if any), then a 一句话技术界定
+   introduced by “，即……”. Afterwards reuse the same Chinese term in plain text without repeating the
    parentheses or bold. Examples:
    - **同质智能体**（Homogeneous Agents，即各节点共享同一基础模型与相同提示词配置的智能体，对应 $\pi_i=\pi_0$）
    - **异质智能体**（Heterogeneous Agents，即采用不同基础模型、不同角色提示词或经参数训练分化出独立策略 $\pi_i$ 的智能体）

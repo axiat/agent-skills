@@ -39,9 +39,12 @@ import sys
 from collections import Counter
 
 try:
-    import fitz  # PyMuPDF
+    import pymupdf as fitz  # PyMuPDF >= 1.24.3; the legacy `fitz` name is deprecated
 except ImportError:  # pragma: no cover
-    sys.exit("PyMuPDF is required: pip install PyMuPDF")
+    try:
+        import fitz  # older PyMuPDF
+    except ImportError:
+        sys.exit("PyMuPDF is required: pip install PyMuPDF")
 
 GAP = 24.0       # max vertical gap (pt) between pieces (graphics or label text) of one figure
 NEAR = 72.0      # max gap (pt) between the caption and the nearest piece of its figure or table
