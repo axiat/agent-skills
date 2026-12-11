@@ -512,7 +512,7 @@ The script renders PNGs into `images/`, trying `codecogs`, `quicklatex`, `mathpa
 >
 > Read `<project_path>/analysis/image_analysis.csv` (size / ratio / category of every in-hand picture). The A–E choice is still your judgment, but it MUST be made with the current inventory in full view — never in ignorance of what is already on hand. `image_analysis.csv` is a regenerated view of the live folder, not a durable fact: re-run this whenever `images/` changes.
 
-> **Confirmed value wins.** The `image_usage` in `result.json` (or the chat reply) **overrides the recommendation here** — map it to §VIII `Acquire Via` (`ai`→`ai`, `web`→`web`, `provided`→**`user`**, `placeholder`→`placeholder`, `none`→option A, no image rows). When it is not `ai` (and the plan has no AI part), skip h.5 entirely and write no `ai` rows. See SKILL.md Step 4 for the full mapping.
+> **Confirmed value wins.** The `image_usage` in `result.json` (or the chat reply) **overrides the recommendation here** — map it to §VIII `Acquire Via` (`ai`→`ai`, `web`→`web`, `provided`→**`user`**, `placeholder`→`placeholder`, `none`→option A, no image rows). When it is not `ai` (and the plan has no AI part), skip h.5 entirely and write no `ai` rows. See SKILL.md Step 4 for the full mapping. Source crops are exempt from this mapping: they remain `user` rows under every `image_usage` value, including `none` (SKILL.md §Source-Figure Priority).
 
 **When recommending C** — surface its three implementation modes so the user knows "no API key" is a supported state:
 
@@ -735,6 +735,7 @@ After the user picks a candidate, scan the outline and surface any pages where t
 | `ai` | **Subject + intent + composition** only. Do NOT repeat style words ("flat design", "modern", "vector") or HEX values — both are already locked deck-wide by h.5 (rendering + palette) and `design_spec §III` (colors). Image_Generator's prompt assembler injects them automatically. |
 | `web` | Concrete subject/place/object first, then 1-3 quality descriptors |
 | `formula` | Original LaTeX plus short placement intent, e.g. `formula_001: block energy-mass equation for P03` |
+| `user` (source crop) | `source crop — <source file> p.<N> <Fig./Table id>`, e.g. `source crop — paper.pdf p.4 Fig. 2`; produced by `scripts/source_figure_crop.py` (SKILL.md §Source-Figure Priority) |
 
 **Allowed web quality descriptors**:
 

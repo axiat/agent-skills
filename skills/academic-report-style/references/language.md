@@ -182,15 +182,21 @@ would conflict with any of them, keep the longer sentence.
      second sentence with “该设定下……” so the premise of the first sentence still governs it);
   2. delete a qualifier that the context already establishes or that repeats within the sentence (`未裁剪的完整通信图` →
      `完整通信图`; a condition the reader assumes by default, or one stated in the preceding sentence, need not be restated; a phrase
-     repeated across three parallel items can be stated once in the lead sentence).
+     repeated across three parallel items can be stated once in the lead sentence). A condition that limits the claim's scope (§4.3:
+     task, dataset, model, budget, evaluation setting) stays stated at least once in the sentence, paragraph lead, or table caption
+     that governs the claim; deleting it is a change of claim, not a shortening.
 - **Compression is not a shortening operation**: shortening never introduces a new coinage, abbreviation, or literal calque of an
-  English term, never drops a required noun head or verb (§2.6), never stacks verb phrases with `、`, and never replaces a defined
-  descriptive phrase with an undefined short label. If compression is the only way to shorten a sentence, keep it long.
-- **Restraint**: when most sentences are already readable, target only sentences of roughly five or more clauses; leave sentences of
-  one to three clauses unchanged. Parallel definitions carrying explicit enumerators (`（1）……（2）……`) may stay in one sentence. If a
-  split makes the meaning harder to follow, keep the original sentence.
-- **Severity**: a long written sentence is at most `建议`. A coinage, calque, or dropped noun head introduced while shortening is
-  `需修`. The spoken-script rules in §1.6 (splitting long pre-nominal modifiers for listeners) keep their own severity, and their
+  English term, never drops a required noun head or verb (§2.6), never stacks verb phrases with `、`, and never replaces a
+  descriptive phrase with a short label that was not defined in exactly that form. Fusing several modifiers into one stacked noun
+  label is compression: rewriting `不经通信、未经额外训练的单智能体单次作答` as `零样本单智能体单次作答` is allowed only when
+  `零样本单智能体单次作答` itself was introduced earlier; an earlier definition of `零样本单智能体` covers reuse of `零样本单智能体`
+  only, so the shortened clause keeps its own predicate (`零样本单智能体独立作答一次`). If compression is the only way to shorten a
+  sentence, keep it long.
+- **Restraint**: when most sentences are already readable, target only sentences of five or more clauses, or with a semicolon chain
+  of independent propositions; leave other sentences of up to four clauses unchanged. Parallel definitions carrying explicit enumerators
+  (`（1）……（2）……`) may stay in one sentence. If a split makes the meaning harder to follow, keep the original sentence.
+- **Severity**: a long written sentence is at most `建议`. A coinage, calque, stacked noun label, or dropped noun head introduced
+  while shortening is `需修`. The spoken-script rules in §1.6 (splitting long pre-nominal modifiers for listeners) keep their own severity, and their
   fixes follow the same two shortening operations.
 
 ### 2.8 Surface accuracy (typos, missing characters, and truncated words)
@@ -273,6 +279,8 @@ are self-explanatory. Handle each English concept by one of three tiers.
    used in one fixed form. Abbreviations that are common knowledge in the field (for example GPU, CPU) need no anchor. Bold is the
    anchor mark in formats that support it (Markdown, Word, LaTeX `\textbf`); in plain-text targets keep the parenthesized form only.
    Use the anchor for core terms the argument relies on repeatedly; a term mentioned once is better written as a plain description.
+   The abstract and the body are read independently, so a term already explained in the abstract is still anchored at its first
+   occurrence in the body.
 3. **Abstract, titles, and figure/table captions: self-explanatory on their own.** Readers often scan these first, so they carry no
    bare non-common abbreviation or rare term. In the abstract, write plain descriptions (“各智能体”“少数智能体”); if a non-common
    term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, because the

@@ -60,6 +60,7 @@ external system. Distinguish an unreported validation from a missing capability.
 
 Name the research object and, when useful, the analytical angle or main relationship. Avoid slogans, oversized claims, and titles that
 promise more than the evidence delivers. Avoid uncommon abbreviations, acronyms, codes, and formulas in titles (GB/T 7713.2—2022).
+A Chinese title generally stays within 25 characters (GB/T 7713.2—2022); a subtitle may carry the remaining qualification.
 
 ### 2.2 Abstract
 
@@ -71,17 +72,18 @@ Include only the information needed to understand the work independently:
 - principal evidence or result;
 - bounded conclusion.
 
-Do not add background that is not used later or generic significance statements; follow the assignment or venue convention on whether
-citations may appear in the abstract.
+Do not add background that is not used later or generic significance statements.
 
 The abstract is independent and self-explanatory (GB/T 7713.2—2022): a reader understands it without the body. It uses no
 non-common symbols or terms; an unavoidable non-common term or abbreviation is explained at its first occurrence in the abstract
-(`language.md` §3.2a tier 3). It carries no equation, figure, or table numbers. GB/T 7713.2—2022 also excludes reference numbers;
-apply that default unless the assignment or venue convention explicitly allows citations in the abstract.
+(`language.md` §3.2a tier 3). It carries no equation, figure, table, or reference numbers (no “式（1）”, “图 2”, “[3]”); an
+assignment or venue convention that explicitly allows citations in the abstract overrides the reference-number default.
 
 ### 2.3 Keywords
 
-Use established terms that identify the topic and method. Do not repeat near-synonyms merely to increase count.
+Use established terms that identify the topic and method. Do not repeat near-synonyms merely to increase count. GB/T 7713.2—2022
+recommends 3–8 keywords taken from the title, abstract, or body; overly general words (“方法”“分析”“研究”) carry no retrieval
+value.
 
 ### 2.4 Introduction or research background
 
@@ -130,7 +132,8 @@ Future work is included only when it follows from a specific unresolved issue or
 
 ### 2.10 References
 
-Use the required citation style consistently. Verify that every in-text citation resolves to a reference and every listed reference is
+Use the required citation style consistently; when a Chinese report or thesis specifies none, use GB/T 7714—2015 (the reference
+standard GB/T 7713.2—2022 points to). Verify that every in-text citation resolves to a reference and every listed reference is
 used. Do not invent missing bibliographic fields.
 
 ### 2.11 Appendices
@@ -172,7 +175,11 @@ argument. The main text must state the conclusions it draws from important appen
 - Place a citation next to the claim it supports, not at the end of a paragraph containing several unrelated claims.
 - Keep experimental conditions near numerical results, either in the same sentence, the topic sentence, the table caption, or a shared
   methods statement.
-- A figure or table must be discussed for its analytical content, not merely introduced as existing.
+- A figure or table must be discussed for its analytical content, not merely introduced as existing. The body cites each figure and
+  table before it appears, and numbering is sequential (GB/T 7713.2—2022); the figure number and caption sit below the figure, the
+  table number and title above the table.
+- A figure or table reproduced or adapted from another work cites its source in the caption or table note (for example
+  “（引自文献 [4] 图 3）” “（据文献 [4] 表 1 绘制）”).
 - A caption identifies the system, condition, metric, and source convention needed to interpret the visual; it does not repeat the
   body paragraph.
 - Primary sources belong in audience-facing citations. Local file paths and private notes remain working materials.
