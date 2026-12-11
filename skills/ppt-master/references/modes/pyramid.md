@@ -25,6 +25,8 @@ SCQA opening, pyramid body:
 | "Challenges" | "Three structural contradictions block scaled deployment" |
 | "Our Solution" | "Three-phase path: Focus, Expand, Scale" |
 
+**Chinese decks with a main title and a subtitle bar** (academic, course, and BUAA-style masters) follow academic-report-style `language.md` §7: the main title names the scope the page focuses on, and the assertion goes into the subtitle bar as the page's condensed content. Representative result or mechanism words lifted into the main title, and a takeaway restated in a bottom banner, are the failures that rule prevents.
+
 **Data never stands alone** — every figure pairs with a comparison (prior period / benchmark / competitor / target / rank) and a "so what". A bare number is an incomplete thought in this mode.
 
 **MECE** — when decomposing (drivers, segments, options), branches are mutually exclusive and collectively exhaustive; parts sum to the whole (or label "Other").
