@@ -52,10 +52,10 @@ Use verbs that name the actual operation: 部署、注入、编码、分割、�
 Replace colloquial operations such as “挂在……上”“压成”“抠出”“扫一圈”“猜”“喂给” with the actual mechanism. Do not substitute a
 more specialized verb that describes a different operation.
 
-### 1.5 No presentation navigation or meta-framing in formal prose
+### 1.5 No presentation navigation or meta-framing in written prose and slide canvases
 
-Remove instructions whose only function is to manage attention, describe the document's own performance, or refer to earlier drafts:
-“看三条证据”“记住这个结构”“这个数先记下”“本页只做一件事”“下面来说……”“旧图”“之前那版”“原来的写法”。On slides, also remove
+In written reports and on slide canvases, remove instructions whose only function is to manage attention, describe the document's own performance, or refer to earlier drafts:
+“看三条证据”“记住这个结构”“这个数先记下”“本页只做一件事”“本节先讲……”“下面来说……”“旧图”“之前那版”“原来的写法”。On slides, also remove
 meta-navigation badges and inferred labels such as “【本次重点】”“【思考落点】”“本次不讲”“论证”“官方”。
 
 Self-reference also includes two subtler forms that must be removed:
@@ -63,18 +63,55 @@ Self-reference also includes two subtler forms that must be removed:
 - **Chapter/slide number pointers in technical prose or slides**: replace “承接第 02、04 章”“第 04 章约束” with the actual upstream system or object (e.g., “获准程序”“安全阈值”).
 - **Structural-count self-reference**: do not count the layout blocks the reader can already see (e.g., “分解为四个阶段与三项支撑”“包含以下三个模块”). State the mechanism or let the diagram show the structure directly.
 
-Replace meta-openings such as “本节先讲……” directly with the substantive claim or topic sentence; keep a structural signpost only
-when it expresses a real logical transition across sections.
+In written prose and on slide canvases, replace meta-openings such as “本节先讲……” directly with the substantive claim or topic sentence. In **speaker notes and spoken scripts**, brief macro-section signposts at section openings (such as “下面汇报我的求职规划。”“首先介绍我的背景。”“下面介绍目标职业的核心需求。”“下面依次介绍具体经历，先看……”) are natural spoken transitions permitted by `AI_SHARED_MEMORY.md`; slide-layout walkthroughs (“第一行是……”“左侧卡片是……”“标红部分……”“看三条证据”) and exam-answer labels (“对照岗位要求……”) remain forbidden in speaker notes as well.
 
 ### 1.6 Speaker notes and spoken scripts (讲稿 / 口述稿)
 
-Speaker notes and spoken rehearsal scripts are **natural, speakable formal Chinese prose** about the subject:
+Speaker notes and spoken rehearsal scripts are **natural, speakable Chinese prose** about the subject, written for immediate auditory comprehension rather than visual scanning:
 
-- **Speakable syntax — never compress verbs**: write complete spoken clauses with full verbs, explicit subjects/objects, and natural transitions. Do not compress actions into telegraphic 2–4 character fragments, chain abbreviated verb phrases with `、` (for example, avoid “核验执行许可、加载安全阈值、越限即停” or “完成搬运、对准、下压、贴合、归档”), or hide compressed actions behind empty light verbs such as “完成/实现/开展 + 压缩动宾短语” (for example, write “先移动到目标工位，再抓取样件” rather than “完成跨工位移动与样件抓取”). Every spoken sentence must pass a read-aloud check as natural spoken Chinese.
-- **Core-first explanation for technical choices and deliverables**:
-  - For a **technical choice** (algorithm, framework, controller), lead with (1) what it is (core mechanism), (2) why it fits the scenario, and (3) its key advantage or trade-off. Do not bury the core point under peripheral preconditions or step-by-step operational trivia (such as “确认视野无遮挡” or “先移至夹具上方”).
-  - For a **system integration or deliverable page**, lead with the core engineering problem, the main architectural idea, and what artifact is produced and delivered downstream. Do not recite component lists, table fields/columns, or illustrative sample IDs (such as `B-01`, `B-02`) as a mechanical inventory.
+- **Separate slide-canvas precision from spoken narrative arc (画布细节承载与口播高层主线分工)**:
+  - Slide canvases carry fine-grained precision: subsidiary sub-metrics (such as unit-test coverage % alongside a headline release scale), complete multi-card enumerations, parenthetical subtitle scope tags, complete test or applicability conditions, and low-level protocol or implementation details.
+  - Spoken prose operates at listening speed and keeps the high-level arc:
+    - **Keep cover and opening introductions compact**: state greeting, identity, and clean topic or role title without repeating parenthetical subtitle breakdowns that a later slide unpacks.
+    - **State technical resource benefits formally and preserve sole/primary quantitative results**: express resource optimizations in formal spoken Chinese (`压缩固件体积`、`节省片上内存占用`, never casual slang like `省内存`). Omit secondary sub-metrics only when a stronger headline metric already anchors the slide; when a verified figure on the slide or source is the sole or primary quantitative result for that page or module, retain the concrete figure in speech (`同时节省了 50% 的 RISC-V 内存占用`), without inventing numbers absent from sources.
+    - **Sample multi-card enumerations with `等` and drop adjacent-sentence lexical echoes**: when an overview slide displays 3–4 parallel cards, name 2–3 concrete technical items closed with `等` rather than reading every card label or abstract organizational bucket aloud; across consecutive spoken sentences, omit redundant example items that echo words just spoken in the preceding sentence (e.g., after `目标是让质量检查可靠、不被绕过`, write `定位修复了并发重复写入等隐蔽漏洞` without repeating `和检查绕过`).
+- **Distinguish spoken phrasing from slide shorthand (画布书面简写与口播自然语体分离)**: slide canvases may use compact terminology and common written shorthand, whereas spoken prose must read aloud as natural spoken Chinese while keeping core technical verbs accurate (部署、注入、编码、分割、融合、调度、校验等):
+  - Replace stiff written contractions or compressed bench-test shorthand with natural spoken phrasing (e.g., `无` → `没有`, `至` → `到`, `亟需` → `很需要` / `迫切需要`, `后轮架空` → `将车轮架起完成架车测试`), keep natural perfective aspect markers (`了`) on completed milestones, and separate distinct validation stages into clauses with valid human/system subjects (`先在室内将车轮架起完成了架车测试，在户外场地也完成了自动驾驶实车验证`, rather than subsuming bench testing under `实车验证` or making an activity noun like `现场自动驾驶` the subject of `完成了实车验证`).
+  - Split long pre-nominal modifier chains (`……的……的……`) into natural sequential clauses so listeners can parse them in one pass, and retain natural spoken pronouns, progressive markers, and deictic transitions (`现在正在研究……`、`我在……`、`这里，难点是……`、`我已经完成……`、`一套是……；一套是……` for two parallel items; `开发中，我还定位出……` when adding an extra discovery) rather than clipping subjects or counting items stiffly (`三方面还有差距`).
+  - Remove synonymous overlays (e.g., avoid `V2 重构`; say `重构` directly) and name concrete systems, platforms, or roles on first mention rather than vague category paraphrases.
+  - **Keep full, uncompressed verbs in action sentences**: write complete spoken clauses with explicit subjects/objects and natural transitions. Do not replace technical action sentences with telegraphic 2–4 character fragments chained by `、` (e.g., avoid “核验执行许可、加载安全阈值、越限即停” or “完成搬运、对准、下压、贴合、归档”) or coined compressions; a brief upfront workflow-stage scope overview naming standard phases before `这一整套流程` (followed by full-verb sentences detailing what was built) and established multi-noun engineering phrases (`整机部署联调`、`端侧推理优化`) remain valid. Every spoken sentence must pass a read-aloud check.
+- **Prioritize immediate listener comprehension (以听众即时听懂为最高标准)**:
+  - **Calibrate English terms, abbreviations, and technical glosses**: written reports and slide canvases may retain established English abbreviations broadly (§3.2), whereas spoken delivery gives listeners no visual backtrack:
+    1. **Filter stack/sub-metric tokens by canvas-vs-spoken role**: leave secondary library/framework names, binary formats, wire protocols, bus standards, and sub-category breakdowns (`TensorRT / ONNX`, `ELF`, `RSP`, `objcopy`, `Tracepoint`, `JsonLogic`, `CAN`, or sub-counts folded into a headline total) on the slide canvas, and state the functional capability or aggregate metric in speech (`端侧推理优化`, `底盘控制驱动`, `跨核日志展示系统`, `段对齐缺陷`, `七百多个应用`).
+    2. **For concepts actually spoken, choose Chinese vs. English by auditory recognition for the audience**: **expand** workflow or organizational shorthand whose concise Chinese form is smoother and clearer by ear (`CI` → `持续集成平台`, `OTA` → `系统升级`); **retain** foundational CS, systems, or robotics identifiers that technically trained listeners parse faster in English than via Chinese circumlocution (`DAG`, `gdb` / `gdb-stub`, `IMU`, `GNSS`, `RISC-V`, `ARM`, `AI`, `GPU`, or `ROS 2` when ROS itself is the spoken subject) as well as established venue, model, or hardware proper names (`IJCAI`), optionally paired with a short Chinese category noun (`DAG 数据结构`, `gdb 风格的调试能力`, `雷达/IMU/GNSS 多路数据`) rather than replacing the term with a verbose multi-clause paraphrase.
+    3. **Gloss only genuinely unfamiliar terms, never self-explanatory domain vocabulary**: provide a plain Chinese gloss when a project-internal or cross-discipline term would otherwise be opaque to the stated audience, and never prepend patronizing baby-talk explanations to standard technical terms that CS, engineering, or review-panel listeners already understand (e.g., say `端侧推理优化`, never `让模型本地跑得快的端侧推理优化`).
+  - **Avoid long entity/module lists and low-level tooling trivia**: do not rattle off four or five organizations, teams, or internal modules in sequence (summarize by role or name only the one or two most representative entries); omit low-level implementation tools or internal environment labels that carry no meaning for the audience (e.g., `JsonLogic`, `FAT/Mirror`).
+  - **State actual work share and counterpart ownership accurately**: when describing one project inside a full-time role, reflect its true share of the job (e.g., “我工作的一部分是持续集成平台的重构”); when reporting cross-organization or external handoffs, name the specific counterpart organization when bare “团队” would be ambiguous (e.g., “上报芯片厂商工具链团队”).
+  - **Keep spoken grammar, verb selection, and noun-head collocations exact**:
+    - Spoken sentences obey the same subject-predicate precision as written prose (e.g., “目标岗位的需求覆盖……” rather than “目标岗位覆盖……”; after an existential `有` clause such as “制造和物流等行业有许多劳动密集型工作和较为危险的工作”，supply an explicit anaphoric subject “这些都可以借助机器人来完成” rather than dropping the new subject; name a concrete tool or actor rather than an abstract action noun as subject of `支持了……`, e.g., “一套是 gdb-stub 调试代理，为新核心支持了 gdb 风格的调试能力”).
+    - **Prefer `使用` / `采用` for self-coded data structures and algorithms in speech, reserving `借助` for external leverage**: in spoken engineering prose, prefer `使用` or `采用` for data structures and algorithms directly implemented by the speaker (`使用 DAG 数据结构设计算法`), while using `借助` for external agents, companion hardware cores, or auxiliary platforms (`借助机器人来完成`、`借助带操作系统的 ARM 核`); established mathematical/theoretical collocations in written academic prose (`借助李雅普诺夫函数`) remain valid.
+    - **Retain idiomatic noun heads and verify shared-head coordination collocations**: keep required noun heads rather than truncating verbs or modifiers into bare objects (`从……招聘启事来看`、`完成……系统集成验证工作`、`学习……推理优化技术`, §2.6).
+- **Substantive transitions, concrete motivation, and accurate connectors (跨页衔接、具体场景切入与真实逻辑连接)**:
+  - Bridge every cross-slide topic shift through a substantive link (`围绕这一方向……`、`开学读博之后我主要研究……`、`系统迭代离不开工程基础`) or, at macro-section openings, a concise spoken signpost (`首先介绍我的背景。`、`下面介绍目标职业的核心需求。`、`下面依次介绍经历，先看……`), never leaving an abrupt unbridged cold cut across slides or relying on `｜` to mask one.
+  - Motivate research or engineering directions with **concrete real-world tasks and working conditions** (e.g., “当前，制造和物流等行业有许多劳动密集型工作和较为危险的工作，这些都可以借助机器人来完成”) rather than rhetorical self-explanation (`之所以……是因为……`) or abstract industry clichés (`从实验室演示走向稳定部署`).
+  - Remove exam-answer framing such as “对照岗位要求……”. Recount chronological experience in real temporal order rather than parallel boilerplate such as “一方面……另一方面……”; conversely, connect parallel responsibilities within one role using additive connectives (`并`) rather than fabricating a sequential `先……再……` order. For future or post-hire plans, include explicit prospective verbs or modals (`入职后，我计划先独立承担……`、`后续会进一步加强储备`) rather than stating future roles as bare declarative facts.
+- **Follow the page-type spoken skeleton (按页型划分单页骨架)**:
+  - **Project, engineering, or personal-experience page**:
+    1. Bridge from the preceding page, then establish the overall system/project mission and personal end-to-end workflow scope (varying goal phrasing naturally across consecutive slides instead of repeating `目标是……` on every page).
+    2. Group joint core technical actions under one explicit subject before stating their shared engineering effect (do not insert the effect after the first action and leave the second action dangling).
+    3. State each module's primary functional mechanism before its quantitative or resource benefit (`支持……经共享内存传给 ARM 核输出，同时节省了 50% 的内存占用`), name the target beneficiary explicitly on adaptations (`为新核心支持了……`), and follow with the headline deliverable/scale.
+    4. Point out a genuine difficulty briefly only when one actually exists (avoid unframed chronological activity logs and manufactured difficulties).
+  - **Research or in-progress method page**: open with a **plain umbrella concept** (e.g., “机器人的记忆系统”) before introducing specialized mechanism names (“共享技能与情景记忆”“双层记忆构想”), then present the core bottleneck, mechanism design, and current validation progress; describe mechanism endpoints by their **actual technical carrier and function** rather than pointing back to an internal diagram box label (“巩固回慢层”), and when contrasting two complementary mechanisms in speech, optionally close each dense mechanism clause with a brief conceptual role anchor (e.g., `……完成“记忆”；……完成“学习”`) so listeners grasp the functional division immediately.
+  - **Technical-choice page (algorithm, framework, controller)**: lead with (1) what it is (core mechanism), (2) why it fits the scenario, and (3) its key advantage or trade-off. Do not bury the core point under peripheral preconditions or step-by-step operational trivia (such as “确认视野没有遮挡” or “先移动到夹具上方”).
+  - **System-integration or deliverable page**: lead with the core engineering problem, the main architectural idea, and what artifact is produced and delivered downstream. Do not recite component lists, table fields/columns, or illustrative sample IDs (such as `B-01`, `B-02`) as a mechanical inventory.
+  - **External system-survey page**: retain the three-paragraph expert-report skeleton (system positioning and target users → “在技术实现上” one representative mechanism → core focus).
+  - **Academic-talk page**: retain the established research-question, method, empirical evidence, and implication chain.
+- **Describe concrete facts rather than evaluative labels (客观描述事实，替代评价性标签)**: report verified results with concrete venues, topics, industrial platforms, role titles, artifacts, or measured outcomes instead of prestige or evaluative labels (for example, say “本科在 IJCAI 发表过视频目标分割论文” rather than “本科发表过人工智能顶会论文”, and name concrete platforms and roles on first mention), and omit self-deprecating or weakening qualifiers (state “发表” directly instead of “合作发表” when author-order breakdown is not requested). When a setting specifically asks for individual scope or authorship rank, state the concrete responsibility or rank plainly.
 - **No layout narration or source lines**: do not inventory visual elements, components, or repositories, do not append a source line, and do not narrate “第一行是……”“标红部分……”. Name a figure only while citing its content.
+- **Dual-format convention, sentence-per-line rehearsal layout, and bidirectional file check (排练稿按句分行与多格式双向核验)**:
+  - **Rehearsal manuals (排练稿 / 排练手册)**: format multi-sentence slide scripts as **one sentence or one semantic beat per line** (with an optional blank line before a concluding summary or troubleshooting beat) so the speaker's eyes can track position easily on a narrow teleprompter window instead of scanning a dense paragraph; use light breath/pause cues (`/` or `｜`) sparingly only for mid-sentence pauses, and `**加粗**` for vocal emphasis, ensuring the underlying prose still transitions smoothly once markers are stripped.
+  - **Embedded PowerPoint speaker notes and TTS scripts (e.g., `notes_to_audio.py`)**: by default (and whenever TTS is used), write pure spoken prose with zero breath/pause marks (`/` or `｜`), Markdown emphasis (`**`), bracketed stage directions (`[过渡]` / `[停顿]`), headings, bullet markers, or duration lines (retaining clean per-sentence line breaks in PowerPoint notes; spell out numbers or percentages for TTS when literal reading would be awkward, e.g., “百分之六十八”; keep per-slide title/timing note lines only when updating an existing non-TTS deck that already establishes that note-header template).
+  - **Bidirectional check across companion presentation files**: when `.pptx`, legacy `.ppt`, rehearsal `.md`, or packaged submission archives coexist, check each file's SHA-256 against its recorded baseline hash (when available); whenever no baseline exists, timestamps were skewed, or multiple files differ from baseline, compare modification times and diff extracted slide/notes text across formats (extracting legacy `.ppt` notes directly from OLE2 via `ppt-master/scripts/source_to_md/ppt_to_md.py` rather than `soffice --convert-to pptx`, which drops `RT_Notes`). Preserve newer user-edited `.ppt`/`.pptx` wording and sentence breaks as authoritative rather than overwriting from a stale `.md`, strip `｜`/`**` when writing PPTX notes, update word/time summary headers in the rehearsal `.md` and companion metadata, and flag suspected IME homophone typos or cross-view factual discrepancies explicitly rather than silently overwriting user text or propagating typos.
 
 ### 1.7 Audience-resolvable citations (manuscripts vs. slides)
 
@@ -124,10 +161,12 @@ conclusion.
 
 Avoid comparing a method with a framework, a component with a full system, or an averaged score with a single-task score.
 
-### 2.6 Parallelism follows meaning
+### 2.6 Parallelism and shared-head coordination follow meaning
 
 Parallel grammatical forms are useful only when the content is genuinely parallel. Do not shorten or distort terms to make rows,
 bullets, or headings look symmetrical. Semantic precision and intelligibility outrank visual or rhetorical symmetry.
+
+When coordinating two items before a shared head noun (`A 和 B + 中心语`), verify that `A + 中心语` and `B + 中心语` are each idiomatic on their own. If `A` is a physical substance or object whose failure or action requires its own event noun, retain `A`'s event noun rather than truncating it into the shared head (for example, write “刹车油泄漏和充电故障”, not “刹车油和充电故障”), and retain required noun heads rather than truncating modifiers or verbs into bare objects (for example, “传感器标定与滤波技术” after “学习”, or “参考公开招聘信息” rather than “参考公开招聘”).
 
 ### 2.7 Long sentences
 
@@ -161,6 +200,11 @@ Examples:
 Label a component by its actual role: 运行框架、系统软件、计算硬件、通信协议、决策模块. Do not repeat a vendor or project prefix already
 carried by the heading unless needed for disambiguation.
 
+**画布与口播通用自明性（Self-Explaining）**：
+- **禁止凭空抛出无上下文内部词**：画布与口播须让初次接触材料的读者或听众当场读懂，禁止在缺少前文或紧邻解释时直接抛出依赖内部语境的简称或黑话（例如未作交代的“三阶段”“四方链路”“自愈”）。确需使用时，先交代所指或紧邻阐明机制，否则直接展开为直白中文表述。
+- **删去受众无感的底层实现细节**：画布与口播仅保留支撑当前论点或机制理解的信息，去掉与主线无关的底层实现工具名、内部流水线或环境代号（如 `JsonLogic`、`FAT/Mirror`）。
+- **单页主题聚焦**：每一页画布及其对应口播只围绕本页单一主题展开，不将相邻页职责或其他模块的零散内容杂糅进本页。
+
 ### 3.1a Chinese parallel-item punctuation
 
 中文并列项之间统一使用中文顿号（`、`），不使用西文中点（`·`）或随意的斜杠分隔（例如在标题或名词性标签中写“跨工位移动、样件安装、散热测试”，不写“跨工位移动 · 装夹 · 热测”）。中点仅用于英文短语分隔或全稿既定的元数据栏（如“章节 · 汇报人”）。在正文和口述稿中，连续动作或完整事件仍应写成完整分句，避免用顿号堆叠压缩动词短语。
@@ -178,13 +222,12 @@ Match lexical specificity to the target audience's discipline (identified in the
 Translate from the source's meaning and context, not from isolated word frequency. Preserve distinctions such as evaluation versus
 performance, capability versus reported demonstration, framework versus operating system, and latency versus throughput.
 
-Keep an established English term or abbreviation when it is clearer to the intended audience. At first use, provide a Chinese
-explanation or expansion when the audience may not know it; afterwards keep one form.
+Keep an established English term or abbreviation when it is clearer to the intended audience in written reports or on slide canvases. At first use, provide a Chinese explanation or expansion when the audience may not know it; afterwards keep one form. For spoken scripts and speaker notes, apply the two-step calibration in §1.6: leave secondary stack/format/protocol tokens (`TensorRT / ONNX`, `ELF`, `RSP`, `JsonLogic`) on the slide canvas while stating the capability functionally in speech; for concepts actually spoken, expand workflow shorthand (`CI` → `持续集成平台`) and retain foundational CS/systems/robotics identifiers (`DAG`, `gdb-stub`, `IMU/GNSS`, `RISC-V`, `ARM`) alongside established venue/platform proper names (`IJCAI`), optionally paired with a short category noun (`DAG 数据结构`).
 
 ### 3.3 One concept, one name
 
 Establish one canonical name for each concept and use it across the abstract, body, figures, tables, conclusion, slides, and notes.
-Do not alternate between near-synonyms for stylistic variety.
+Do not alternate between near-synonyms for stylistic variety. Pairing an established written abbreviation on a slide canvas (e.g., `CI`) with its canonical Chinese full name in spoken notes (`持续集成平台`) per §1.6 and §3.2 is consistent, provided each channel keeps one fixed form.
 
 Check especially:
 
@@ -195,6 +238,9 @@ Check especially:
 
 These are not automatically synonyms. Choose the term that matches the defined concept, then keep it. If two concepts differ, define
 the difference instead of merging their names.
+
+- **禁止同词异义混用（One name, one concept）**：同一词语在同一页或同一份材料中只能指代同一概念，禁止在相邻模块或同一段落中将同一个词分别指代不同层级、模块或实体（例如在同一页内用“平台”交替指代边缘节点、诊断服务与整套项目）。
+- **标签与正文逻辑对齐**：画布上的栏目标签、卡片标题、表格列头及口播提领语，须与其下方正文保持一致的分类维度与逻辑关系，禁止标签承诺某一维度（如“核心优势”“阶段划分”）而正文填入另一维度（如背景过程或零散获奖信息）。
 
 ### 3.4 Terms are defined before reliance
 
@@ -285,7 +331,7 @@ A component inventory is not a summary. A single feature copied from documentati
 
 Match abstraction level to section scope and keep the core point in the foreground:
 - **Overview sections and architecture slides** state module roles, capabilities, and mechanism categories (for example “触发安全阈值或发生执行异常时立即停机”), rather than enumerating granular failure modes or low-level action steps (such as “样件编号不符” or “移至测试位置上方”).
-- **Detail sections, module pages, and spoken scripts** still lead with the core substance—for a technical choice, what it is, why it fits, and its advantage; for an integration/deliverable page, the core engineering problem, architectural idea, and delivered artifact—rather than burying the main idea under peripheral preconditions, table-field recitations, or illustrative sample IDs.
+- **Detail sections, module pages, and spoken scripts** lead with core substance matched to page type (§1.6)—mission & scope → grouped joint actions → shared effect (primary mechanism before resource/quantitative benefit) → headline deliverable on project/experience pages; plain umbrella concept → bottleneck → mechanism & model/physical carrier (with optional conceptual role anchors) on research pages; what/why/advantage on technical-choice pages; core problem, architectural idea, and delivered artifact on integration/deliverable pages; established skeletons on system-survey and academic-talk pages—rather than chronological activity logs, peripheral preconditions, uncontextualized fault triggers, long entity/component lists, low-level tooling details, table-field recitations, or sample IDs.
 
 ### 5.5 Cross-section technical mechanism consistency and companion-view sync
 
@@ -346,11 +392,11 @@ when the content does not require them.
 
 1. Subjects, predicates, objects, pronouns, and modifier scopes are clear; no dangling opening clause, meta-subject switch, typo, missing character, or truncated word remains.
 2. No hidden subject switch or misaligned comparison remains.
-3. Terms have ordinary, source-faithful meanings, one canonical form, and audience-appropriate specificity (no unnecessary out-of-domain jargon).
+3. Terms have ordinary, source-faithful meanings, one canonical form without same-word different-sense collisions, audience-appropriate specificity (no unnecessary out-of-domain jargon or context-free internal terms such as “三阶段”“四方链路”“自愈”), and aligned label-to-body logic.
 4. Zero AI-coined compressed four-character compounds or unnatural ad-hoc 2–4 character compressions remain (`需修`).
-5. Technical verbs describe actual operations; spoken scripts and speaker notes pass a read-aloud check with natural, uncompressed verbs (no telegraphic `、` stacking or light-verb + compressed-phrase chains).
+5. Technical verbs describe actual operations; spoken scripts and speaker notes pass a read-aloud check in natural spoken Chinese distinct from slide shorthand and follow all §1.6 and §2.6 rules (canvas-vs-spoken division preserving sole/primary quantitative results and formal resource phrasing, audience-calibrated abbreviations without patronizing glosses, shared-head collocations and required noun heads, valid clause subjects across distinct test stages, substantive transitions or macro-section signposts without cold cuts, prospective markers on future plans, sentence-per-line rehearsal `.md` vs. pure-prose embedded notes, and bidirectional companion-file checks).
 6. Causal connectives (`因此`/`所以`/`从而`/`因而`/`由此可见`) satisfy premise-conclusion scope coverage; all connectives encode real relations.
-7. Core mechanism, design rationale (what/why/advantage), and delivered artifact lead each section/page rather than peripheral checks, component lists, or field/ID inventories.
+7. Core substance leads each section/page according to its page-type skeleton (§1.6, §5.4), and each slide stays focused on its single topic without peripheral checks, long entity/component lists, low-level tooling details, uncontextualized fault triggers, or field/ID inventories.
 8. Cross-section and cross-slide technical mechanisms agree with neighboring equations, control laws, and diagrams, and all companion views (headings, cue/summary tables, timings, QA) are synchronized.
 9. Claims preserve evidence strength and conditions; unreported evidence is not treated as proof of absence.
 10. Paragraphs have one job and substantive topic sentences; titles, captions, bullets, and notes follow their own genres.

@@ -22,11 +22,8 @@ file's directory; do not wait for a `SKILL_DIR` variable to be expanded.
 1. `~/AI_SHARED_MEMORY.md`
    - Read `Minimal, Bounded, Dense Outputs` and `Formal declarative register`.
    - This is the canonical source for personal register, density, banned stock phrasing, and formal declarative prose.
-2. `~/.agents/skills/ppt-master/workflows/expert-presentation.md`
-   - Read §5 `Language` for every language-review or substantial rewriting task.
-   - Read §§3–4 as well when the task concerns expert-facing report structure, requirements, shortcomings, or evidence.
-3. `~/.agents/skills/ppt-master/SKILL.md`
-   - Read the `Slide wording` rule only when slides or speaker notes are included.
+2. `~/.agents/skills/ppt-master/workflows/expert-presentation.md` §§2–3 (expert-facing slide decks only, non-language scope)
+   - Consult §§2–3 only when the task concerns BUAA expert-facing slide layout, native deck reuse, or reference page types (never for general wording or spoken-script rules). General Chinese slide-wording, canvas/spoken self-explaining, and spoken-script rules—including the three-paragraph external system-survey spoken skeleton—are owned canonically by `references/language.md` in this skill.
 
 User-supplied assignment rules, venue guidelines, templates, terminology lists, and supervisor comments take precedence over this
 skill's defaults. Facts and citations follow primary sources, not these style files. This skill extends the canonical sources above
@@ -60,7 +57,7 @@ uncompressed spoken prose, cross-section mechanism consistency, user-edit preser
   that merely repeats the preceding text.
 - Review tasks leave files unchanged unless the user separately asks for edits. Rewriting tasks preserve the user's file format and
   citation commands.
-- **Live-file and user-edit preservation (mandatory for edits)**: Before modifying any existing file: (1) re-read the live file on disk—never edit from memory or an earlier draft in the conversation; (2) capture a pre-edit snapshot (e.g., copy to `/tmp/` when the file is untracked or has uncommitted edits, or confirm a clean git working tree) so a mechanical `diff -u` exists after editing; and (3) compare the live file against your prior turn's draft (if any) to identify manual wording, heading, or terminology edits already made by the user. Treat user edits as locked authoritative decisions—use targeted, surgical span edits rather than full-file overwrites and never silently revert them. If a user edit introduces a factual or grammatical defect, flag it explicitly instead of overwriting it.
+- **Live-file and user-edit preservation (mandatory for edits)**: Before modifying any existing file: (1) re-read the live file on disk—never edit from memory or an earlier draft (when companion `.pptx`, legacy `.ppt`, rehearsal `.md`, or submission archives coexist, identify user edits via baseline SHA-256 hashes, modification times, and `ppt_to_md.py` text/notes diffs per `references/language.md` §1.6); (2) capture a pre-edit snapshot (e.g., copy to `/tmp/` when untracked or dirty, or confirm a clean git working tree) so a mechanical `diff -u` exists after editing; and (3) compare the live file against your prior draft to lock manual user edits. Use surgical span edits rather than full-file overwrites; flag factual, grammatical, or IME homophone defects in user text explicitly instead of silently overwriting them.
 - **Chapter and speaker ownership**: When drafting or revising one chapter or part of a multi-chapter report or team deck, identify what adjacent chapters or speakers already own. State only the brief handoff interface (what is received or delivered) and omit re-explaining mechanisms, checks, or background owned elsewhere.
 - **Companion-view synchronization**: When revising a section of a multi-view document (such as a report with an abstract or summary table, or a rehearsal manual with cue cards, section headings, timings, and QA), synchronize every companion view affected by the mechanism, detail, or terminology change while preserving user-locked wording.
 
@@ -99,23 +96,26 @@ chain from `references/structure.md`. Remove repetition at its first redundant o
 Apply one main job per paragraph. A common sequence is claim → evidence or mechanism → analysis → consequence, but compress it when
 the content is simple.
 
-Keep core substance ahead of peripheral details:
+Keep core substance ahead of peripheral details, matched to page or section type (`references/language.md` §1.6):
+- When explaining a **project, engineering, or personal-experience page**, follow `references/language.md` §1.6: bridge from the prior page → establish overall mission & personal end-to-end scope (varying goal phrasing) → group joint core actions under one explicit subject before their shared engineering effect, state primary functional mechanism before resource/quantitative benefit (preserving sole/primary quantitative results in formal prose), and follow with the headline deliverable → note a real difficulty only when present.
+- When explaining a **research or in-progress method page** in speech, open with a plain umbrella concept before specialized mechanism names, name actual model/physical carriers rather than diagram box labels, and optionally close complementary mechanisms with brief conceptual anchors (`完成“记忆”` / `完成“学习”`).
 - When explaining a **technical choice** (algorithm, framework, controller), lead with what it is, why it fits the problem, and its advantage or trade-off rather than reciting peripheral preconditions or low-level operational steps.
 - When explaining a **system integration or deliverable section/page**, lead with the core problem, architectural idea, and delivered artifact rather than enumerating low-level components, table columns, or illustrative sample IDs.
+- **External system-survey pages** and **academic-talk pages** retain their respective skeletons (system positioning → representative implementation → core focus; research problem / method → evidence → implication).
 - Verify **cross-section and cross-slide technical mechanism consistency**: inspect neighboring slides' or sections' actual equations, control laws, and diagrams before wording stage handoffs—do not infer handoff mechanics from titles alone—and ensure prose descriptions and all companion views (headings, cue/summary tables, timings, QA) agree with them.
 
 ### 4. Revise language by genre
 
 Apply `references/language.md` in this order:
 
-1. grammatical and semantic correctness (subject-predicate match, no dangling opening clauses with meta-subject switches, zero typos/missing characters/truncated words, valid premise-conclusion scope on causal connectives such as `因此`/`所以`/`从而`/`因而`/`由此可见`);
+1. grammatical and semantic correctness (subject-predicate match, shared-head coordination collocations and required noun heads per `references/language.md` §2.6, no dangling opening clauses with meta-subject switches, zero typos/missing characters/truncated words, valid premise-conclusion scope on causal connectives such as `因此`/`所以`/`从而`/`因而`/`由此可见`);
 2. evidence strength, scope, and cross-section technical mechanism consistency (including companion-view sync);
-3. terminology consistency, **audience-calibrated vocabulary** (replacing unnecessary out-of-domain jargon with plain Chinese while keeping load-bearing technical terms), and **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions**;
+3. terminology consistency, **audience-calibrated vocabulary** (replacing unnecessary out-of-domain jargon with plain Chinese, glossing genuinely unfamiliar internal/cross-discipline terms while keeping load-bearing technical terms and never adding patronizing baby-talk glosses to self-explanatory domain terms), and **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions**;
 4. paragraph coherence, core-first abstraction, and information density;
 5. register, natural speakability, rhythm, and concision.
 
 Report prose normally uses complete declarative sentences. Titles, captions, table headers, and labels may use precise noun phrases.
-Speaker notes and spoken scripts use **natural, speakable formal Chinese prose** about the subject: keep full, uncompressed verbs and explicit clauses—no telegraphic `、` stacking of abbreviated actions and no hiding compressed actions behind empty light verbs (`完成/实现/开展 + 压缩短语`); every spoken sentence must pass a read-aloud check—calibrate domain terms to the target audience, and do not narrate slide layout.
+Speaker notes and spoken scripts use **natural, speakable Chinese prose** optimized for immediate listener comprehension—follow `references/language.md` §1.6 and §2.6 as the single canonical rule set.
 
 ### 5. Mandatory verification gate (independent subagent audit)
 
@@ -132,7 +132,7 @@ Only isolated typo, punctuation, or single-word fixes of ≤2 sentences within o
    - the task frame (genre, target audience/discipline, adjacent chapter/speaker ownership, explicit user corrections/constraints, and any user manual edits detected on disk before editing);
    - grounding source materials (slides, equations, diagrams, or primary papers) required to verify technical mechanism consistency and evidence alignment.
 3. **Enforce the fail-fast gate**:
-   - The verifier must audit all 10 items in `references/review.md` §8.2—grammar/typos/dangling meta-subject clauses, causal connective premise-conclusion scope, AI-coined 4-char compounds and ad-hoc 2–4 char compressions (`需修`, never downgraded), spoken-prose verb naturalness, core-first substance vs. peripheral detail/field recitation, adjacent-chapter repetition, audience-inappropriate jargon, cross-section mechanism consistency + companion-view sync, evidence fidelity/banned register, and zero reverted user edits—and end with `VERDICT: PASS` (zero `需修` defects) or `VERDICT: FAIL`.
+   - The verifier must audit all 10 items in `references/review.md` §8.2 and end with `VERDICT: PASS` (zero `需修` defects) or `VERDICT: FAIL`.
    - On `FAIL` (or missing verdict): re-read the live file on disk, capture a fresh pre-edit snapshot, fix every `需修` item surgically without reverting user edits, and re-run independent verification (up to 2 rounds). Clean up any temporary `/tmp` snapshot after `PASS`. Never deliver silently with unresolved `需修` findings; surface any remaining `需本人判断` items explicitly.
 4. **No-skip discipline and unavailable-delegation fallback**: Do not bypass the verifier under excuses such as "I already checked carefully", "it is only one slide", "the user wants a quick reply", or "this is already the second revision". Never invoke an external agent CLI via shell. Only when the runtime genuinely provides no native subagent/delegation tool, run the exact 10-point checklist in `references/review.md` §8.2 as a dedicated cold-read pass over the final disk file and diff, fix all `需修` defects, and explicitly disclose in the delivery note that independent subagent delegation was unavailable.
 

@@ -305,3 +305,91 @@ Revised:
 > 机械臂到达安装位置上方后，系统切入接触柔顺控制阶段，依据腕部六维力反馈计算位姿修正量并叠加到原定轨迹上，完成最后几厘米的下压；样件固定好后，机械臂撤出测试区域。
 
 Rule: ensure stage handoffs match neighboring equations (do not state an exclusive “移交控制权” when the next slide's admittance law adds $\Delta x$ onto the trajectory), and replace unnecessary out-of-domain mechanical jargon (“预装夹位”“名义轨迹”“装夹”“风道”) with plain Chinese for a non-mechanical audience.
+
+## 25. Project/experience spoken script: bridge, lead with the overall objective, expand workflow shorthand, and drop low-level tooling
+
+Original (spoken script):
+
+> 对照岗位要求，我在全职工作中负责 CI 平台 V2 重构｜先引入 JsonLogic 规则引擎，在 FAT/Mirror 环境下配置审批、构建、回滚与发布四方链路，兼容旧流水线后逐步替换，解决了无权限审计、发布周期长的问题，服务平台组、测试组、运维组、发布组和安全组五个团队。
+
+Revised (spoken script, assuming the preceding slide covered system-development experience):
+
+> 积累了前期系统开发经验后，在全职期间，我工作的一部分是持续集成平台的重构，总体目标是缩短发布周期，并补齐权限审计。具体做法是引入统一的规则引擎，把审批、构建、回滚和发布环节串联起来，服务了平台、测试、运维等多个团队；过程中主要的难点在于需要兼容旧流水线，上线时采取了先兼容、再逐步替换的方式。
+
+Rule: follow the project/experience page skeleton (cross-slide bridge → overall objective → concrete actions and deliverables → genuine difficulty briefly stated), remove exam-answer framing (“对照岗位要求”) and hard-cut `｜`, state actual work share accurately (“我工作的一部分是……” rather than implying the entire full-time job was one project), expand workflow shorthand into full Chinese names in speech (`CI` → `持续集成平台`; see §28 for retaining foundational CS/systems identifiers), remove redundant overlays (`V2 重构` → `重构`) and written contractions (`无`), drop low-level tooling (`JsonLogic`, `FAT/Mirror`) and context-free internal terms (`四方链路`), summarize long team lists instead of reciting five names, and preserve original facts without inventing mechanisms.
+
+## 26. Spoken phrasing: natural chronological flow, objective outcomes, split modifiers, and exact subject-predicate match
+
+Original (spoken script):
+
+> 一方面，我本科期间合作发表了一篇面向工业场景的基于多传感器融合的无标注缺陷检测顶会论文；另一方面，进入研究生阶段后我将这套方法迁移至嵌入式平台，针对系统亟需降低推理延迟的问题做了部署优化。从匹配度看，目标岗位覆盖算法研发与底层部署。
+
+Revised (spoken script):
+
+> 本科阶段，针对工业场景的缺陷检测任务，我基于多传感器融合设计了一套不需要人工标注的检测方法，并在 IJCAI 发表了一篇论文。进入研究生阶段后，我把这套方法迁移到了嵌入式平台，针对系统迫切需要降低推理延迟的问题，重点优化了推理部署。目标岗位的需求覆盖算法研发与底层部署，这两段前后衔接的经历正好对应这两个核心方向。
+
+Rule: recount chronological experience in real temporal order instead of using parallel “一方面……另一方面……”; describe verified outcomes concretely by venue, topic, or artifact rather than substituting evaluative labels (e.g., “在 IJCAI 发表过视频目标分割论文” rather than “发表过人工智能顶会论文”), and omit self-deprecating qualifiers (“发表” rather than “合作发表” when author-order breakdown is not requested); split long pre-nominal `的` chains and convert written contractions (`无`/`至`/`亟需`) into natural spoken Chinese while retaining accurate verbs; and keep spoken subject-predicate pairs exact (“目标岗位的需求覆盖……” rather than “目标岗位覆盖……” when referring to role requirements).
+
+## 27. Canvas and spoken self-explaining: remove context-free internal terms, align labels with body logic, and prevent same-word collisions
+
+Original (slide card and matching spoken note):
+
+> 卡片标题：三阶段自愈架构
+> - 感知阶段：使用平台采集传感器日志
+> - 诊断阶段：平台汇总异常并定位根因
+> - 恢复阶段：自动执行策略回滚，同时展示平台在高校竞赛中的获奖情况
+>
+> 口播备注：这套三阶段自愈架构由平台完成日志采集、根因定位和策略回滚，同时该平台也获得过高校竞赛奖项。
+
+Revised (when the three components correspond to the edge node, diagnostic service, and control system; move the competition award to an achievements slide):
+
+> 卡片标题：异常监测与自动恢复流程
+> - 状态监测：边缘节点采集传感器日志
+> - 根因定位：诊断服务汇总异常并定位根因
+> - 自动恢复：控制系统自动执行策略回滚
+>
+> 口播备注：在异常监测与自动恢复流程中，边缘节点先采集传感器日志，诊断服务汇总异常并定位根因，随后控制系统自动执行策略回滚。
+
+Rule: make slides and spoken prose self-explaining—replace context-free internal shorthand (“三阶段”“自愈”) with transparent descriptions, keep one word bound to one concept rather than letting “平台” refer to three different entities on the same page, align every label's dimension with its body text, unpack compressed spoken verb chains into full verbs, and move off-topic content (such as competition awards) to its own dedicated slide so each page stays focused on its single topic.
+
+## 28. Spoken script vs. slide canvas division: group core actions before shared effect, lead with mechanism before quantitative benefit, and retain recognizable CS terms
+
+Original (rehearsal script packed into one dense paragraph across four slides; the slides already display: Slide A `制造与仓储场景劳动密集型与危险作业机器人替代需求`; Slide B `阶段拆分、统一触发与基于 DAG 的企业发布规范前置单次编排时序校验 → 降低配置难度、提升可复用性；核心模块单元测试覆盖率 22%→45%+；支撑 700+ 应用 5000+ 次合规生产发布`; Slide C `借助 Linux ARM 核为新引入的裸机 RISC-V 小核独立构建跨核日志（节省 50% RISC-V 内存占用）与 GDB Stub 适配，完成 ELF 段对齐缺陷临时规避并上报华为编译器团队`; Slide D `入职后阶梯：端侧部署与整机联调 → 逐步主导复杂场景架构设计`):
+
+> 之所以转向工业机器人，是因为制造和仓储有大量劳动密集与危险作业，需要机器人从实验室演示走向稳定部署。｜在持续集成重构中，我拆分可复用阶段并统一触发规则，降低了配置难度，提升可复用性，核心模块单元测试覆盖率从 22% 升到 45% 以上；同时借助 DAG 数据结构设计算法，针对企业发布规范里发布间隔严格的难点只算明确等待、不计普通任务耗时，把复杂时序校验压缩到一次编排中，截至今年三月支撑七百多个应用五千多次合规生产发布。｜在底层项目中，目标是借助 Linux ARM 核给新引入的裸机 RISC-V 小核独立补齐两套调试工具：一套是跨核日志展示系统，省内存的同时支持 RISC-V 小核经共享内存传消息给 ARM 核输出；一套是 gdb-stub 适配，支持读写内存、寄存器和设置断点。排查数据缺失时，我定位出自研编译器的段对齐缺陷，做了临时规避并上报编译器团队。｜基于以上研发积累，入职后，我先独立承担端侧部署和整机联调，逐步主导复杂场景架构设计。
+
+Revised (rehearsal `.md` formatted one sentence/beat per line, adding substantive cross-slide transitions, keeping subsidiary metrics and low-level rules on the slides, and preserving the sole quantitative engineering result on the debug slide):
+
+> 当前，制造和仓储等行业有许多劳动密集型工作和较为危险的工作，这些都可以借助机器人来完成。
+>
+> 系统迭代离不开工程基础。在持续集成平台的重构中，我拆分可复用阶段并统一触发规则，使用 DAG 数据结构设计算法把企业发布规范中复杂的时序校验压缩到一次编排中，降低了配置难度，提升了可复用性。
+> 截至今年三月，新平台支撑了**七百多个应用五千多次合规生产发布**。
+>
+> 除了上层平台，机器人还离不开底层调试。在底层调试项目中，我借助 Linux ARM 核给裸机 RISC-V 小核独立做了两套工具：
+> 一套是跨核日志展示系统，支持 RISC-V 小核经共享内存传消息给 ARM 核输出，同时节省了 **50% 的 RISC-V 内存占用**；
+> 一套是 gdb-stub 调试代理，为新核心支持了 gdb 风格的远程调试能力。
+>
+> 开发中，我还定位出**自研编译器的段对齐缺陷**，做了临时规避并上报华为编译器团队。
+> 基于以上研发积累，入职后，我计划先独立承担**端侧部署和整机联调**，逐步主导复杂场景架构设计。
+
+Rule: (1) motivate target directions with concrete real-world tasks (supplying explicit anaphoric subject `这些` after an existential `有` clause) rather than “之所以……是因为……走出实验室演示” slogans, and connect consecutive slides with substantive bridges (`系统迭代离不开工程基础`、`除了上层平台，机器人还离不开底层调试`); (2) leave subsidiary sub-metrics (`22% → 45%+`) and low-level rule mechanics on the slide canvas, **group joint technical actions under one explicit subject before stating their shared engineering effect**, **state each module's primary functional mechanism before its resource/quantitative benefit while keeping source-backed sole/primary quantitative results** (`节省了 50% 的 RISC-V 内存占用`, never reducing technical resource effects to casual `省内存`), and name both a concrete tool subject (`gdb-stub 调试代理`) and target beneficiary (`为新核心支持了……`); (3) in spoken engineering descriptions, prefer `使用` on self-implemented data structures/algorithms (`DAG 数据结构`) and `借助` on external entities/companion hardware (`机器人`、`Linux ARM 核`), mark extra deep-dive discoveries with `还`, specify counterpart team ownership when bare “团队” would be ambiguous, and mark future stages with prospective markers (`计划`).
+
+## 29. Substantive cross-slide transitions, role-requirement bridging, no patronizing glosses, shared-head collocations, and research conceptual anchors
+
+Original (embedded PowerPoint speaker notes—pure prose without `｜`/`**`—across cover, role-requirement, competency-match, system-integration, and research slides; the requirements slide lists `制造与物流场景劳动密集型及高危作业需求` and public job postings for `具身智能系统研发工程师`, the competency slide maps four matched engineering/research projects against three gaps, the integration slide records `室内后轮架起台架测试 + 场地自动驾驶实车验证；排除网络不通、电池鼓包、刹车油泄漏及充电故障`, and a dedicated four-path improvement-plan slide follows later in the deck):
+
+> 各位评委老师好，我是北京航空航天大学 2026 级博士研究生张明，我的意向岗位是具身智能系统研发工程师，包括模型开发和机器人系统集成。
+> （背景页结句：现在在北航读博，转向具身智能。紧接岗位需求页，无衔接：）制造和物流行业有许多劳动密集型工作和危险工作。从科研院所和机器人企业的招聘看，目标岗位的需求覆盖模型研发到现场交付全流程，包括模型训练和评测、让模型本地跑得快的端侧推理优化、整机部署联调和跨团队工程治理。
+> 从这些需求看，我的四段经历和岗位有一定匹配度，分别对应实车集成、具身记忆研究、平台重构与底层调试；不过我在端侧推理优化、多机分布式训练和评测、复杂场景真机运行这些方面还有一定差距。
+> 实车项目里，我从室内抬车测试到现场自动驾驶完成了实车验证，整个流程里解决了网络不通、电池鼓包、刹车油和充电故障等各类问题。
+> 在研的双层记忆构想中，慢层总结通用规律；快层不再重复记，只记单靠共享知识和当前画面推不出的本轮事实，比如被遮挡物体的落点；系统周期性把新经验巩固到模型参数里，完成学习过程。
+
+Revised (embedded PowerPoint speaker notes):
+
+> 各位评委老师好，我是北京航空航天大学 2026 级博士研究生张明，我的意向岗位是具身智能系统研发工程师，下面汇报我的求职规划。
+> （背景页结句：现在在北航读博，方向是具身智能。）下面介绍目标职业的核心需求。当前，制造和物流等行业有许多劳动密集型工作和较为危险的工作，这些都可以借助机器人来完成。从科研院所和机器人企业的公开招聘启事来看，具身智能系统研发工程师的工作内容一般覆盖从模型研发到现场交付的全流程，包括模型训练和评测、端侧推理优化、整机部署联调等。
+> 从这些需求看，我的四段经历分别对应实车集成、具身记忆研究、平台重构与底层调试，与目标岗位有较好的匹配度；不过我在端侧推理优化、多机分布式训练等方面经验不足，后续会结合博士培养进一步加强储备。
+> 实车项目里，我先在室内将车轮架起完成了架车测试，在户外场地也完成了自动驾驶实车验证；整个流程里解决了网络不通、蓄电池鼓包、刹车油泄漏和充电故障等各类问题。
+> 在研的双层记忆构想中，慢层总结通用规律；快层不再重复记，只记单靠共享知识和当前画面推不出的本轮事实，比如被遮挡物体的落点，完成“记忆”；系统周期性把新经验巩固到模型参数里，完成“学习”。
+
+Rule: (1) keep cover self-introductions compact when a dedicated requirements slide unpacks role scope later, allow concise spoken section signposts (`下面汇报……`、`下面介绍……`) in speaker notes while stating current doctoral focus neutrally (`方向是……`); (2) avoid cold cuts across macro-sections, connect industry tasks to the named role in job postings (`公开招聘启事`) and its typical scope (`一般覆盖……`), sample multi-card lists with `等` instead of reciting every card or abstract bucket (`跨团队工程治理`), and avoid redundant colloquial glosses (`让模型本地跑得快的`) on transparent technical terms (`端侧推理优化`); (3) on competency-match slides when the improvement-plan slide comes later, state supported fit plainly without self-undermining `有一定……还有一定……` repetition and close sampled capability gaps (`经验不足`) with a prospective forward commitment (`后续会……进一步加强储备`); (4) separate distinct test stages into clauses with valid human/system subjects (`完成了架车测试` vs. `在户外场地也完成了自动驾驶实车验证`, not `*现场自动驾驶完成了实车验证`) and ensure every coordinated item collocates with a shared head noun (`刹车油泄漏和充电故障`, not `*刹车油和充电故障`); (5) optionally close complementary research mechanisms with brief conceptual anchors (`完成“记忆”` / `完成“学习”`).

@@ -187,13 +187,13 @@ Keep detail at the level where it is used, and foreground the core point at ever
 - methods: reproducible procedure and parameters;
 - appendix: extended evidence and supplementary process;
 - working notes: retrieval records and private paths;
-- speaker notes and spoken scripts: natural verbal explanation that does not duplicate slide text; lead technical-choice pages with what the method is, why it fits, and its advantage, and lead system/deliverable pages with the core engineering problem, architectural idea, and delivered artifact rather than reciting peripheral preconditions, component inventories, table columns, or illustrative sample IDs. When revising a spoken section, keep any companion cue table, heading, timing estimate, and QA entry in sync.
+- speaker notes and spoken scripts: natural verbal explanation matched to page type (`references/language.md` §1.6, §5.4) that separates slide-canvas precision (subsidiary sub-metrics, full multi-card lists, full test caveats, low-level protocol details) from the spoken high-level arc (formal resource phrasing, sole/primary quantitative results, and `等` sampling of parallel cards) while keeping each page focused on its single topic—rather than reciting chronological activity logs, peripheral preconditions, uncontextualized fault triggers, long entity/component inventories, low-level implementation tooling, table columns, or sample IDs. When revising a spoken section, check `.pptx`, legacy `.ppt`, and `.md` bidirectionally via `ppt_to_md.py` (`references/language.md` §1.6) and keep companion cue tables, headings, timings, and QA entries in sync.
 
 ## 6. Structural audit
 
 1. The report's research question or purpose is explicit.
 2. Every major section contributes to answering it, without duplicating content owned by adjacent chapters or co-speakers.
-3. Each technical-choice or deliverable section foregrounds its core rationale and output rather than burying the main idea under peripheral steps or field lists.
+3. Each section or slide stays focused on its single topic and follows its page-type skeleton, foregrounding the overall objective, core rationale, or delivered artifact rather than burying the main idea under activity logs, peripheral steps, long entity lists, low-level tooling, or field lists.
 4. Existing work is compared on dimensions that matter to the question.
 5. The stated gap follows from requirements and evidence.
 6. Methods or analytical procedures can be reproduced, technical mechanisms and stage handoffs agree across sections, equations, and diagrams, and companion views (headings, summary/cue tables, timings, QA) stay synchronized with revised body or spoken text.
