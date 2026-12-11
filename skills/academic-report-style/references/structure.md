@@ -93,6 +93,9 @@ question, material, method, and contribution.
 Avoid a long general history that does not affect the research question. The final introduction paragraph should identify what the
 report actually examines or contributes, not merely announce the following section order.
 
+State each research question with dimensions the reader understands on entry; the solution or finding that later sections establish
+stays out of the question (`language.md` §3.4).
+
 ### 2.5 Related work or research status
 
 Group work by mechanism, task formulation, or evaluation dimension. For each group, explain representative approaches and the evidence

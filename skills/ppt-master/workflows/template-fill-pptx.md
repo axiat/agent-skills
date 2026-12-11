@@ -176,7 +176,7 @@ The plan structure:
 
 - Cover pages: replace title / subtitle / author only.
 - Chapter pages: use short section labels.
-- Dense content pages: compress material to bullets matching the existing slot capacity.
+- Dense content pages: fit the slot capacity by selecting fewer points, keeping each in complete wording; never compress phrases into coined labels to fit (academic-report-style `language.md` §3.1). When the source is the user's own long report condensed for a short talk, use [`report-to-short-deck.md`](report-to-short-deck.md).
 - Decorative or image-heavy pages: avoid forcing long prose into label-sized slots.
 - Repeated source pages: every repeated entry must carry a distinct purpose and replacement set; avoid visual repetition unless the repeated layout expresses the same rhetorical pattern.
 - Reordered source pages: verify the new sequence reads as a coherent story; template page numbers, decorative section markers, and notes must be updated to match the output order.

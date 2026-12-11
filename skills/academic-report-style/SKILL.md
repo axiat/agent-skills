@@ -143,7 +143,9 @@ not reported as a defect.
 
 ## Revision behavior
 
-Prefer the smallest rewrite that resolves the problem. Retain the author's argument and established terminology. Rebuild a sentence
+Prefer the smallest rewrite that resolves the problem. Retain the author's argument and established terminology (terms standard in
+the field or formally defined in the source; coined labels in a draft, including the author's own report, are expanded under
+`references/language.md` §3.1). Rebuild a sentence
 or paragraph only when local substitution cannot repair its logic.
 
 When two corrections are defensible, choose the one that preserves more of the source. Present an alternative only when it changes

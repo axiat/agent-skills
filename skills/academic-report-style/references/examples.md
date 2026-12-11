@@ -425,3 +425,28 @@ Revised:
 > 图 2.1 图题：五个共享同一模型与提示词的同质智能体的多轮辩论过程
 
 Rule: follow the three tiers in `language.md` §3.2a, aligned with GB/T 7713.2—2022. Ordinary objects use the field's standard word without personification (`智能体`, not `成员`/`少数派`). A reused core term is anchored once at its first body definition as `**中文术语**（English Term，缩写，即……）` and then reused as plain text. The abstract and captions state the meaning directly, so they stay self-explanatory without the bold anchor.
+
+## 32. Short-talk slides from one's own report: scope titles, questions without answers, expanded draft labels, static comparison
+
+Original (agent drafts of a five-page group-talk section condensed from the presenter's own 40-page report, which was still being revised; the P3 bullet and the figure labels come from an intermediate revision, the rest from the first draft):
+
+> P3 主标题：研究问题一：适用条件与负收益判据
+> P3 副标题：上下文污染隔离、跨主体隐私隔离与两项负收益条件
+> P4 主标题：研究问题二：异源分片控噪与拓扑裁剪节流
+> P1 研究问题二：确需协作时，如何控噪、裁剪拓扑并阻断长程偏离？
+> P4 要点：分片交互控噪准则：采用按序发言（One-by-One）配合中心摘要策展……且需 40 题调图
+> P3 要点：……仍显著优于单智能体，F1 由 7.23 升至 24.38。
+> P4 图内标签：版本化共享黑板；单调版本守卫
+
+Revised (the presenter's final deck):
+
+> P3 主标题：研究问题一：多智能体的适用条件
+> P3 副标题：两类适用条件与两类不适用情况
+> P4 主标题：研究问题二：多智能体通信方式设计
+> P4 副标题：关于按序发言、中心摘要提炼、交流拓扑成本核算、外部工具核验的讨论
+> P1 问题二（通信与核验）：确需协作时，该如何设计通信方式（包括发言时序、交流拓扑、上下文管理方式与结果核验机制），才能提升准确率并控制通信开销？
+> P4 要点：采用按序发言配合中心节点统一提炼摘要……且需 40 道校准样本学习拓扑
+> P3 要点：在长文档问答上仍显著优于单智能体（F1 得分 7.23 对比 24.38）。
+> P4 图内标签（改 .tex 后重新截图）：带版本控制的共享黑板；校验版本不回退
+
+Rule: (1) the main title names the scope the page focuses on, and the subtitle bar condenses its content or states how it unfolds; neither strings together representative mechanism words or the page's panels (`language.md` §7); (2) the opening question names the dimensions asked about, while “控噪”“裁剪拓扑” are answers presented on later pages (`language.md` §3.4); (3) labels from the presenter's own draft and from inside its figures are expanded like any other coinage (`language.md` §3.1); (4) scores of two different systems are compared statically (`language.md` §2.5). The full deck pair is in `~/ppt-templates/references/report_to_short_talk/对照示例/`.

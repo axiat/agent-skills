@@ -161,6 +161,8 @@ conclusion.
 
 Avoid comparing a method with a framework, a component with a full system, or an averaged score with a single-task score.
 
+Scores of different systems, architectures, or configurations on the same benchmark are a static comparison: write `A 为 x，B 为 y`, `x 对比 y`, or `较单智能体提高 Δ`. Change verbs such as `由 x 升至 y` and `从 x 降到 y` describe one system changing across rounds, training steps, or versions; applied to different systems they describe a process that did not happen (`F1 由 7.23 升至 24.38` → `F1 得分 7.23 对比 24.38`).
+
 ### 2.6 Parallelism and shared-head coordination follow meaning
 
 Parallel grammatical forms are useful only when the content is genuinely parallel. Do not shorten or distort terms to make rows,
@@ -223,6 +225,7 @@ Examples:
   - 例：「热测」「精停」「测后」「翅片几何」「留档剔除」→ 分别展开为「散热测试」「精确停靠」「测试后」「散热样件外形」「保留原始记录并排除在比较之外」。
   - 判定标准：如果一个二至四字压缩词或四字短语既不是标准中文词，也不是该学科文献中稳定通用的固定术语，而是写作时临时拼凑出来的压缩标签，一律判定为严重违反（`需修`）并展开重写。
   - 适用范围：为缩短句长（§2.7）、追求对称或节省版面而产生的压缩同样适用本条；英文术语的字面直译压缩并拟人化的造词（例如把 homogeneous agents 写成未经界定的「同质成员」）也属于本条，按 §3.2a 的三档方式处理。本条优先级高于 §2.7 的句长偏好：二者冲突时保留较长但不含压缩词的表达。
+  - **源文档草稿不构成术语依据**：作者本人的报告、论文或讲稿仍在修订，或带有早期草稿痕迹时，其中的临时复合修饰词（如“同质成员”“单调版本守卫”“强因果串行状态耦合”“非对称核验”“摘要策展”“双基线账本”）不因出自源文档而豁免本条，搬入摘要、幻灯片、图内标签或讲稿前同样展开。只有该学科文献中稳定通用的术语，或源文档按 §3.2a 正式界定过的术语，才按既定术语保留。源图表内部的标签同样适用：作者持有图源（.tex、TikZ、绘图脚本）时，先在图源中改写再截图（例：“单调版本守卫”→“校验版本不回退”，“底座已饱和或成本倒挂”→“单智能体已够用或成本高于收益”）。
 
 Label a component by its actual role: 运行框架、系统软件、计算硬件、通信协议、决策模块. Do not repeat a vendor or project prefix already
 carried by the heading unless needed for disambiguation.
@@ -289,7 +292,9 @@ are self-explanatory. Handle each English concept by one of three tiers.
    anchor belongs at the first definition in the body, not in the abstract, titles, or captions.
 
 Channel-specific use: slide canvases may use the parenthesized English (`同质智能体（Homogeneous Agents）`) with the definition in a
-short label or the speaker notes, without bold anchors; speaker notes and spoken scripts state the Chinese meaning in speech and
+short label or the speaker notes, without the bold anchor format; a cross-discipline standard term on which the page's conclusion
+depends (for example “鞅” for a computer-science audience) carries the full `（English Term，即……）` definition inline at its first
+canvas use and may be one of the page's key-phrase emphases (§7); speaker notes and spoken scripts state the Chinese meaning in speech and
 omit the parenthesized English (§1.6). A calque that is neither a standard term nor anchored at first use is an ad-hoc compression
 under §3.1 (`需修`).
 
@@ -316,8 +321,14 @@ the difference instead of merging their names.
 Define an unfamiliar term's role and context at or before its first use, before later analysis relies on it (GB/T 7713.2—2022 requires
 non-common terms and abbreviations to be explained at first occurrence; §3.2a gives the format).
 
-Avoid introducing non-standard acronyms that are rarely reused. Retain source terminology unless a local terminology list says
-otherwise.
+Avoid introducing non-standard acronyms that are rarely reused. Retain source terminology that is standard in the field or formally
+defined in the source (§3.2a) unless a local terminology list says otherwise; ad-hoc labels in a source draft are expanded under §3.1.
+
+**Questions precede their answers.** A research question stated in an introduction, an abstract's purpose sentence, or a deck's
+opening slide uses dimensions the reader understands on entry (“该如何设计通信方式（包括发言时序、交流拓扑、上下文管理方式与结果核验机制），
+才能提升准确率并控制通信开销”). The specific solution that later evidence selects (“中心摘要提炼”), a task form not yet introduced
+(“分片噪声”), or a conclusion verb (“控噪”“裁剪拓扑”) placed inside the question presupposes the answer and confronts the reader with terms
+defined only later. The same holds for titles and labels on any page that precedes the page presenting the answer.
 
 ## 4. Claims, evidence, and degree
 
@@ -450,6 +461,8 @@ when the content does not require them.
 ## 7. Titles, captions, tables, and lists
 
 - Titles and section headings name the subject or claim category without narrating the document. Restrict “从 A 到 B” titles to a single entity progressing along one continuum (e.g., coarse to fine, simulation to hardware); never pair an input and an output or two distinct objects into a decorative “从 A 到 B” title (e.g., “从获准程序到可信记录”). Name the core object directly as a noun phrase.
+- **Slide title hierarchy**: the main title (H1) names the scope the page focuses on, at the level of the question the page answers within the deck (“研究问题一：多智能体的适用条件”“多智能体通信方式设计”). It names a scope, not the page's content: picking representative mechanism or result words from the page (“异源分片控噪与拓扑裁剪节流”) or joining the page's panels into “A 与 B”“A、B 与 C” (“工程选型矩阵、真值核验黑板与跨模块展望”) fails. A coordinate main title is valid only when the scope itself consists of parallel items of equal rank, such as a module overview naming its two research questions. The subtitle bar (H2) states the page's condensed content (“两类适用条件与两类不适用情况”) or how the page unfolds (“关于按序发言、中心摘要提炼、交流拓扑成本核算、外部工具核验的讨论”) in plain words; a loose `关于……的讨论` form is preferable to compressing labels to fit a short bar. Panel headings name each panel's specific object or finding. Every level follows §3.1 and §3.4: no coined labels and no term that a later page introduces.
+- **Slide key-phrase emphasis**: in bullet cards, mark one or two decisive phrases per bullet (about 2–10 characters: the mechanism or result that decides the conclusion, such as “期望准确率不随讨论轮次增加而提高”“中心节点统一提炼摘要”) in the deck's accent color, bold. The emphasis stays on the phrase rather than the full sentence, replaces summary banners, and is separate from the §3.2a term anchor.
 - Figure captions identify what the figure shows and any condition needed to read it. Prefer a concise noun phrase; do not merely
   retell visible layout, and on slides do not retell the process already shown in the figure.
 - Figures, tables, and their captions in written reports are self-explanatory when read apart from the body (GB/T 7713.2—2022): no bare
@@ -475,3 +488,4 @@ when the content does not require them.
 10. Paragraphs have one job and substantive topic sentences; titles, captions, bullets, and notes follow their own genres.
 11. Intra-document repetition, adjacent-chapter/co-speaker overlap, filler, decorative jargon, canned contrast, and self-navigation are removed.
 12. Necessary limitations and uncertainty remain precise, and the revision introduces no new factual claim.
+13. Slide titles follow the §7 hierarchy (main title = scope, subtitle bar = condensed content or unfolding); opening questions and early titles use no later answers (§3.4); scores of different systems are compared statically (§2.5); labels carried over from a source draft or from inside its figures are expanded (§3.1).
