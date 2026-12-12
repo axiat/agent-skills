@@ -108,7 +108,7 @@ Original:
 
 Revised when the paragraph's evidence shows that communication overhead grows with agent count:
 
-> 协作收益可能被随成员数量增长的通信开销抵消。
+> 协作收益可能被随智能体数量增长的通信开销抵消。
 
 Rule: replace an empty importance marker with the specific trade-off supported by the paragraph. Use “可能” only when the evidence does not establish the effect
 unconditionally.
@@ -121,21 +121,25 @@ Original:
 
 Revised:
 
-> 协调器汇总各成员结果并执行投票。实验结果显示，该机制在[条件]下降低了[成本指标]。
+> 协调器汇总各智能体结果并执行投票。实验结果显示，该机制在[条件]下降低了[成本指标]。
 
 Rule: separate the mechanism from the measured outcome and preserve the conditions that support the outcome.
 
-## 11. Preserve a necessary scope condition
+## 11. Preserve the core premise while stripping stacked defensive qualifiers
 
-Original:
+Original (missing core premise):
 
 > 该方法适用于资源受限场景。
 
-Revised when the method requires a shared state store:
+Original (stacked defensive qualifiers and personified noun):
 
-> 在成员能够访问共享状态存储的条件下，该方法适用于资源受限场景。
+> 除单纯优化通信延迟外，在未引入额外硬件加速且评测多个分布式基准的设定下，当各成员能够访问共享状态存储时，该方法往往适用于资源受限场景。
 
-Rule: concision must not remove the prerequisite that determines applicability.
+Revised when applicability requires access to a shared state store:
+
+> 在各智能体能够访问共享状态存储的条件下，该方法适用于资源受限场景。
+
+Rule: retain the decisive premise that determines whether the claim holds (`在各智能体能够访问共享状态存储的条件下`), strip stacked defensive caveats and secondary benchmark reminders in synthesis statements (`language.md` §4.3, §4.5), and use the standard technical noun (`智能体`, avoiding personified `成员`, `language.md` §3.2a).
 
 ## 12. Convert defensive limitation into positive scope
 
@@ -193,7 +197,7 @@ Original:
 
 Revised pattern:
 
-> 协调器先聚合各成员的关键证据，再依据投票规则生成团队决策。图中结果显示，在[条件]下，该机制使[指标]由[初值]变为[结果]。
+> 协调器先聚合各智能体的关键证据，再依据投票规则生成汇总决策。图中结果显示，在[条件]下，该机制使[指标]由[初值]变为[结果]。
 
 Rule: use formal spoken prose about mechanism and evidence. Fill values from the actual source.
 
@@ -402,13 +406,13 @@ Original:
 
 Revised:
 
-> 当各智能体使用相同的短文本输入且缺少外部验证器时，理论分析表明多轮辩论不会提高期望正确率。该设定下，在多项推理与问答基准上，直接对多次独立采样进行多数投票即可达到准确率峰值，继续增加辩论轮次不再提升准确率。
+> 当各智能体使用相同输入时，多轮辩论不会提高期望正确率。此时直接对多次独立采样进行多数投票即可达到准确率峰值，继续增加辩论轮次不再提升准确率。
 
 Rejected shortening (compression):
 
 > 同质短输入、无验证器时辩论不增益；多基准投票即达峰值。
 
-Rule: sentence length is a soft preference ranked below meaning and the ban on compressed coinages (`language.md` §2.7). Split at a clear logical joint and restore the premise in the new sentence (`该设定下`); delete only qualifiers the context already establishes (`未裁剪的完整通信图` → `完整通信图`). Never shorten by coining labels (`同质短输入`、`不增益`) or dropping noun heads; if that is the only way to shorten, keep the long sentence.
+Rule: sentence length is a soft preference ranked below meaning and the ban on compressed coinages (`language.md` §2.7). Shorten only by splitting at a clear logical joint—linking the new sentence with a natural deictic anchor (`此时`) rather than stiff boilerplate (`该设定下，在多项……基准上`)—and by deleting repeated qualifiers or non-decisive defensive caveats (`短文本`、`缺少外部验证器`、`理论分析表明`) while keeping the core premise (`language.md` §4.3, §4.5). Never shorten by coining labels (`同质短输入`、`不增益`) or dropping noun heads; if compression is the only way to shorten, keep the long sentence.
 
 ## 31. English concepts: standard term, first-use anchor, self-explanatory captions
 
@@ -450,3 +454,103 @@ Revised (the presenter's final deck):
 > P4 图内标签（改 .tex 后重新截图）：带版本控制的共享黑板；校验版本不回退
 
 Rule: (1) the main title names the scope the page focuses on, and the subtitle bar condenses its content or states how it unfolds; neither strings together representative mechanism words or the page's panels (`language.md` §7); (2) the opening question names the dimensions asked about, while “控噪”“裁剪拓扑” are answers presented on later pages (`language.md` §3.4); (3) labels from the presenter's own draft and from inside its figures are expanded like any other coinage (`language.md` §3.1); (4) scores of two different systems are compared statically (`language.md` §2.5). The full deck pair is in `~/ppt-templates/references/report_to_short_talk/对照示例/`.
+
+## 33. Honest methodological positioning and macro-level abstract framing
+
+Original (abstract opening method statement and closing conclusion):
+
+> 围绕“何种条件下确有必要采用多智能体系统”与“确需采用时如何组织低噪声通信与外部真值核验”两项核心问题，本文结合大规模真实执行轨迹的失效分布，在对齐采样预算与工具权限的单智能体基线下开展定量复算与机制分析。
+> ……
+> 本文进一步通过多约束协议对照实验验证了保留目标实体标识、保持关键约束路径连通与按版本号拦截过期写入三项协议要求，并结合云端部署案例归纳出多智能体系统选型决策树。
+
+Revised:
+
+> 围绕“何种条件下确有必要采用多智能体系统”与“确需采用时如何设计通信方式”两项核心问题，本文梳理并对比代表性理论与实证研究，系统分析不同任务场景下的多智能体协作收益与通信机制。
+> ……
+> 综合上述分析，本文最后梳理了多智能体系统的典型适用场景，并归纳出面向实际任务的架构选型决策树。
+
+Rule: state a literature-based report's methodology honestly as synthesizing and comparing representative theoretical and empirical studies (`structure.md` §1.1, §2.2), avoiding phrasing that disguises secondary recomputation or literature synthesis as primary large-scale trajectory collection. Keep abstract opening questions free of later solution terms (`language.md` §3.4), and keep abstract framing and closing sentences at the macro contribution level rather than elevating local baseline-control details or minor appendix verification experiments to headline methods or primary conclusions (`structure.md` §2.2; `language.md` §5.4).
+
+## 34. Retain only the core premise and strip stacked defensive pre-qualifiers
+
+Original:
+
+> 针对适用条件问题，理论推导与实验复算表明，当各智能体接收相同的短文本输入且缺少外部验证器时，未经额外训练的对称多轮辩论中单个智能体对正确答案的后验信念概率满足鞅性质，期望正确率不随讨论轮次递增。该设定下，在多项推理与问答基准上直接对多次独立采样进行多数投票即达准确率峰值，继续多轮讨论反而易使少数智能体得出的正确答案被占多数的错误结论同化。
+> ……
+> 针对通信与决策机制，在确需拆分输入开展协作的场景中，……但因仍需额外校准样本训练拓扑参数且在线推理成本成倍高于单智能体多次独立采样投票，该方法仅适用于确需运行多轮通信图时的开销控制。
+
+Revised:
+
+> 针对适用条件问题，在各智能体接收相同输入的对称多轮辩论中，单个智能体对正确答案的后验信念概率满足鞅性质：期望正确率不随讨论轮次增加而增大。此时直接对多次独立采样进行多数投票即可达到准确率峰值，继续多轮讨论反而容易使少数智能体得出的正确答案被占多数的错误结论同化。
+> ……
+> 针对通信方式设计，当任务输入分散于多个节点时，……但需依赖标注样本预先训练拓扑参数，且过度裁剪易切断关键信息路径。
+
+Rule: in abstracts and high-level mechanism syntheses, retain only the core premise that determines whether the property holds (`在各智能体接收相同输入的对称多轮辩论中`) and strip stacked defensive pre-qualifiers (`短文本`、`缺少外部验证器`、`未经额外训练的`、`该设定下，在多项推理与问答基准上`, `language.md` §2.7, §4.3). Omit unattributed evidential lead-ins (`理论推导与实验复算表明`) and paragraph-redundant `确需……` reminders once the paragraph topic already establishes the scenario, stating concrete conditions and directional trade-offs directly (`language.md` §4.5).
+
+## 35. Unpack relational translationese, align comparative collocations, and tighten comparative objects
+
+Original:
+
+> 即便引入多智能体强化学习训练差异化角色，在共享同一输入时，系统面对较强底座模型或更多讨论轮次仍会出现准确率回落，表现甚至低于未经额外训练的单智能体。
+> ……
+> 一是长文档研读或多工具检索超出单窗口有效注意力容量，需由子智能体在独立短窗口内分段提炼证据以实现上下文隔离，其表现显著优于直接读入完整长文本的单智能体与静态检索增强生成；……在后序动作严格依赖前序精确状态的串行任务中……
+
+Revised:
+
+> 即便引入角色差异化乃至结合强化学习训练，在共享同一输入时，增加讨论轮次仍会导致准确率下降，换用较强底座模型后部分任务的表现甚至弱于未经额外训练的单智能体。
+> ……
+> 长文档或多工具检索内容超出单窗口有效注意力容量时，由子智能体在独立短窗口内分段提炼证据以实现上下文隔离，其表现显著优于直接输入全文与检索增强生成；……在后序动作依赖前序状态的串行任务中……
+
+Rule: unpack English-calqued `系统面对 + 内部组件/参数` structures into natural Chinese verb-object conditional clauses, place the conceptual shift (`引入角色差异化`) ahead of its training tool (`强化学习训练`), pair qualitative nouns (`表现`) with evaluative comparatives (`弱于`/`优于`) while reserving `低于`/`高于` for scalar metrics, and drop gratuitous intensifiers (`严格`, `精确`) on ordinary dependencies (`language.md` §2.1). Replace sprawling (> ~15-character) redundant modifier descriptions of standard baselines after `优于`/`弱于` with established concise names or plain verb-object phrases without coining compressed labels (`language.md` §2.5).
+
+## 36. Expand orthogonal applicability factors in parallel without false `相反` pivots
+
+Original:
+
+> 除单纯利用并发调用缩短响应时间外，采用多智能体系统的必要性主要体现在两类场景：一是……；二是……。相反，在后序动作严格依赖前序精确状态的串行任务中，或当单智能体自身成功率已趋于饱和时，引入多智能体协调往往无法带来净收益甚至导致性能下降。
+
+Revised:
+
+> 多智能体系统的适用性主要取决于上下文规模、数据权限、步骤间的依赖关系与单模型能力等因素：长文档或多工具检索内容超出单窗口有效注意力容量时，……；多源敏感数据受访问权限限制无法汇入同一窗口时，……；在后序动作依赖前序状态的串行任务中，跨节点转述中间状态会导致性能显著下降；单智能体自身成功率已较高时，多智能体协作收益趋于饱和。
+
+Rule: reserve `相反` / `反之` for opposite poles along the same evaluation axis (`language.md` §5.3). When positive applicability cases (context scale, data permissions) and constrained cases (inter-step state dependency, single-model capability) belong to orthogonal dimensions, open with an umbrella clause naming the governing factors and state each dimension's specific directional consequence in parallel clauses (`structure.md` §3.3), replacing double-retreat hedging (`往往无法带来净收益甚至导致性能下降`) with concrete effects (`language.md` §4.5).
+
+## 37. Explain architectural designs through failure pathology, mechanism, and causal resolution
+
+Original:
+
+> 面向多步有状态任务，系统须结合外部真值核验与读写隔离、带版本控制的共享黑板，按数据源版本号拦截延迟到达的过期观测，防止未经检验的中间结果引发长程任务偏离。
+
+Revised:
+
+> 在多步有状态任务中，未经检验的中间结果沿调用链传递易使局部偏差逐级放大，异步交互下滞后到达的旧消息还可能覆盖最新状态。对此，引入外部真值核验可阻断错误结果向下游扩散，配合带版本控制的共享黑板拒收过期写入，能够有效防止状态回退与长程任务偏离。
+
+Rule: replace unmotivated prescriptive mandates (`面向……任务，系统须结合 A 与 B`) with causal reasoning: first state why failure occurs in the task scenario (intermediate bias compounding along the call chain; delayed asynchronous messages overwriting newer state), then pair each introduced mechanism with how it blocks that failure mode (`structure.md` §3.2; `language.md` §5.4).
+
+## 38. Align coordinated conceptual layers, replace bureaucratic legalese, and add clarifying English anchors
+
+Original:
+
+> 多智能体系统在此基础上扩展出多个并发或接力的决策单元……未能剥离多次独立采样投票本身的集成收益。
+> ……
+> 二是跨安全域敏感数据受权限约束禁止拼入同一窗口，须分置决策主体以实现跨主体数据隔离。
+
+Revised:
+
+> 多智能体系统在此基础上扩展出多个并行或串行的决策单元……未能剥离多次独立采样投票（Ensembling）本身的集成收益。
+> ……
+> 多源敏感数据受访问权限限制无法汇入同一窗口时，需由不同智能体分别处理以实现跨域数据隔离；
+
+Rule: keep coordinated technical terms at the same architectural layer and register (`并行或串行` at the execution-topology layer rather than mixing asynchronous OS/I/O `并发` with colloquial `接力`, `language.md` §2.6). Replace stiff bureaucratic legalese (`分置决策主体`、`跨主体数据隔离`、`受权限约束禁止拼入`) with natural computer-science terminology (`由不同智能体分别处理`、`跨域数据隔离`, `language.md` §3.2a tier 1), and append a concise parenthetical standard English term (`（Ensembling）`) at first abstract mention when plain Chinese alone risks obscuring a formal statistical or algorithmic mechanism (`language.md` §3.2a tier 3).
+
+## 39. Focus keywords on the top-level domain and core mechanisms
+
+Original (keywords):
+
+> 多智能体协作；适用条件；上下文隔离；通信机制；外部真值核验
+
+Revised:
+
+> 大语言模型；多智能体协作；上下文隔离；通信机制
+
+Rule: choose keywords with literature-retrieval selectivity across the overarching foundation paradigm (`大语言模型`) and the report's core research object and primary mechanisms (`多智能体协作`、`上下文隔离`、`通信机制`), excluding non-selective generic question-dimension labels (`适用条件`、`选型建议`) and narrow local sub-techniques (`外部真值核验`) already covered by a primary mechanism (`structure.md` §2.3).

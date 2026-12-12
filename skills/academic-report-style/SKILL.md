@@ -48,7 +48,7 @@ uncompressed spoken prose, cross-section mechanism consistency, user-edit preser
   a translation or terminology change is requested. When English technical concepts enter Chinese prose, follow the three tiers in
   `references/language.md` §3.2a (standard field term without personification; first-use bold anchor for reused core terms;
   self-explanatory abstract, titles, and captions), aligned with GB/T 7713.2—2022.
-- Preserve facts, numbers, citation targets, claim strength, and methodological qualifications during language revision.
+- Preserve facts, numbers, citation targets, claim strength, honest methodological positioning (`references/structure.md` §1.1, §2.2), the core premise that determines whether each claim holds, and—in empirical results sections, tables, and captions—full experimental controls; in abstracts and macro syntheses, strip stacked defensive pre-qualifiers, paragraph-redundant scope reminders, and double-retreat hedging (`references/language.md` §4.3, §4.5).
 - Separate evidence from inference and recommendations. An unreported capability or experiment is recorded as unreported, not as a
   proven absence.
 - Use primary papers, official documentation, standards, or pinned source code for factual claims. Local notes can guide retrieval
@@ -95,8 +95,7 @@ Do not turn style editing into fact expansion. If evidence is missing, mark the 
 For substantial work, check that each section has one function and each paragraph advances the report's argument. Use the appropriate
 chain from `references/structure.md`. Remove repetition at its first redundant occurrence—including content already owned by adjacent chapters or co-speakers—then revise transitions.
 
-Apply one main job per paragraph. A common sequence is claim → evidence or mechanism → analysis → consequence, but compress it when
-the content is simple.
+Apply one main job per paragraph (`references/structure.md` §3): claim → evidence → analysis → consequence for general arguments; failure pathology → design mechanism → causal resolution for architectural or protocol designs (avoiding unmotivated prescriptive mandates); and an umbrella factor list followed by parallel clauses when evaluating orthogonal applicability dimensions. Keep abstract and conclusion framing sentences at the macro contribution level (`references/structure.md` §2.2), and select keywords by top-level domain plus core mechanisms (`references/structure.md` §2.3).
 
 Keep core substance ahead of peripheral details, matched to page or section type (`references/language.md` §1.6):
 - When explaining a **project, engineering, or personal-experience page**, follow `references/language.md` §1.6: bridge from the prior page → establish overall mission & personal end-to-end scope (varying goal phrasing) → group joint core actions under one explicit subject before their shared engineering effect, state primary functional mechanism before resource/quantitative benefit (preserving sole/primary quantitative results in formal prose), and follow with the headline deliverable → note a real difficulty only when present.
@@ -110,11 +109,11 @@ Keep core substance ahead of peripheral details, matched to page or section type
 
 Apply `references/language.md` in this order:
 
-1. grammatical and semantic correctness (subject-predicate match, shared-head coordination collocations and required noun heads per `references/language.md` §2.6, no dangling opening clauses with meta-subject switches, zero typos/missing characters/truncated words, valid premise-conclusion scope on causal connectives such as `因此`/`所以`/`从而`/`因而`/`由此可见`);
-2. evidence strength, scope, and cross-section technical mechanism consistency (including companion-view sync);
-3. terminology consistency, **audience-calibrated vocabulary** (replacing unnecessary out-of-domain jargon with plain Chinese, glossing genuinely unfamiliar internal/cross-discipline terms while keeping load-bearing technical terms and never adding patronizing baby-talk glosses to self-explanatory domain terms), **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions** (including undefined or personified calques of English terms such as `同质成员`), and English concepts handled by the three tiers of `references/language.md` §3.2a;
+1. grammatical and semantic correctness (subject-predicate and verb-object match without translationese `系统面对 + 内部组件/参数`, qualitative vs. numerical comparatives and concise parallel comparative objects per `references/language.md` §2.1 & §2.5, conceptual-layer alignment and shared-head coordination per §2.6, no dangling opening clauses with meta-subject switches, zero typos/missing characters/truncated words, valid premise-conclusion scope on causal connectives such as `因此`/`所以`/`从而`/`因而`/`由此可见` and single-axis polarity on `相反`/`反之` per §5.3);
+2. honest methodological positioning, core-premise retention without stacked defensive pre-qualifiers or double-retreat hedging (`references/language.md` §4.3, §4.5), evidence strength, and cross-section technical mechanism consistency (including companion-view sync);
+3. terminology consistency, **audience-calibrated and non-bureaucratic domain vocabulary** (replacing unnecessary out-of-domain jargon or administrative legalese such as `分置决策主体`/`跨主体` with standard domain terms, glossing genuinely unfamiliar internal/cross-discipline terms while keeping load-bearing technical terms and never adding patronizing baby-talk glosses to self-explanatory domain terms), **zero AI-coined compressed four-character compounds or ad-hoc 2–4 character compressions** (including undefined or personified calques of English terms such as `同质成员`), and English concepts handled by the three tiers of `references/language.md` §3.2a (including concise parenthetical English anchors in abstracts when plain Chinese hides a formal mechanism);
 4. paragraph coherence, core-first abstraction, and information density;
-5. register, natural speakability, rhythm, and concision. **Sentence length is a soft preference with the lowest priority** (`references/language.md` §2.7): shorten only by clean splits or by deleting default or repeated qualifiers, and keep a long sentence whenever shortening would compress wording (item 3) or blur meaning (item 1).
+5. register, natural speakability, rhythm, and concision. **Sentence length is a soft preference with the lowest priority** (`references/language.md` §2.7): shorten only by clean splits or by deleting default, repeated, or non-decisive defensive qualifiers (§4.3, §4.5), and keep a long sentence whenever shortening would compress wording (item 3) or blur meaning (item 1).
 
 Report prose normally uses complete declarative sentences. Titles, captions, table headers, and labels may use precise noun phrases.
 Speaker notes and spoken scripts use **natural, speakable Chinese prose** optimized for immediate listener comprehension—follow `references/language.md` §1.6 and §2.6 as the single canonical rule set.
@@ -134,11 +133,11 @@ Only isolated typo, punctuation, or single-word fixes of ≤2 sentences within o
    - the task frame (genre, target audience/discipline, adjacent chapter/speaker ownership, explicit user corrections/constraints, and any user manual edits detected on disk before editing);
    - grounding source materials (slides, equations, diagrams, or primary papers) required to verify technical mechanism consistency and evidence alignment.
 3. **Enforce the fail-fast gate**:
-   - The verifier must audit all 10 items in `references/review.md` §8.2 and end with `VERDICT: PASS` (zero `需修` defects) or `VERDICT: FAIL`.
+   - The verifier must audit all 12 items in `references/review.md` §8.2 and end with `VERDICT: PASS` (zero `需修` defects) or `VERDICT: FAIL`.
    - On `FAIL` (or missing verdict): re-read the live file on disk, capture a fresh pre-edit snapshot, fix every `需修` item surgically without reverting user edits, and re-run independent verification (up to 2 rounds). Clean up any temporary `/tmp` snapshot after `PASS`. Never deliver silently with unresolved `需修` findings; surface any remaining `需本人判断` items explicitly.
-4. **No-skip discipline and unavailable-delegation fallback**: Do not bypass the verifier under excuses such as "I already checked carefully", "it is only one slide", "the user wants a quick reply", or "this is already the second revision". Never invoke an external agent CLI via shell. Only when the runtime genuinely provides no native subagent/delegation tool, run the exact 10-point checklist in `references/review.md` §8.2 as a dedicated cold-read pass over the final disk file and diff, fix all `需修` defects, and explicitly disclose in the delivery note that independent subagent delegation was unavailable.
+4. **No-skip discipline and unavailable-delegation fallback**: Do not bypass the verifier under excuses such as "I already checked carefully", "it is only one slide", "the user wants a quick reply", or "this is already the second revision". Never invoke an external agent CLI via shell. Only when the runtime genuinely provides no native subagent/delegation tool, run the exact 12-point checklist in `references/review.md` §8.2 as a dedicated cold-read pass over the final disk file and diff, fix all `需修` defects, and explicitly disclose in the delivery note that independent subagent delegation was unavailable.
 
-For standalone review tasks, follow `references/review.md` §§1–7. A style preference without a rule, semantic problem, or readability cost is
+For standalone review tasks, follow `references/review.md` §§1–7 and adjudicate defects against the canonical 12-item checklist in `references/review.md` §8.2. A style preference without a rule, semantic problem, or readability cost is
 not reported as a defect.
 
 ## Revision behavior

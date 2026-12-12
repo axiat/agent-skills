@@ -14,8 +14,7 @@ Default chain:
 Each link must explain why the next link is needed. Background does not by itself establish a research gap. A list of papers does not
 by itself establish a comparison.
 
-For a course report based on existing papers, the method may be a literature-selection rule and analytical framework rather than a new
-algorithm. State the corpus, selection criteria, comparison dimensions, and any recomputation procedure.
+Match methodological framing to the study actually performed: when a report conducts original experiments or primary data collection as its main work, state the experimental setup and primary measurements directly; for a course or survey report based on existing papers, state the primary method as literature synthesis and comparative mechanism analysis (`梳理并对比代表性理论与实证研究`) rather than original data collection or experimentation. In literature-based reports, specify the corpus, selection criteria, comparison dimensions, and any secondary recomputation procedure in the methods section, avoiding phrasing that presents literature synthesis, worked examples, or small checkoff demos as primary large-scale empirical collection (`结合大规模真实执行轨迹……开展定量复算`).
 
 ### 1.2 Literature-comparison report
 
@@ -74,6 +73,11 @@ Include only the information needed to understand the work independently:
 
 Do not add background that is not used later or generic significance statements.
 
+Keep the abstract's framing sentence and closing synthesis aligned with the report's macro narrative hierarchy:
+
+- **Honest methodological positioning**: describe what the work actually performs at top level (for example, reviewing and comparing representative theoretical and empirical studies vs. conducting original benchmark experiments). Keep local baseline-control mechanics (`对齐采样预算与工具权限`) and secondary calculations on published numbers out of the headline method statement.
+- **Macro-level opening and closing sentences**: focus the abstract's opening purpose sentence and closing conclusion on the core research questions, principal mechanisms, and overarching synthesis (such as typical applicability scenarios and an architecture selection decision tree), rather than elevating secondary protocol sub-rules, illustrative toy calculations, or course-checkoff appendix verification experiments to primary conclusions.
+
 The abstract is independent and self-explanatory (GB/T 7713.2—2022): a reader understands it without the body. It uses no
 non-common symbols or terms; an unavoidable non-common term or abbreviation is explained at its first occurrence in the abstract
 (`language.md` §3.2a tier 3). It carries no equation, figure, table, or reference numbers (no “式（1）”, “图 2”, “[3]”); an
@@ -81,9 +85,11 @@ assignment or venue convention that explicitly allows citations in the abstract 
 
 ### 2.3 Keywords
 
-Use established terms that identify the topic and method. Do not repeat near-synonyms merely to increase count. GB/T 7713.2—2022
-recommends 3–8 keywords taken from the title, abstract, or body; overly general words (“方法”“分析”“研究”) carry no retrieval
-value.
+Select 3–8 established terms (GB/T 7713.2—2022) that carry genuine academic literature-retrieval selectivity across three levels, avoiding near-synonym padding:
+
+1. **Top-level domain or foundation paradigm**: include the overarching discipline or model paradigm (for example, `大语言模型`, `具身智能`) whenever the specific object term alone (`多智能体协作`) spans multiple unrelated research communities.
+2. **Core research object and primary mechanisms**: select the central paradigm and major technical mechanisms analyzed across main sections (for example, `多智能体协作`, `上下文隔离`, `通信机制`).
+3. **Exclude non-selective generic labels and narrow sub-techniques**: omit empty general nouns (“方法”“分析”“研究”), generic analytical or structural aspect labels that name a question dimension rather than a technical concept (`适用条件`, `选型建议`, `性能评估`, `影响因素`), and local sub-components or implementation tools (`外部真值核验`, `共享黑板`) already covered by a primary mechanism keyword.
 
 ### 2.4 Introduction or research background
 
@@ -153,18 +159,23 @@ argument. The main text must state the conclusions it draws from important appen
 3. Analysis: why that evidence supports the claim.
 4. Consequence: how it affects the section's argument.
 
-### 3.2 Mechanism-condition-outcome
+### 3.2 Failure-pathology to design-mechanism (problem pathology → mechanism → why it works)
 
-1. Define the mechanism or operation.
-2. State the conditions under which it applies.
-3. Report the observed or inferred outcome without exceeding those conditions.
+When explaining architectural, system, or protocol designs under a task scenario, build causal motivation rather than issuing prescriptive mandates (`面向……任务，系统须结合 A 与 B`):
 
-### 3.3 Comparative paragraph
+1. **Problem pathology**: state the task condition and why failure occurs without intervention (for example, unverified intermediate errors compounding down a call chain; delayed asynchronous messages overwriting newer state).
+2. **Design mechanism and causal resolution**: introduce each mechanism paired with how it blocks its corresponding failure mode (`对此，引入外部真值核验可阻断错误结果向下游扩散，配合带版本控制的共享黑板拒收过期写入`).
+3. **Bounded outcome or trade-off**: state the resulting system property or applicable cost/condition (`能够有效防止状态回退与长程任务偏离`) without exceeding the evidence.
 
-1. Name the shared comparison dimension.
-2. State each method's mechanism or result under that dimension.
-3. Identify similarities and meaningful differences.
-4. Explain the implication for the report's research question.
+(When merely reporting the measured behavior of an already-motivated component, the compact `operation → condition → observed outcome` sequence remains valid.)
+
+### 3.3 Comparative and multi-factor applicability paragraphs
+
+- **Single-dimension comparison**:
+  1. Name the shared comparison dimension.
+  2. State each method's mechanism or result under that dimension.
+  3. Identify similarities, meaningful differences, and the implication for the research question.
+- **Multi-dimensional applicability synthesis (orthogonal factors)**: when positive applicability scenarios (such as context capacity or data access permissions) and negative/constrained scenarios (such as inter-step state dependency or single-model capability saturation) belong to **different orthogonal dimensions** rather than two poles of one variable, open with an umbrella clause naming the governing factors (`……的适用性主要取决于 A、B、C 与 D 等因素：`), then state each dimension's condition and mechanism effect in parallel clauses—avoiding a false binary pivot (`相反，` / `反之，`) across orthogonal axes (`references/language.md` §5.3).
 
 ### 3.4 Gap paragraph
 

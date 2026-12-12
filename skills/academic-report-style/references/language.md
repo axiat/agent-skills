@@ -129,6 +129,12 @@ Correct: “论文仅给出演示，未报告硬件延迟。”
 A demonstration, table, figure, or experiment does not automatically inherit the actions of its authors. Use “论文报告”“表 2 列出”
 “实验显示” according to what the object actually does.
 
+Keep verb-object and comparative collocations idiomatic in Chinese rather than calqued from English noun phrases:
+
+- **Eliminate relational translationese (`系统面对 + 内部组件/参数`)**: a system or method cannot confront (`面对`) its own base model, architecture component, or hyperparameter (reject `*系统面对较强底座模型或更多讨论轮次仍会出现准确率回落`). Unpack English `facing X or Y` modifiers into Chinese verb-object conditional clauses (`增加讨论轮次仍会导致准确率下降，换用较强底座模型后……`).
+- **Match qualitative nouns vs. scalar metrics to their comparatives, and align verbs with semantic objects**: qualitative nouns (`表现`, `性能`, `能力`) pair with evaluative comparatives (`优于`/`弱于`/`强于`), whereas scalar quantities (`准确率`, `得分`, `延迟`, `开销`) pair with numerical comparatives (`高于`/`低于`/`大于`/`小于`); match transitive verbs to their actual objects (`过滤低质量消息` or `减少低质量消息传播`, rejecting cross-wired `*过滤低质量消息连接`).
+- **Front-load conceptual shifts and unpack terse negated compressions**: place the conceptual mechanism ahead of its training or implementation tool (`即便引入角色差异化乃至结合强化学习训练` rather than `即便引入多智能体强化学习训练差异化角色`), omit gratuitous intensifiers on ordinary dependencies (`后序动作依赖前序状态` rather than `后序动作严格依赖前序精确状态`), and unpack stiff negated classical compressions (`满足鞅性质，期望正确率不随讨论轮次递增`) into clear explanatory clauses (`满足鞅性质：期望正确率不随讨论轮次增加而增大`).
+
 ### 2.2 No silent subject switching or dangling opening clauses
 
 When the second clause changes subject, name the new subject or split the sentence. Check especially sentences containing “通过”
@@ -159,7 +165,7 @@ Comparisons must use the same metric, task, budget, dataset, aggregation rule, a
 difference. If only one condition differs, name it. If the comparison is not controlled, describe the observed values without a causal
 conclusion.
 
-Avoid comparing a method with a framework, a component with a full system, or an averaged score with a single-task score.
+Avoid comparing a method with a framework, a component with a full system, or an averaged score with a single-task score. Keep comparative objects after `优于` / `弱于` / `高于` / `低于` concise and matched in abstraction level to the subject: replace sprawling (> ~15-character) redundant modifier descriptions of standard baselines with their established concise names or plain verb-object phrases without coining compressed labels (§2.7, §3.1; for example, `显著优于直接输入全文与检索增强生成` rather than `显著优于直接读入完整长文本的单智能体与静态检索增强生成`; when an empirical baseline requires multiple control conditions with no short standard name, define that baseline once in the methods, paragraph lead, or caption rather than stacking all modifiers after the comparative).
 
 Scores of different systems, models, or architectures on the same benchmark are a static comparison: write `A 为 x，B 为 y`, `x 对比 y`, or `较单智能体提高 Δ`. Change verbs such as `由 x 升至 y` and `从 x 降到 y` describe one system changing across rounds, training steps, or versions; applied to different systems they describe a process that did not happen (`F1 由 7.23 升至 24.38` for a multi-agent system against a single agent → `F1 得分 7.23 对比 24.38`). Changing one setting inside the same pipeline is an intervention and may take a change verb when the baseline setting is named (`较同轮同时发言将准确率由 46.2% 提升至 58.8%`).
 
@@ -169,6 +175,8 @@ Parallel grammatical forms are useful only when the content is genuinely paralle
 bullets, or headings look symmetrical. Semantic precision and intelligibility outrank visual or rhetorical symmetry.
 
 When coordinating two items before a shared head noun (`A 和 B + 中心语`), verify that `A + 中心语` and `B + 中心语` are each idiomatic on their own. If `A` is a physical substance or object whose failure or action requires its own event noun, retain `A`'s event noun rather than truncating it into the shared head (for example, write “刹车油泄漏和充电故障”, not “刹车油和充电故障”), and retain required noun heads rather than truncating modifiers or verbs into bare objects (for example, “传感器标定与滤波技术” after “学习”, or “参考公开招聘信息” rather than “参考公开招聘”).
+
+Coordinated technical concepts (`A 或 B`, `A 与 B`) must also sit at the **same architectural layer and register**: pair standard counterparts on the same axis (such as execution-topology `并行或串行`) rather than mixing an OS/I/O concurrency term with a colloquial metaphor (`*并发或接力`).
 
 ### 2.7 Long sentences (soft preference, lowest priority)
 
@@ -180,13 +188,10 @@ would conflict with any of them, keep the longer sentence.
   one causal step, or a semicolon chain of independent propositions, and each resulting sentence stays clear and unambiguous. Keep a
   compact mechanism in one sentence; splitting it only to reduce length loses the relation between its parts.
 - **Allowed shortening operations (only these two)**:
-  1. split at a clear logical joint and restore in the new sentence the subject, condition, or referent it needs (for example, open the
-     second sentence with “该设定下……” so the premise of the first sentence still governs it);
-  2. delete a qualifier that the context already establishes or that repeats within the sentence (`未裁剪的完整通信图` →
-     `完整通信图`; a condition the reader assumes by default, or one stated in the preceding sentence, need not be restated; a phrase
-     repeated across three parallel items can be stated once in the lead sentence). A condition that limits the claim's scope (§4.3:
-     task, dataset, model, budget, evaluation setting) stays stated at least once in the sentence, paragraph lead, or table caption
-     that governs the claim; deleting it is a change of claim, not a shortening.
+  1. split at a clear logical joint and restore in the new sentence the subject, condition, or referent it needs (for example, link the
+     second sentence with a natural deictic anchor such as “此时……” or repeat the concrete noun, avoiding stiff boilerplate lead-ins like “该设定下，在多项……基准上”);
+  2. delete a qualifier that the context already establishes, that repeats within the sentence (`未裁剪的完整通信图` →
+     `完整通信图`), or that acts as a non-decisive defensive caveat in macro synthesis prose (§4.3, §4.5). Keep the decisive premise that governs whether the claim holds (and, in empirical results sections or tables, the measurement conditions required by §4.3) stated once in the governing sentence, paragraph lead, or caption.
 - **Compression is not a shortening operation**: shortening never introduces a new coinage, abbreviation, or literal calque of an
   English term, never drops a required noun head or verb (§2.6), never stacks verb phrases with `、`, and never replaces a
   descriptive phrase with a short label that was not defined in exactly that form. Fusing several modifiers into one stacked noun
@@ -262,11 +267,10 @@ widely used in the field's Chinese literature; a term stays consistent throughou
 abbreviation is annotated with its original form and explained at first occurrence; the abstract, titles, and figure/table captions
 are self-explanatory. Handle each English concept by one of three tiers.
 
-1. **Ordinary technical objects: use the field's standard everyday Chinese word, without personification or coinage.** Translate
-   `agents` as “智能体”, `peer agents` as “其他智能体” or “相邻节点” (match the source's graph or protocol meaning), and
-   `minority response` as “少数智能体生成的候选答案”. Name the actual technical entity (智能体、模型、节点、样本、候选答案); social or
-   human nouns applied to agents, models, or their outputs, such as “成员”“同伴”“其余 $n-1$ 人”“少数派”“团队”“点名”, are
-   personification and count as `需修`, unless the source itself defines that metaphor as a term.
+1. **Ordinary technical objects: use the field's standard everyday Chinese word, without personification, bureaucratic legalese, or coinage.** Translate
+   `agents` as “智能体”, `peer agents` as “其他智能体” or “相邻节点” (match the source's graph or protocol meaning),
+   `minority response` as “少数智能体生成的候选答案”, and `cross-domain data isolation` as “跨域数据隔离”. Name the actual technical entity and operation directly (智能体、模型、节点、样本、候选答案、由不同智能体分别处理); social or
+   human nouns applied to agents, models, or their outputs (“成员”“同伴”“其余 $n-1$ 人”“少数派”“团队”“点名”) as well as bureaucratic or legalistic substitutes (“分置决策主体”“跨主体数据隔离”“受权限约束禁止拼入”) count as `需修`, unless the source itself formally defines that term.
 2. **Core foreign terms reused later: anchor them at first occurrence in the body as `**中文术语**（English Term，缩写，即……）`.** This
    tier covers terms with no accepted unique Chinese translation, terms whose literal translation is not self-explanatory, and
    standard terms from another discipline that the target audience may not know (for example “鞅” for a computer-science audience).
@@ -285,11 +289,10 @@ are self-explanatory. Handle each English concept by one of three tiers.
    The abstract and the body are read independently, so a term already explained in the abstract is still anchored at its first
    occurrence in the body.
 3. **Abstract, titles, and figure/table captions: self-explanatory on their own.** Readers often scan these first, so they carry no
-   bare non-common abbreviation or rare term. In the abstract, write plain descriptions (“各智能体”“少数智能体”); if a non-common
-   term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, because the
-   abstract is read independently of the body. Captions state the meaning directly (for example, 图 2.1 的图题写“五个共享同一模型与
-   提示词的同质智能体”). Titles avoid uncommon abbreviations, acronyms, codes, and formulas. The formal bold + English + definition
-   anchor belongs at the first definition in the body, not in the abstract, titles, or captions.
+   bare non-common abbreviation or unexplained rare term. In the abstract, prefer transparent descriptions (“各智能体”“少数智能体”); if a non-common
+   term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, and when a plain Chinese phrase alone risks obscuring the formal statistical or algorithmic mechanism (for example, writing “多次独立采样投票” for test-time ensembling), append the concise standard English concept in parentheses at first mention (`多次独立采样投票（Ensembling）`). Captions state the meaning directly (for example, 图 2.1 的图题写“五个共享同一模型与
+   提示词的同质智能体”). Titles avoid uncommon abbreviations, acronyms, codes, and formulas. Reserve the bold + English + definition
+   anchor (`**中文术语**（English Term，即……）`) for first definition in the body rather than the abstract, titles, or captions.
 
 Channel-specific use: slide canvases may use the parenthesized English (`同质智能体（Homogeneous Agents）`) with the definition in a
 short label or the speaker notes, without the bold anchor format; a cross-discipline standard term on which the page's conclusion
@@ -344,10 +347,11 @@ A statement that holds for one system names that system. An unnamed example read
 When a paper or project does not report a capability, experiment, or mechanism, write “未报告”“未给出”“尚未覆盖于本次评估” as
 appropriate. Claim that the capability itself is absent only after checking the relevant primary sources and finding evidence of absence.
 
-### 4.3 Conditions travel with the claim
+### 4.3 Match conditions to section granularity (core premise vs. detailed controls)
 
-Retain task, dataset, model, baseline, budget, sample size, aggregation, and evaluation conditions when they are necessary to interpret
-the result. They may be stated once at paragraph or table level instead of repeated in every sentence.
+In empirical results sections, tables, and captions reporting specific measurements, retain task, dataset, model, baseline, budget, sample size, aggregation, and evaluation conditions once at paragraph or table level.
+
+In abstracts, overview syntheses, and mechanism-level topic sentences, retain **only the core premise that determines whether the theoretical property or mechanism holds** (for example, `在各智能体接收相同输入的对称多轮辩论中`), and strip stacked defensive pre-qualifiers or secondary experimental controls (for example, `短文本` + `缺少外部验证器` + `未经额外训练的` when `对称多轮辩论` already captures symmetric untrained policies, or boilerplate such as `该设定下，在多项推理与问答基准上` and `除单纯利用……外`) that clutter the main clause without changing the mechanism. Test falsifiability before stripping: any condition whose removal would make the claim false or erase a contrasted variable (such as `未经额外训练的单智能体` contrasted against RL-trained agents, or `缺少外部验证器` when verifier presence is the contrasted factor) is a decisive core premise and stays.
 
 ### 4.4 Observation, derivation, and inference
 
@@ -358,12 +362,14 @@ Distinguish:
 - interpretation: the author explains what the observation implies;
 - proposal or recommendation: the author argues what should be done.
 
-Use wording that makes each category clear. A derived number must retain its inputs and assumptions nearby.
+In methods, empirical results, and appendices, use wording that makes each category clear and retain a derived number's inputs and assumptions nearby (`references/structure.md` §2.6, §2.7); in abstracts and macro syntheses, state the substantive finding under its core premise without unattributed meta-lead-ins or local baseline-recomputation mechanics (§4.3, §4.5; `references/structure.md` §2.2).
 
-### 4.5 Necessary limitations
+### 4.5 Necessary limitations without defensive padding or double-retreat hedging
 
-Keep limitations that affect validity, interpretation, applicability, research design, safety, or correct use. State them once in the
-appropriate location. Replace defensive repetition with a positive scope statement when the scope itself is known.
+Keep limitations that affect validity, interpretation, applicability, research design, safety, or correct use, stated once in their proper section.
+
+- **Omit paragraph-redundant scope reminders**: once a paragraph's topic already establishes the scenario (for example, distributed-input communication), state the concrete condition directly (`当任务输入分散于多个节点时`) without defensively repeating `在确需……的场景中` or `仅适用于确需……时`.
+- **Omit empty evidential lead-ins and double-retreat hedging**: drop generic unattributed lead-ins before self-standing formal properties or literature syntheses (for example, `理论推导与实验复算表明`, `理论分析表明`; attributing concrete measurements such as `表 2 显示` in empirical results or stating primary experimental findings in an original empirical study remains valid), and replace conservative double-retreat clichés (`往往无法带来净收益甚至导致性能下降`) with the specific directional consequence (`跨节点转述中间状态会导致性能显著下降` or `多智能体协作收益趋于饱和`).
 
 ### 4.6 Plain mechanism
 
@@ -395,6 +401,7 @@ A topic sentence names the object and point of the paragraph. Replace “下面�
 
 - “因此”“所以”“从而”“因而”“故”“由此可见” mark a **strictly entailed consequence**: check that the premise covers every element of the conclusion. If the conclusion introduces an extra component, layer, or wider scope not entailed by the premise (for example, “单一算法很难同时覆盖三类任务，因此系统按能力划分为四个层次”，where the fourth layer is the OS and hardware rather than an algorithmic capability), the causal connective is invalid (`需修`). Either restrict the conclusion to what the premise entails, or explicitly bridge the added factor (“因此我们在算法侧按能力拆分，并结合底层系统与硬件，将整套架构划分为四个层次”).
 - “然而” marks a genuine tension or contrast;
+- “相反”“反之” mark **opposite poles along the same evaluation dimension** (for example, short vs. long input, or independent vs. coupled steps). When positive applicability cases (such as context capacity or data permission) and negative/constrained cases (such as inter-step state dependency or single-model capability saturation) belong to **different orthogonal dimensions**, connecting them with “相反” fabricates a binary opposition (`需修`); introduce the governing factors in an umbrella clause and unpack each dimension in parallel (`references/structure.md` §3.3);
 - “同时” marks compatible coexisting facts, not an arbitrary addition;
 - “此外” adds information that belongs to the same argument;
 - “例如” introduces a real instance of the preceding claim.
@@ -410,6 +417,8 @@ initiative; propose candidates and obtain user confirmation.
 A component inventory is not a summary. A single feature copied from documentation is not necessarily the system's main contribution.
 
 Match abstraction level to section scope and keep the core point in the foreground:
+- **Abstracts, introductions, and conclusions** keep framing and closing sentences at the report's macro contribution level, stating honest methodological positioning (such as literature synthesis vs. original experimentation) without elevating local baseline controls, worked examples, or minor appendix verification scripts to headline methods or primary conclusions (`references/structure.md` §1.1, §2.2).
+- **Architectural and protocol design explanations** establish the concrete failure pathology in the scenario before introducing the design mechanism and how it blocks that pathology (`references/structure.md` §3.2), avoiding unmotivated prescriptive mandates (`面向……任务，系统须结合 A 与 B`).
 - **Overview sections and architecture slides** state module roles, capabilities, and mechanism categories (for example “触发安全阈值或发生执行异常时立即停机”), rather than enumerating granular failure modes or low-level action steps (such as “样件编号不符” or “移至测试位置上方”).
 - **Detail sections, module pages, and spoken scripts** lead with core substance matched to page type (§1.6)—mission & scope → grouped joint actions → shared effect (primary mechanism before resource/quantitative benefit) → headline deliverable on project/experience pages; plain umbrella concept → bottleneck → mechanism & model/physical carrier (with optional conceptual role anchors) on research pages; what/why/advantage on technical-choice pages; core problem, architectural idea, and delivered artifact on integration/deliverable pages; established skeletons on system-survey and academic-talk pages—rather than chronological activity logs, peripheral preconditions, uncontextualized fault triggers, long entity/component lists, low-level tooling details, table-field recitations, or sample IDs.
 
@@ -475,17 +484,17 @@ when the content does not require them.
 
 ## 8. Final language checklist
 
-1. Subjects, predicates, objects, pronouns, and modifier scopes are clear; no dangling opening clause, meta-subject switch, typo, missing character, or truncated word remains.
-2. No hidden subject switch or misaligned comparison remains.
-3. Terms have ordinary, source-faithful meanings, one canonical form without same-word different-sense collisions, audience-appropriate specificity (no unnecessary out-of-domain jargon or context-free internal terms such as “三阶段”“四方链路”“自愈”), and aligned label-to-body logic.
-4. Zero AI-coined compressed four-character compounds, unnatural ad-hoc 2–4 character compressions, or undefined/personified calques of English terms remain (`需修`), including any introduced while shortening sentences; English concepts follow the three tiers of §3.2a (standard everyday term, first-use bold anchor `**中文术语**（English Term，缩写，即……）` for reused core terms, self-explanatory abstract/titles/captions).
-4a. Sentence length is handled as a soft preference (§2.7): only clean splits and deletion of default or repeated qualifiers; long sentences that cannot be shortened without compression or ambiguity stay long.
-5. Technical verbs describe actual operations; spoken scripts and speaker notes pass a read-aloud check in natural spoken Chinese distinct from slide shorthand and follow all §1.6 and §2.6 rules (canvas-vs-spoken division preserving sole/primary quantitative results and formal resource phrasing, audience-calibrated abbreviations without patronizing glosses, shared-head collocations and required noun heads, valid clause subjects across distinct test stages, substantive transitions or macro-section signposts without cold cuts, prospective markers on future plans, sentence-per-line rehearsal `.md` vs. pure-prose embedded notes, and bidirectional companion-file checks).
-6. Causal connectives (`因此`/`所以`/`从而`/`因而`/`由此可见`) satisfy premise-conclusion scope coverage; all connectives encode real relations.
-7. Core substance leads each section/page according to its page-type skeleton (§1.6, §5.4), and each slide stays focused on its single topic without peripheral checks, long entity/component lists, low-level tooling details, uncontextualized fault triggers, or field/ID inventories.
-8. Cross-section and cross-slide technical mechanisms agree with neighboring equations, control laws, and diagrams, and all companion views (headings, cue/summary tables, timings, QA) are synchronized.
-9. Claims preserve evidence strength and conditions; unreported evidence is not treated as proof of absence.
-10. Paragraphs have one job and substantive topic sentences; titles, captions, bullets, and notes follow their own genres.
-11. Intra-document repetition, adjacent-chapter/co-speaker overlap, filler, decorative jargon, canned contrast, and self-navigation are removed.
-12. Necessary limitations and uncertainty remain precise, and the revision introduces no new factual claim.
-13. Slide titles follow the §7 hierarchy (main title = scope, subtitle bar = condensed content or unfolding); opening questions and early titles use no later answers (§3.4); scores of different systems are compared statically (§2.5); labels carried over from a source draft or from inside its figures are expanded (§3.1).
+Use this index as a post-drafting self-check entry point. Detailed per-item triggers, severities (`需修` / `建议` / `需本人判断`), and examples are maintained solely in `references/review.md` §8.2; consult the corresponding sections of this file (and `references/structure.md` where noted) when drafting or revising prose:
+
+1. **Grammar, translationese, collocations, comparisons & surface accuracy** (`review.md` §8.2 item 1): §§2.1–2.6, §2.8 (spoken clause subjects and noun heads: §1.6).
+2. **Causal, polar-contrast & general connective logic** (`review.md` §8.2 item 2): §1.1, §5.3 (orthogonal multi-factor applicability paragraphs: `structure.md` §3.3).
+3. **Anti-coinage, draft-label expansion, three-tier English terms & soft sentence-length restraint** (`review.md` §8.2 item 3): §2.7, §3.1, §3.2, §3.2a, §3.4.
+4. **Spoken-prose naturalness, abbreviation calibration, transitions & rehearsal/notes format** (`review.md` §8.2 item 4): §1.5, §1.6, §2.6, §3.1a, §3.2.
+5. **Page-type skeleton, single-topic focus, slide title hierarchy & core-first substance** (`review.md` §8.2 item 5): §1.6, §3.1, §5.4, §6.1, §7.
+6. **Adjacent-chapter / co-speaker ownership & intra-document non-repetition** (`review.md` §8.2 item 6): §6.1 (`structure.md` §5).
+7. **Ordinary Chinese semantics, audience-calibrated terminology & self-explaining labels/questions** (`review.md` §8.2 item 7): §3.1, §3.1b, §3.2, §3.3, §3.4, §4.6.
+8. **Cross-section mechanism consistency, canonical-term stability & companion-view sync** (`review.md` §8.2 item 8): §1.6, §3.2a, §3.3, §5.5 (`structure.md` §2.6, §2.10, §4).
+9. **Evidence fidelity, audience-resolvable citations & formal declarative register** (`review.md` §8.2 item 9): §§1.1–1.5, §1.7, §2.5, §§4.1–4.2, §4.4, §§6.2–6.6, §7.
+10. **User-edit preservation & revision fidelity** (`review.md` §8.2 item 10): §1.6 (`review.md` §8.1; `SKILL.md` Working contract).
+11. **Macro structure, methodological positioning, one-job paragraph causality & keywords** (`review.md` §8.2 item 11): §§5.1–5.2, §5.4 (`structure.md` §§1–3).
+12. **Section-calibrated condition granularity, core-premise/limitation retention & defensive-qualifier stripping** (`review.md` §8.2 item 12): §2.7, §§4.3–4.5.
