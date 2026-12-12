@@ -35,8 +35,8 @@ uncompressed spoken prose, cross-section mechanism consistency, user-edit preser
 | Request | Required local reading | Default deliverable |
 |---|---|---|
 | New report or section | `references/structure.md`, `references/language.md`, `references/review.md` (§8) | Source-grounded prose in the requested structure |
-| Outline or restructuring | `references/structure.md` | Section and paragraph plan with claim-evidence mapping |
-| Rewrite or polish | `references/language.md`, `references/review.md` (§8); consult `references/examples.md` when useful | Minimally revised text (preserving user edits) plus only material unresolved issues |
+| Outline or restructuring | `references/structure.md`, `references/language.md` §§3.4, 7 | Section and paragraph plan with claim-evidence mapping |
+| Rewrite or polish | `references/structure.md` §2.4 for report openings and overviews, `references/language.md`, `references/review.md` (§8); consult `references/examples.md` when useful | Minimally revised text (preserving user edits) plus only material unresolved issues |
 | Language or style review | `references/review.md`, `references/language.md` | Located issues with rule basis and minimal corrections |
 | Terminology consistency review | `references/review.md`, `references/language.md` | Canonical-term recommendations and every inconsistent location |
 | Slide wording, speaker notes, or spoken script | `references/language.md`, `references/structure.md`, `references/review.md` | Speakable formal prose or wording review; do not enter a PPT production workflow |
@@ -62,6 +62,14 @@ uncompressed spoken prose, cross-section mechanism consistency, user-edit preser
 - **Live-file and user-edit preservation (mandatory for edits)**: Before modifying any existing file: (1) re-read the live file on disk—never edit from memory or an earlier draft (when companion `.pptx`, legacy `.ppt`, rehearsal `.md`, or submission archives coexist, identify user edits via baseline SHA-256 hashes, modification times, and `ppt_to_md.py` text/notes diffs per `references/language.md` §1.6); (2) capture a pre-edit snapshot (e.g., copy to `/tmp/` when untracked or dirty, or confirm a clean git working tree) so a mechanical `diff -u` exists after editing; and (3) compare the live file against your prior draft to lock manual user edits. Use surgical span edits rather than full-file overwrites; flag factual, grammatical, or IME homophone defects in user text explicitly instead of silently overwriting them.
 - **Chapter and speaker ownership**: When drafting or revising one chapter or part of a multi-chapter report or team deck, identify what adjacent chapters or speakers already own. State only the brief handoff interface (what is received or delivered) and omit re-explaining mechanisms, checks, or background owned elsewhere.
 - **Companion-view synchronization**: When revising a section of a multi-view document (such as a report with an abstract or summary table, or a rehearsal manual with cue cards, section headings, timings, and QA), synchronize every companion view affected by the mechanism, detail, or terminology change while preserving user-locked wording.
+
+### 书面报告的标题与行文顺序
+
+以下三项贯穿起草、改写与审查。任一处违反均判为 **需修**（`references/review.md` §8.2 第 5、7、8、11 项，正反例见 `references/examples.md` §17、§§40–43）。
+
+1. **标题体例与页眉**。全篇各级章、节标题及页眉统一采用无标点名词短语。同级和跨章逐一检查，禁用冒号、一字线连接号、问号等标点和“两类”“四类”等结构计数词。章标题与对应页眉逐字一致，修改时联查 `\chapter`、`\chaptermark`、`\section` 和实际页眉。
+2. **标题职责**。章、节标题只点明核心研究对象并界定讨论范围。标题须保留核心主语，具体实证结论、定理性质、优胜机制组合和未定义术语均留给正文（`references/language.md` §7）。
+3. **问题先行**。仅摘要可按 GB/T 7713.2—2022 的独立自明要求提前概述全文结论。正文从第 1 章至末章按顺序阅读，研究问题删去自明修饰，禁止预设后文归纳的答案维度。绪论文献总览表、基线对比原则与各章导言只交代实验设置、比较条件、待检验问题与分析维度，禁止提前给出胜负、数值结论或新机制。正文按“动机 → 作用 → 术语”完成首现定义，再引用和放置图表。举例和论证限用已引入的方法与证据（`references/language.md` §3.4，`references/structure.md` §2.4、§4）。
 
 ## Procedure
 
@@ -95,7 +103,7 @@ Do not turn style editing into fact expansion. If evidence is missing, mark the 
 For substantial work, check that each section has one function and each paragraph advances the report's argument. Use the appropriate
 chain from `references/structure.md`. Remove repetition at its first redundant occurrence—including content already owned by adjacent chapters or co-speakers—then revise transitions.
 
-Apply one main job per paragraph (`references/structure.md` §3): claim → evidence → analysis → consequence for general arguments; failure pathology → design mechanism → causal resolution for architectural or protocol designs (avoiding unmotivated prescriptive mandates); and an umbrella factor list followed by parallel clauses when evaluating orthogonal applicability dimensions. Keep abstract and conclusion framing sentences at the macro contribution level (`references/structure.md` §2.2), and select keywords by top-level domain plus core mechanisms (`references/structure.md` §2.3).
+Apply one main job per paragraph (`references/structure.md` §3): question → evidence → analysis → conclusion for new findings, and claim → supporting detail for established points; failure pathology → design mechanism → causal resolution for architectural or protocol designs (avoiding unmotivated prescriptive mandates); and an umbrella factor list followed by parallel clauses when evaluating orthogonal applicability dimensions. Keep abstract and conclusion framing sentences at the macro contribution level (`references/structure.md` §2.2), and select keywords by top-level domain plus core mechanisms (`references/structure.md` §2.3).
 
 Keep core substance ahead of peripheral details, matched to page or section type (`references/language.md` §1.6):
 - When explaining a **project, engineering, or personal-experience page**, follow `references/language.md` §1.6: bridge from the prior page → establish overall mission & personal end-to-end scope (varying goal phrasing) → group joint core actions under one explicit subject before their shared engineering effect, state primary functional mechanism before resource/quantitative benefit (preserving sole/primary quantitative results in formal prose), and follow with the headline deliverable → note a real difficulty only when present.
@@ -115,7 +123,7 @@ Apply `references/language.md` in this order:
 4. paragraph coherence, core-first abstraction, and information density;
 5. register, natural speakability, rhythm, and concision. **Sentence length is a soft preference with the lowest priority** (`references/language.md` §2.7): shorten only by clean splits or by deleting default, repeated, or non-decisive defensive qualifiers (§4.3, §4.5), and keep a long sentence whenever shortening would compress wording (item 3) or blur meaning (item 1).
 
-Report prose normally uses complete declarative sentences. Titles, captions, table headers, and labels may use precise noun phrases.
+Report prose normally uses complete declarative sentences. Report chapter and section headings and running heads must follow the noun-phrase rule above. Captions, table headers, and labels may use precise noun phrases.
 Speaker notes and spoken scripts use **natural, speakable Chinese prose** optimized for immediate listener comprehension—follow `references/language.md` §1.6 and §2.6 as the single canonical rule set.
 
 ### 5. Mandatory verification gate (independent subagent audit)

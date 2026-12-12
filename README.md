@@ -17,7 +17,7 @@
 
 | 技能 | 用途 |
 |---|---|
-| academic-report-style | 中文学术报告、研究/技术/专家报告及讲稿的正式书面语撰写、润色、结构规划与文风审查，含独立子代理核验门。 |
+| [academic-report-style](skills/academic-report-style/) | 中文学术报告、研究报告、技术报告、专家报告及讲稿的撰写、润色、结构规划与文风审查。本地版由独立子代理复核，[Gemini 网页版 ZIP](https://github.com/axiat/agent-skills/raw/refs/heads/main/gemini/academic-report-style.zip) 使用同一份 12 项清单逐项复查。 |
 | benchmark-paper-template | 基准/评测论文脚手架：五支柱框架，产出完整性审计、六段式 Introduction、第 2–7 节骨架与投稿前清单。 |
 | embodied-ai-meeting-summary | 具身智能组会报告整理为三层中文摘要，维护 Obsidian 论文索引、REGISTRY.md 组会日志与 append-only full_log。 |
 | figure-designer | 论文三大核心图（Motivated Example、方案总览、实验结果）设计顾问，含通用规则审计与完整性门。 |

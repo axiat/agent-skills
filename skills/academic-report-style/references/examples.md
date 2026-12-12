@@ -3,7 +3,7 @@
 These examples demonstrate language and reasoning edits. They do not establish the truth of the underlying technical claims. Preserve
 the evidence available in the actual document when applying them.
 
-## 1. A noun string does not define the object
+## 1. A noun string does not define the object on a slide
 
 Original:
 
@@ -13,7 +13,7 @@ Revised:
 
 > NVIDIA Isaac OS：面向机器人应用的运行时框架
 
-Rule: a title may be a noun phrase, but it must define what the object is. A list of components is not a definition.
+Rule: a slide label should identify the object and its role. For written report headings, apply §17.
 
 ## 2. The subject cannot perform the predicate
 
@@ -106,7 +106,7 @@ Original:
 
 > 值得注意的是，通信开销是一个非常重要的问题。
 
-Revised when the paragraph's evidence shows that communication overhead grows with agent count:
+Revised in discussion after the evidence shows that communication overhead grows with agent count:
 
 > 协作收益可能被随智能体数量增长的通信开销抵消。
 
@@ -201,18 +201,29 @@ Revised pattern:
 
 Rule: use formal spoken prose about mechanism and evidence. Fill values from the actual source.
 
-## 17. Keep titles as noun phrases
+## 17. 书面报告的章标题与节标题
 
-Suitable title:
+| 反例（需修） | 正例 | 修改依据 |
+|---|---|---|
+| 多智能体协作采用消息路由机制来提高协作效率。 | 多智能体协作中的消息路由机制 | 将效果判断留给正文 |
+| 单智能体推理—行动回路及其两类结构性瓶颈 | 单智能体执行回路及其固有瓶颈 | 去掉一字线连接号与结构计数 |
+| 协议职责划分：单智能体外部工具接入与跨智能体互操作 | 外部工具接入与跨智能体交互的协议分工 | 用名词短语直接说明协议的分工范围 |
+| 适用条件分析：何时有必要采用多智能体系统？ | 多智能体系统的适用条件分析 | 去掉冒号与问句，同步章名与页眉 |
+| 多智能体系统四类适用场景与选型决策树 | 多智能体系统的典型适用场景与选型决策树 | 去掉结构计数，保留适用场景与选型任务 |
+| 真实轨迹失效分布：任务核验失效与长程任务偏离机理 | 现有多智能体系统的失效分布与成因 | 补足多智能体系统这一研究对象，具体失效类型留给正文 |
+| 相同输入下的多轮辩论：信念更新的鞅性质与多数同化效应 | 相同输入下的多轮辩论与独立投票对比 | 列出比较双方，定理性质与实证现象留给推导和实验 |
+| 超长输入与多工具检索：注意力稀释与上下文隔离 | 超长输入与多工具检索中的多智能体协作 | 界定输入条件与协作问题，机制留给正文定义 |
+| 多步执行中的状态一致性保障：外部真值核验与带版本控制的共享黑板 | 多步有状态任务中的结果核验与状态同步 | 界定核验与同步问题，具体方案组合留给正文比较 |
 
-> 多智能体协作中的消息路由机制
+章名已改为“多智能体系统的适用条件分析”时，若页眉仍为“适用条件分析”，即使两者都没有标点，也判为 `需修`。对应的 LaTeX 正例如下。
 
-Unnecessary full-sentence title:
+```tex
+\chapter{多智能体系统的适用条件分析}
+\chaptermark{多智能体系统的适用条件分析}
+\section{相同输入下的多轮辩论与独立投票对比}
+```
 
-> 多智能体协作采用消息路由机制来提高协作效率。
-
-Rule: titles and labels name their subject. Claims about mechanism and effect belong in body prose unless the report deliberately uses
-assertion-style headings.
+逐级、跨章检查全篇标题并核对实际页眉。即使去掉冒号，“多轮辩论中信念更新的鞅性质”仍提前写出了结论。章、节标题只交代研究对象与范围（`language.md` §7，`review.md` §8.2 第 5、8 项）。
 
 ## 18. Do not add detail to sound academic
 
@@ -425,8 +436,11 @@ Original:
 Revised:
 
 > 摘要：实验表明，当各智能体共享同一模型与提示词时，少数智能体生成的正确答案在多轮辩论中容易被占多数的错误结论覆盖。
-> 正文（首次定义处）：本文研究**同质智能体**（Homogeneous Agents，即各节点共享同一基础模型与相同提示词配置的智能体，对应 $\pi_i=\pi_0$）之间的多轮辩论。同质智能体辩论时容易出现**多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）。
+> 正文（首次定义处）　模型和提示词的差异可能影响各节点的回答。为控制这两项因素，实验让各节点使用相同的基础模型和提示词配置。这样的节点称为**同质智能体**（Homogeneous Agents，即共享同一基础模型与相同提示词配置的智能体）。若以 $\pi_i$ 表示节点 $i$ 的策略，以 $\pi_0$ 表示共同策略，则 $\pi_i=\pi_0$。图 2.1 展示了五个同质智能体的多轮辩论过程。
+>
 > 图 2.1 图题：五个共享同一模型与提示词的同质智能体的多轮辩论过程
+>
+> 正文（结合实验记录分析）　为判断讨论能否保留正确答案，研究者逐轮比较了各智能体的回答。实验记录显示，少数智能体起初回答正确，但在后续讨论中容易改为接受多数智能体的错误答案。这种现象称为**多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）。
 
 Rule: follow the three tiers in `language.md` §3.2a, aligned with GB/T 7713.2—2022. Ordinary objects use the field's standard word without personification (`智能体`, not `成员`/`少数派`). A reused core term is anchored once at its first body definition as `**中文术语**（English Term，缩写，即……）` and then reused as plain text. The abstract and captions state the meaning directly, so they stay self-explanatory without the bold anchor.
 
@@ -442,18 +456,18 @@ Original (agent drafts of a five-page group-talk section condensed from the pres
 > P3 要点：……仍显著优于单智能体，F1 由 7.23 升至 24.38。
 > P4 图内标签：版本化共享黑板；单调版本守卫
 
-Revised (the presenter's final deck):
+Revised (adapted slide example, governed by the slide hierarchy in `language.md` §7):
 
 > P3 主标题：研究问题一：多智能体的适用条件
 > P3 副标题：两类适用条件与两类不适用情况
 > P4 主标题：研究问题二：多智能体通信方式设计
 > P4 副标题：关于按序发言、中心摘要提炼、交流拓扑成本核算、外部工具核验的讨论
-> P1 问题二（通信与核验）：确需协作时，该如何设计通信方式（包括发言时序、交流拓扑、上下文管理方式与结果核验机制），才能提升准确率并控制通信开销？
+> P1 问题二：多智能体应如何通信以提高准确率并控制通信开销？
 > P4 要点：采用按序发言配合中心节点统一提炼摘要……且需 40 道校准样本学习拓扑
 > P3 要点：在长文档问答上仍显著优于单智能体（F1 得分 7.23 对比 24.38）。
 > P4 图内标签（改 .tex 后重新截图）：带版本控制的共享黑板；校验版本不回退
 
-Rule: (1) the main title names the scope the page focuses on, and the subtitle bar condenses its content or states how it unfolds; neither strings together representative mechanism words or the page's panels (`language.md` §7); (2) the opening question names the dimensions asked about, while “控噪”“裁剪拓扑” are answers presented on later pages (`language.md` §3.4); (3) labels from the presenter's own draft and from inside its figures are expanded like any other coinage (`language.md` §3.1); (4) scores of two different systems are compared statically (`language.md` §2.5). The full deck pair is in `~/ppt-templates/references/report_to_short_talk/对照示例/`.
+Rule: (1) the main title names the scope the page focuses on, and the subtitle bar condenses its content or states how it unfolds; neither strings together representative mechanism words or the page's panels (`language.md` §7); (2) the opening question states the problem without prescribing the dimensions of the answer, while “控噪”“裁剪拓扑” are answers presented on later pages (`language.md` §3.4); (3) labels from the presenter's own draft and from inside its figures are expanded like any other coinage (`language.md` §3.1); (4) scores of two different systems are compared statically (`language.md` §2.5). The full deck pair is in `~/ppt-templates/references/report_to_short_talk/对照示例/`.
 
 ## 33. Honest methodological positioning and macro-level abstract framing
 
@@ -479,7 +493,7 @@ Original:
 > ……
 > 针对通信与决策机制，在确需拆分输入开展协作的场景中，……但因仍需额外校准样本训练拓扑参数且在线推理成本成倍高于单智能体多次独立采样投票，该方法仅适用于确需运行多轮通信图时的开销控制。
 
-Revised:
+Revised (synthesis after the body has defined the property and presented the evidence):
 
 > 针对适用条件问题，在各智能体接收相同输入的对称多轮辩论中，单个智能体对正确答案的后验信念概率满足鞅性质：期望正确率不随讨论轮次增加而增大。此时直接对多次独立采样进行多数投票即可达到准确率峰值，继续多轮讨论反而容易使少数智能体得出的正确答案被占多数的错误结论同化。
 > ……
@@ -521,7 +535,7 @@ Original:
 
 > 面向多步有状态任务，系统须结合外部真值核验与读写隔离、带版本控制的共享黑板，按数据源版本号拦截延迟到达的过期观测，防止未经检验的中间结果引发长程任务偏离。
 
-Revised:
+Revised (after the two mechanisms have been introduced under `language.md` §3.4):
 
 > 在多步有状态任务中，未经检验的中间结果沿调用链传递易使局部偏差逐级放大，异步交互下滞后到达的旧消息还可能覆盖最新状态。对此，引入外部真值核验可阻断错误结果向下游扩散，配合带版本控制的共享黑板拒收过期写入，能够有效防止状态回退与长程任务偏离。
 
@@ -554,3 +568,51 @@ Revised:
 > 大语言模型；多智能体协作；上下文隔离；通信机制
 
 Rule: choose keywords with literature-retrieval selectivity across the overarching foundation paradigm (`大语言模型`) and the report's core research object and primary mechanisms (`多智能体协作`、`上下文隔离`、`通信机制`), excluding non-selective generic question-dimension labels (`适用条件`、`选型建议`) and narrow local sub-techniques (`外部真值核验`) already covered by a primary mechanism (`structure.md` §2.3).
+
+## 40. 研究问题与摘要
+
+| 反例（需修） | 正例 |
+|---|---|
+| 围绕两项递进的核心研究问题展开分析 | 围绕两项核心研究问题展开分析 |
+| 在何种任务特征与单模型能力水平下，引入多智能体系统反而会导致算力冗余或性能下降？ | 何种情况下引入多智能体系统反而会导致算力冗余或性能下降？ |
+
+“两项”说明实际问题数量。“递进的”重复了问题之间已经可见的关系。任务特征与单模型能力水平是后文归纳的解释维度，问句只需指出待解释的现象。
+
+摘要可独立概述有证据支持的结论，如“单智能体成功率较高时，多智能体协作收益趋于饱和”。将同一判断移到第 1 章开头作为提问前提，或直接当作第 2 章导言，均为 `需修`。正文在分析相应证据后再作归纳（`language.md` §3.4）。
+
+## 41. 绪论文献总览表
+
+末列将“核心机制与本文对比重点”改为“研究切入点与本文分析维度”，逐行将结论移至相应章节。下表各行示范如何从文献设置引出问题，实际设置以原文为准。
+
+| 反例（需修） | 研究切入点与本文分析维度 |
+|---|---|
+| 后验信念概率序列构成鞅 | 各智能体接收相同输入时，它们对正确答案的判断如何随讨论轮次变化？ |
+| MAD-oracle 仅代表理论上限 0.8259 | 给定同一组候选答案，不同选择规则如何影响准确率？ |
+| 约 45% 的协作收益饱和经验阈值 | 在单模型成功率不同的任务上，引入协作后成功率如何变化？ |
+| 在线推理费用仍达 1.58–8.68 倍 | 在同一任务上，不同通信方式的在线推理费用有何差异？ |
+
+只换列名、删掉数字后保留胜负判断、用未介绍的方法名替代实验设置，均为 `需修`。原始数值及其比较条件和出处随分析保留（`structure.md` §2.4）。
+
+## 42. 基线对比原则与各章导言
+
+| 位置 | 反例（需修） | 正例 |
+|---|---|---|
+| 第 1.4 节基线对比原则 | 为比较长输入任务下的协作收益，先定义上下文隔离。 | 为区分增加采样次数与智能体交互各自的影响，比较时统一采样预算与工具权限。 |
+| 第 2 章导言 | 缺少外部验证器的多轮自然语言互评与角色分化难以带来稳定的准确率提升。 | 在各智能体接收相同输入或分别接收部分输入的场景中，协作如何影响准确率？在多步任务中，协作又如何影响执行结果？ |
+| 第 3 章导言 | 按序发言配合中心节点统一提炼摘要可先行传递关键证据并过滤局部干扰。 | 当证据分散在多个节点时，智能体之间的发言顺序与信息汇总方式如何影响证据传递和通信开销？ |
+
+导言可以界定要比较的场景与问题层次。哪种机制有效及其原因由相应章节的证据说明（`structure.md` §2.4）。
+
+## 43. 术语首现与跨节举证
+
+**反例（需修）**。第 1.4 节在基线原则中引入“上下文隔离”，第 2.3 节先放示意图，再解释为什么需要分开处理输入。即使摘要已解释该词，正文仍缺少引入过程。
+
+**正例**。第 1.4 节只保留 §42 的比较原则。第 2.3 节从单窗口注意力稀释与静态检索盲区引出问题，按“动机 → 作用 → 术语”展开。正文完成术语定义并引用示意图后再排图。
+
+> 长文档与多个工具返回的材料集中在同一窗口时，模型对关键证据的注意力可能被无关内容稀释。若检索范围在任务开始前就已固定，后续步骤需要的新证据还可能落在检索范围之外。为减少无关材料的干扰，各智能体可以在各自的窗口中按需检索，只向其他节点传递相关证据。这里的**上下文隔离**（Context Isolation，即不同智能体分别维护各自的输入上下文）限制了每个窗口接收的信息范围。图 2.3 展示了各节点如何检索并传递证据。
+>
+> 图 2.3　多智能体在独立窗口中的检索与跨节点证据传递
+
+**反例（需修）**。第 2.4 节用第 3.2 节才定义的 AgentDropout 与 AgentPrune 的拓扑裁剪对比数据论证单模型能力与协作收益的关系。
+
+**正例**。第 2.4 节改用前文已介绍的同质多轮辩论与角色分化实验，例如“在已比较的同质多轮辩论与角色分化实验中，单模型成功率较高时，协作带来的额外收益有何变化？”随后引用可比结果，证据支持时再归纳饱和趋势。AgentDropout 与 AgentPrune 的对比数据随方法定义留在第 3.2 节（`language.md` §3.4，`structure.md` §4）。

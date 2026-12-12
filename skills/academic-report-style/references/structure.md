@@ -20,7 +20,9 @@ Match methodological framing to the study actually performed: when a report cond
 
 Default chain:
 
-`scope and selection criteria → shared taxonomy → representative evidence → cross-paper comparison → synthesis → unresolved questions`
+`scope and selection criteria → open questions and comparable settings → representative evidence → cross-paper comparison → synthesis → unresolved questions`
+
+Use a taxonomy inferred from the papers only after presenting the evidence for it.
 
 Organize the main body around shared dimensions such as task formulation, role allocation, communication, decision rule, supervision,
 budget, evaluation, and applicability. Per-paper summaries supply evidence for those dimensions; they do not constitute the whole report.
@@ -57,9 +59,11 @@ external system. Distinguish an unreported validation from a missing capability.
 
 ### 2.1 Title
 
-Name the research object and, when useful, the analytical angle or main relationship. Avoid slogans, oversized claims, and titles that
+For the report title, name the research object and, when useful, the analytical angle or main relationship. Avoid slogans, oversized claims, and titles that
 promise more than the evidence delivers. Avoid uncommon abbreviations, acronyms, codes, and formulas in titles (GB/T 7713.2—2022).
 A Chinese title generally stays within 25 characters (GB/T 7713.2—2022); a subtitle may carry the remaining qualification.
+
+书面报告全部章、节标题与页眉统一采用无标点名词短语。逐级、跨章检查冒号、一字线连接号、问号等标点及“两类”“四类”等结构计数词。章名与对应页眉逐字一致。章、节标题只点明核心对象并界定范围，遗漏核心主语、提前写出结论、定理性质、优胜机制组合或未定义术语均判为 `需修`（`language.md` §7）。
 
 ### 2.2 Abstract
 
@@ -93,14 +97,15 @@ Select 3–8 established terms (GB/T 7713.2—2022) that carry genuine academic 
 
 ### 2.4 Introduction or research background
 
-Move from the research context to the precise problem. Introduce only the prior work needed to locate the gap, then state the report's
-question, material, method, and contribution.
+**顺读要求**。摘要按 §2.2 独立概述全文结论。正文从第 1 章至末章按读者已知信息展开。绪论从研究背景和已有工作的缺口引出研究问题，说明所用材料和分析方法。问题句只提出待解释的现象或待比较的对象，删去自明修饰，禁止预设后文归纳的答案维度（`language.md` §3.4）。
 
-Avoid a long general history that does not affect the research question. The final introduction paragraph should identify what the
-report actually examines or contributes, not merely announce the following section order.
+| 位置 | 应写内容 | 判为 `需修` 的内容 |
+|---|---|---|
+| 绪论文献总览表 | 末列用“研究切入点与本文分析维度”。每行从文献的任务、实验设置或理论假设引出对应章节待分析的问题 | 用“核心机制与本文对比重点”提前列出定理性质、胜负、上限、阈值、费用倍数或未引入的机制。只改列名仍属违规 |
+| 基线对比原则 | 说明比较对象、需要对齐的条件、控制理由和待检验的差异 | 宣布哪种方案胜出，或为后文的具体场景提前定义专门机制 |
+| 各章导言 | 交代已有问题、待检验的场景分类、问题层次与分析维度。末章也先界定综合分析的问题 | 提前判定性能变化、列出优胜机制组合、引入尚未说明的术语或用本章结论代替问题 |
 
-State each research question with dimensions the reader understands on entry; the solution or finding that later sections establish
-stays out of the question (`language.md` §3.4).
+以上位置只界定研究切入点及比较范围。绪论末段明确所研究的问题，省去与问题无关的通史和纯章节顺序介绍。定量结果与机制解释放在对应分析段，保留原始数据、来源及决定性条件。结论段归纳已展示的证据。具体改写见 `examples.md` §§40–43。任一违反均为 `需修`。
 
 ### 2.5 Related work or research status
 
@@ -118,7 +123,7 @@ reproduce the analysis.
 For literature-based work, specify paper selection, inclusion criteria, data extraction, aggregation, recomputation, and treatment of
 incomparable conditions.
 
-Use notation consistently. Every symbol needs a definition near first use or in a notation table.
+Use notation consistently. Define each symbol in the body before relying on it. A notation table can collect these definitions.
 
 ### 2.7 Results or evidence analysis
 
@@ -152,19 +157,16 @@ argument. The main text must state the conclusions it draws from important appen
 
 ## 3. Paragraph models
 
-### 3.1 Claim-evidence-analysis
+### 3.1 Questions and evidence
 
-1. Claim: the paragraph's defensible point.
-2. Evidence: source observation, derivation, or example.
-3. Analysis: why that evidence supports the claim.
-4. Consequence: how it affects the section's argument.
+For a new result, introduce the problem, specify the relevant conditions, present the evidence and explain what follows. A paragraph developing an established result may lead with that result. Apply §2.4 to chapter openings.
 
 ### 3.2 Failure-pathology to design-mechanism (problem pathology → mechanism → why it works)
 
 When explaining architectural, system, or protocol designs under a task scenario, build causal motivation rather than issuing prescriptive mandates (`面向……任务，系统须结合 A 与 B`):
 
 1. **Problem pathology**: state the task condition and why failure occurs without intervention (for example, unverified intermediate errors compounding down a call chain; delayed asynchronous messages overwriting newer state).
-2. **Design mechanism and causal resolution**: introduce each mechanism paired with how it blocks its corresponding failure mode (`对此，引入外部真值核验可阻断错误结果向下游扩散，配合带版本控制的共享黑板拒收过期写入`).
+2. **Design mechanism and causal resolution**. Explain the function needed to prevent each failure before naming the mechanism (`language.md` §3.4, `examples.md` §37).
 3. **Bounded outcome or trade-off**: state the resulting system property or applicable cost/condition (`能够有效防止状态回退与长程任务偏离`) without exceeding the evidence.
 
 (When merely reporting the measured behavior of an already-motivated component, the compact `operation → condition → observed outcome` sequence remains valid.)
@@ -175,7 +177,7 @@ When explaining architectural, system, or protocol designs under a task scenario
   1. Name the shared comparison dimension.
   2. State each method's mechanism or result under that dimension.
   3. Identify similarities, meaningful differences, and the implication for the research question.
-- **Multi-dimensional applicability synthesis (orthogonal factors)**: when positive applicability scenarios (such as context capacity or data access permissions) and negative/constrained scenarios (such as inter-step state dependency or single-model capability saturation) belong to **different orthogonal dimensions** rather than two poles of one variable, open with an umbrella clause naming the governing factors (`……的适用性主要取决于 A、B、C 与 D 等因素：`), then state each dimension's condition and mechanism effect in parallel clauses—avoiding a false binary pivot (`相反，` / `反之，`) across orthogonal axes (`references/language.md` §5.3).
+- **Multi-dimensional applicability synthesis (orthogonal factors)** after the evidence for each factor has been presented: when positive applicability scenarios (such as context capacity or data access permissions) and negative/constrained scenarios (such as inter-step state dependency or single-model capability saturation) belong to **different orthogonal dimensions** rather than two poles of one variable, open with an umbrella clause naming the governing factors (`……的适用性主要取决于 A、B、C 与 D 等因素：`), then state each dimension's condition and mechanism effect in parallel clauses—avoiding a false binary pivot (`相反，` / `反之，`) across orthogonal axes (`references/language.md` §5.3).
 
 ### 3.4 Gap paragraph
 
@@ -185,6 +187,8 @@ When explaining architectural, system, or protocol designs under a task scenario
 4. Explain why the gap motivates the following analysis or design.
 
 ## 4. Evidence placement
+
+正文逐节按“动机 → 作用 → 术语”建立概念，再引出图表。核对排版后的首次出现位置，图表及其题注、图例、标签和单元格均须位于相应正文定义之后。禁止跨节借用后文才引入的方法及其数据举例。若前文证据不足以支持原结论，将判断移至证据齐备处。任一违规均为 `需修`（`language.md` §3.4，`review.md` §8.2 第 7、11 项）。
 
 - Place a citation next to the claim it supports, not at the end of a paragraph containing several unrelated claims.
 - Keep experimental conditions near numerical results, either in the same sentence, the topic sentence, the table caption, or a shared
@@ -217,8 +221,8 @@ Keep detail at the level where it is used, and foreground the core point at ever
 
 ## 6. Structural audit
 
-1. The report's research question or purpose is explicit.
-2. Every major section contributes to answering it, without duplicating content owned by adjacent chapters or co-speakers.
+1. The question is explicit and open. Check every introductory table row, baseline principle and chapter opening against §2.4.
+2. Check all headings and running heads against §2.1 and each chapter title against its running head. Every major section addresses the research question or purpose without duplicating content owned by adjacent chapters or co-speakers.
 3. Each section or slide stays focused on its single topic and follows its page-type skeleton, foregrounding the overall objective, core rationale, or delivered artifact rather than burying the main idea under activity logs, peripheral steps, long entity lists, low-level tooling, or field lists.
 4. Existing work is compared on dimensions that matter to the question.
 5. The stated gap follows from requirements and evidence.
@@ -226,4 +230,4 @@ Keep detail at the level where it is used, and foreground the core point at ever
 7. Results are separated from interpretation and proposals.
 8. Conclusions do not exceed the evidence.
 9. Abstract and conclusion perform different functions without generic repetition.
-10. Figures, tables, citations, and appendices have explicit roles, and the structure follows the required assignment or venue template.
+10. Verify reading order and figure placement under §4. Figures, tables, citations, and appendices have explicit roles, and the structure follows the required assignment or venue template.
