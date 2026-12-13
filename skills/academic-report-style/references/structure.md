@@ -63,7 +63,7 @@ For the report title, name the research object and, when useful, the analytical 
 promise more than the evidence delivers. Avoid uncommon abbreviations, acronyms, codes, and formulas in titles (GB/T 7713.2—2022).
 A Chinese title generally stays within 25 characters (GB/T 7713.2—2022); a subtitle may carry the remaining qualification.
 
-书面报告全部章、节标题与页眉统一采用无标点名词短语。逐级、跨章检查冒号、一字线连接号、问号等标点及“两类”“四类”等结构计数词。章名与对应页眉逐字一致。章、节标题只点明核心对象并界定范围，遗漏核心主语、提前写出结论、定理性质、优胜机制组合或未定义术语均判为 `需修`（`language.md` §7）。
+书面报告全部章、节标题与页眉统一采用无标点名词短语。逐级、跨章检查冒号、一字线连接号、问号等标点及“两类”“四类”等结构计数词。章名与对应页眉逐字一致。除“绪论”“总结与讨论”“主要结论”“研究局限与展望”等常规结构标题外，实质性章、节标题须保留核心研究对象并界定范围；任何章、节标题（含末章）提前写出具体实证结论、定理性质、优胜机制组合或未定义术语，以及实质性标题遗漏核心主语，均判为 `需修`（`language.md` §7）。
 
 ### 2.2 Abstract
 
@@ -80,7 +80,8 @@ Do not add background that is not used later or generic significance statements.
 Keep the abstract's framing sentence and closing synthesis aligned with the report's macro narrative hierarchy:
 
 - **Honest methodological positioning**: describe what the work actually performs at top level (for example, reviewing and comparing representative theoretical and empirical studies vs. conducting original benchmark experiments). Keep local baseline-control mechanics (`对齐采样预算与工具权限`) and secondary calculations on published numbers out of the headline method statement.
-- **Macro-level opening and closing sentences**: focus the abstract's opening purpose sentence and closing conclusion on the core research questions, principal mechanisms, and overarching synthesis (such as typical applicability scenarios and an architecture selection decision tree), rather than elevating secondary protocol sub-rules, illustrative toy calculations, or course-checkoff appendix verification experiments to primary conclusions.
+- **Macro-level opening and closing sentences**: focus the abstract's opening purpose sentence and closing conclusion on the core research questions, principal mechanisms, and overarching synthesis (such as cost-benefit criteria and an architecture selection decision tree), rather than elevating secondary protocol sub-rules, illustrative toy calculations, or course-checkoff appendix verification experiments to primary conclusions.
+- **Thesis-first paragraphing & sub-mechanism consolidation (`需修`)**: organize a multi-question or multi-dimension abstract into short functional paragraphs—(1) problem trade-off, baseline gap, and report purpose; (2..k) one paragraph per major analytical axis or research question, whose **first sentence directly states the governing thesis or factor list** (for example, opening the applicability paragraph directly with `多智能体系统的适用性主要取决于……`, rather than spending half the paragraph on one negative baseline sub-case before answering what governs applicability). Consolidate sub-phenomena that establish the same macro conclusion (such as minority conformity, majority interference, and multi-round degradation under role differentiation) into one concise synthesis statement, and keep each sentence limited to one core proposition (`language.md` §2.7, §6.1).
 
 The abstract is independent and self-explanatory (GB/T 7713.2—2022): a reader understands it without the body. It uses no
 non-common symbols or terms; an unavoidable non-common term or abbreviation is explained at its first occurrence in the abstract
@@ -95,17 +96,18 @@ Select 3–8 established terms (GB/T 7713.2—2022) that carry genuine academic 
 2. **Core research object and primary mechanisms**: select the central paradigm and major technical mechanisms analyzed across main sections (for example, `多智能体协作`, `上下文隔离`, `通信机制`).
 3. **Exclude non-selective generic labels and narrow sub-techniques**: omit empty general nouns (“方法”“分析”“研究”), generic analytical or structural aspect labels that name a question dimension rather than a technical concept (`适用条件`, `选型建议`, `性能评估`, `影响因素`), and local sub-components or implementation tools (`外部真值核验`, `共享黑板`) already covered by a primary mechanism keyword.
 
-### 2.4 Introduction or research background
+### 2.4 Introduction, chapter openings, and section leads
 
-**顺读要求**。摘要按 §2.2 独立概述全文结论。正文从第 1 章至末章按读者已知信息展开。绪论从研究背景和已有工作的缺口引出研究问题，说明所用材料和分析方法。问题句只提出待解释的现象或待比较的对象，删去自明修饰，禁止预设后文归纳的答案维度（`language.md` §3.4）。
+**顺读与直入核心要求**。摘要按 §2.2 独立概述全文结论。正文从第 1 章至末章按读者已知信息展开。绪论开篇宜用具体任务场景点出核心权衡并在前两段内简明交代全文要解决的研究问题（勿以泛泛的领域通史拖延核心问题），随后分节展开并在问题节正式界定。问题句只提出待解释的现象或待比较的对象，删去自明修饰，禁止预设后文归纳的答案维度（`language.md` §3.4）。
 
-| 位置 | 应写内容 | 判为 `需修` 的内容 |
+| 位置 | 应写内容（正面契约） | 判为 `需修` 的内容 |
 |---|---|---|
 | 绪论文献总览表 | 末列用“研究切入点与本文分析维度”。每行从文献的任务、实验设置或理论假设引出对应章节待分析的问题 | 用“核心机制与本文对比重点”提前列出定理性质、胜负、上限、阈值、费用倍数或未引入的机制。只改列名仍属违规 |
 | 基线对比原则 | 说明比较对象、需要对齐的条件、控制理由和待检验的差异 | 宣布哪种方案胜出，或为后文的具体场景提前定义专门机制 |
-| 各章导言 | 交代已有问题、待检验的场景分类、问题层次与分析维度。末章也先界定综合分析的问题 | 提前判定性能变化、列出优胜机制组合、引入尚未说明的术语或用本章结论代替问题 |
+| 各章与各节导言 | 保持紧凑（1–2 短段，通常约 80–180 字）：用具体任务操作矛盾，或前文/绪论总览表已引述文献的实证反差引出本章（节）亟待解决的核心问题与分析依据 | 充当目录预告，以“本章首先……其次……最后……”“本节依次考察……”“在[小节标题]层面，需考察/分析/探讨……”复述下级标题内容；或未经论证直接宣判本章总体结论、提前引入后章才定义的专门机制 |
+| 各小节首句 | 首句直接点明本节标题核心对象的关键区别、成因维度或核心张力（如“单智能体调用外部工具与多个智能体协作的关键区别，在于……”“多智能体系统的任务失败往往与……有关”），再展开文献或证据 | 标题已承诺分析具体主题（如失效成因、协议分工），开头却用整段编年式文献回顾（“早期研究……Du 等……Liang 等……同期学界……然而……”）铺垫，直至段末才引出节题核心对象 |
 
-以上位置只界定研究切入点及比较范围。绪论末段明确所研究的问题，省去与问题无关的通史和纯章节顺序介绍。定量结果与机制解释放在对应分析段，保留原始数据、来源及决定性条件。结论段归纳已展示的证据。具体改写见 `examples.md` §§40–43。任一违反均为 `需修`。
+定量推导与机制展开放在对应分析节，保留原始数据、来源及决定性条件。具体改写见 `examples.md` §§40–42、§46。任一违反均为 `需修`。
 
 ### 2.5 Related work or research status
 
@@ -139,10 +141,12 @@ and necessary limitations. Do not repeat the results section with stronger adjec
 
 ### 2.9 Conclusion
 
-Answer the research question using the strongest supported claims. State the principal synthesis and its practical or research
-implication. Introduce no new evidence or new broad claim.
+Answer each research question concisely at the **macro synthesis level** (`5.1 主要结论`), introducing no new evidence or unsupported broad claim:
 
-Future work is included only when it follows from a specific unresolved issue or is required by the assignment.
+- **Consolidate sub-mechanisms into upper-level takeaways (`需修`)**: merge parallel sub-phenomena that point to the same conclusion (such as minority conformity, majority interference, and multi-round degradation under role differentiation) into one synthesis statement. Omit proof-internal distributional assumptions (such as Dirichlet prior parameterizations), granular sub-effect decompositions, and domain-specific screening constants (`45%`, whose transferability belongs in `5.2 研究局限与展望`) so the conclusion stays crisp rather than re-telling body chapters. Avoid 80–120 character multi-mechanism bold topic sentences that the paragraph immediately repeats clause by clause (`language.md` §2.7, §6.1).
+- **Separate theoretical results, empirical observations, and author engineering proposals (`需修`)**: keep each statement's epistemic basis explicit (`language.md` §4.4)—bind theoretical properties to their model assumptions (`在同质智能体的对称辩论模型中，……构成鞅 [13]`), bind empirical trends to tested benchmarks (`在图 2.1 所示的实验中……` / `在数学推理任务上也未表现出稳定优势 [13, 14]`), and mark the report's own architectural rules, decision trees, or operational advice explicitly as proposals or recommendations (`宜优先采用……`、`本文提出……`、`本文将上述条件归纳为……`).
+
+Future work is included only when it follows from a specific unresolved issue (such as specifying a concrete controlled experiment in the closing paragraph of `5.2`) or is required by the assignment.
 
 ### 2.10 References
 
@@ -157,9 +161,9 @@ argument. The main text must state the conclusions it draws from important appen
 
 ## 3. Paragraph models
 
-### 3.1 Questions and evidence
+### 3.1 Questions, topic-first leads, and evidence
 
-For a new result, introduce the problem, specify the relevant conditions, present the evidence and explain what follows. A paragraph developing an established result may lead with that result. Apply §2.4 to chapter openings.
+Lead thematic sections and analytical paragraphs directly with the governing distinction, cause, or claim promised by the heading (§2.4); when introducing a new empirical comparison or theoretical test, state the specific question and relevant conditions immediately before presenting the evidence and what follows. Never open a thematic paragraph with a multi-paper chronological tour that delays the paragraph's actual point until the final sentence. Apply §2.4 to chapter and section openings.
 
 ### 3.2 Failure-pathology to design-mechanism (problem pathology → mechanism → why it works)
 
@@ -188,7 +192,7 @@ When explaining architectural, system, or protocol designs under a task scenario
 
 ## 4. Evidence placement
 
-正文逐节按“动机 → 作用 → 术语”建立概念，再引出图表。核对排版后的首次出现位置，图表及其题注、图例、标签和单元格均须位于相应正文定义之后。禁止跨节借用后文才引入的方法及其数据举例。若前文证据不足以支持原结论，将判断移至证据齐备处。任一违规均为 `需修`（`language.md` §3.4，`review.md` §8.2 第 7、11 项）。
+正文逐节先完成概念的单次界定（先交代现象/作用再命名，或承接前句问题语境点出协议/方法/指标名称并在本句谓语或紧邻公式中一次性说明其作用，严禁正文与括注“，即……”双重释义），再引出图表。核对排版后的首次出现位置，图表及其题注、图例、标签和单元格均须位于相应正文定义之后。禁止跨节借用后文才引入的方法及其数据举例（前文或绪论文献总览表已引述的文献任务反差可用于章首引出待分析问题，但具体专门机制的数据随方法定义留在该节）。若前文证据不足以支持原结论，将判断移至证据齐备处或按实际证据收窄措辞。任一违规均为 `需修`（`language.md` §3.2a、§3.4、§4.1，`review.md` §8.2 第 3、7、9、11 项）。
 
 - Place a citation next to the claim it supports, not at the end of a paragraph containing several unrelated claims.
 - Keep experimental conditions near numerical results, either in the same sentence, the topic sentence, the table caption, or a shared

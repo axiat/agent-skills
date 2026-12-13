@@ -58,12 +58,13 @@ In written reports and on slide canvases, remove instructions whose only functio
 “看三条证据”“记住这个结构”“这个数先记下”“本页只做一件事”“本节先讲……”“下面来说……”“旧图”“之前那版”“原来的写法”。On slides, also remove
 meta-navigation badges and inferred labels such as “【本次重点】”“【思考落点】”“本次不讲”“论证”“官方”。
 
-Self-reference also includes two subtler forms that must be removed:
+Self-reference also includes three subtler forms that must be removed:
 
 - **Chapter/slide number pointers in technical prose or slides**: replace “承接第 02、04 章”“第 04 章约束” with the actual upstream system or object (e.g., “获准程序”“安全阈值”).
 - **Structural-count self-reference**: do not count the layout blocks the reader can already see (e.g., “分解为四个阶段与三项支撑”“包含以下三个模块”). State the mechanism or let the diagram show the structure directly. A substantive count of research questions in prose (§3.4) is distinct from a layout count.
+- **Directory/roadmap previews in chapter and section openings (`需修`)**: do not spend a chapter or section opening reciting what subheadings already display (`本章首先针对……依次考察……；其次针对……分析……；最后进一步考察……`, `本节依次区分 A 与 B 两类情形`, `在[小节标题]层面，需考察/分析/探讨……`). Open directly with a concrete task tension or motivating contrast and state the analytical basis needed to resolve it (`structure.md` §2.4).
 
-In written prose and on slide canvases, replace meta-openings such as “本节先讲……” with the open problem or an already supported point (§3.4). In **speaker notes and spoken scripts**, brief macro-section signposts at section openings (such as “下面汇报我的求职规划。”“首先介绍我的背景。”“下面介绍目标职业的核心需求。”“下面依次介绍具体经历，先看……”) are natural spoken transitions permitted by `AI_SHARED_MEMORY.md`; slide-layout walkthroughs (“第一行是……”“左侧卡片是……”“标红部分……”“看三条证据”) and exam-answer labels (“对照岗位要求……”) remain forbidden in speaker notes as well.
+In written prose and on slide canvases, replace meta-openings such as “本节先讲……” and TOC-preview paragraphs with the concrete problem tension and governing analytical basis (§3.4, `structure.md` §2.4). In **speaker notes and spoken scripts**, brief macro-section signposts at section openings (such as “下面汇报我的求职规划。”“首先介绍我的背景。”“下面介绍目标职业的核心需求。”“下面依次介绍具体经历，先看……”) are natural spoken transitions permitted by `AI_SHARED_MEMORY.md`; slide-layout walkthroughs (“第一行是……”“左侧卡片是……”“标红部分……”“看三条证据”) and exam-answer labels (“对照岗位要求……”) remain forbidden in speaker notes as well.
 
 ### 1.6 Speaker notes and spoken scripts (讲稿 / 口述稿)
 
@@ -178,33 +179,26 @@ When coordinating two items before a shared head noun (`A 和 B + 中心语`), v
 
 Coordinated technical concepts (`A 或 B`, `A 与 B`) must also sit at the **same architectural layer and register**: pair standard counterparts on the same axis (such as execution-topology `并行或串行`) rather than mixing an OS/I/O concurrency term with a colloquial metaphor (`*并发或接力`).
 
-### 2.7 Long sentences (soft preference, lowest priority)
+### 2.7 Single-sentence information load and clean splitting
 
-Sentence length is a soft readability preference. It ranks below meaning, grammatical completeness, every hard rule in this file,
-and in particular below the ban on compressed coinages (§3.1) and the term-introduction rules (§3.2a). When shortening a sentence
-would conflict with any of them, keep the longer sentence.
+Each written declarative sentence carries **one primary proposition** (typically 1–3 analytical slots, such as `适用条件 → 通信机制 → 核心效果`, `研究对象 → 功能定义`, or `对照设置 → 实测差异`). Put intermediate causal explanations, baseline comparison setups, and data-collection or calibration sub-steps into separate follow-up sentences (or table notes). Anti-coinage rules (§3.1) and grammatical completeness (§2.1, §2.6) always take precedence over shortening: split overloaded sentences cleanly rather than compressing phrases into coined labels.
 
-- **When to split**: the sentence contains multiple independent claims, a hidden subject change, several nested conditions, more than
-  one causal step, or a semicolon chain of independent propositions, and each resulting sentence stays clear and unambiguous. Keep a
-  compact mechanism in one sentence; splitting it only to reduce length loses the relation between its parts.
+- **Mandatory split triggers (`需修`)**:
+  1. **Multi-dimension slot stacking (`≥4` distinct analytical dimensions in one sentence)**: packing task condition + mechanism + intermediate causal rationale + baseline comparator + empirical outcome (or multi-stage sampling + blind-annotation agreement + taxonomy definition + automated scoring) into a single sentence so the reader must backtrack (`examples.md` §44).
+  2. **Clause-level mid-sentence parentheticals**: stuffing full explanatory clauses, methodological calibration steps, or multi-part caveats (`（因各框架评测基准不同，该失败率……）`, `（在三人独立盲标的……上标注一致性达……）`) inside mid-sentence parentheses `（……）`. In body prose, parentheses carry only concise English originals/abbreviations (§3.2a), short mathematical symbol bindings or variable conditions (`（$\pi_i=\pi_0$）`, `（$R\ge 1$）`), figure/table/citation locators (`（图 4.1）`), or brief numbers; promote substantive qualifications to independent sentences or table notes.
+  3. **Overloaded bold enumeration headers**: opening an enumerated point (`第一，**……**。`) with a multi-clause or multi-mechanism compound summary (`> ~40` characters or `≥2` distinct mechanisms/claims) that the rest of the paragraph immediately re-explains clause by clause. Keep any bold topic lead-in to one crisp single-claim sentence (`≤ ~40` characters) or use a short bold subheading.
 - **Allowed shortening operations (only these two)**:
   1. split at a clear logical joint and restore in the new sentence the subject, condition, or referent it needs (for example, link the
      second sentence with a natural deictic anchor such as “此时……” or repeat the concrete noun, avoiding stiff boilerplate lead-ins like “该设定下，在多项……基准上”);
   2. delete a qualifier that the context already establishes, that repeats within the sentence (`未裁剪的完整通信图` →
-     `完整通信图`), or that acts as a non-decisive defensive caveat in macro synthesis prose (§4.3, §4.5). Keep the decisive premise that governs whether the claim holds (and, in empirical results sections or tables, the measurement conditions required by §4.3) stated once in the governing sentence, paragraph lead, or caption.
+     `完整通信图`), that duplicates an explanation already given outside parentheses (§3.2a), or that acts as a non-decisive defensive caveat or subordinate mechanism detail in macro synthesis prose (§4.3, §4.5, §6.1). Keep the decisive premise that governs whether the claim holds (and, in empirical results sections or tables, the measurement conditions required by §4.3) stated once in the governing sentence, paragraph lead, or caption.
 - **Compression is not a shortening operation**: shortening never introduces a new coinage, abbreviation, or literal calque of an
   English term, never drops a required noun head or verb (§2.6), never stacks verb phrases with `、`, and never replaces a
   descriptive phrase with a short label that was not defined in exactly that form. Fusing several modifiers into one stacked noun
   label is compression: rewriting `不经通信、未经额外训练的单智能体单次作答` as `零样本单智能体单次作答` is allowed only when
   `零样本单智能体单次作答` itself was introduced earlier; an earlier definition of `零样本单智能体` covers reuse of `零样本单智能体`
-  only, so the shortened clause keeps its own predicate (`零样本单智能体独立作答一次`). If compression is the only way to shorten a
-  sentence, keep it long.
-- **Restraint**: when most sentences are already readable, target only sentences of five or more clauses, or with a semicolon chain
-  of independent propositions; leave other sentences of up to four clauses unchanged. Parallel definitions carrying explicit enumerators
-  (`（1）……（2）……`) may stay in one sentence. If a split makes the meaning harder to follow, keep the original sentence.
-- **Severity**: a long written sentence is at most `建议`. A coinage, calque, stacked noun label, or dropped noun head introduced
-  while shortening is `需修`. The spoken-script rules in §1.6 (splitting long pre-nominal modifiers for listeners) keep their own severity, and their
-  fixes follow the same two shortening operations.
+  only, so the shortened clause keeps its own predicate (`零样本单智能体独立作答一次`).
+- **Severity**: any sentence hitting the three mandatory split triggers above—or any coinage, calque, stacked noun label, or dropped noun head introduced while shortening—is `需修`. A readable sentence of 4–5 clauses that expresses one continuous reasoning step (or parallel items with explicit enumerators `（1）……（2）……`) without multi-dimension slot overload or clause-level mid-sentence parentheticals is at most `建议`. Spoken-script modifier splitting follows §1.6.
 
 ### 2.8 Surface accuracy (typos, missing characters, and truncated words)
 
@@ -271,34 +265,24 @@ are self-explanatory. Handle each English concept by one of three tiers.
    `agents` as “智能体”, `peer agents` as “其他智能体” or “相邻节点” (match the source's graph or protocol meaning),
    `minority response` as “少数智能体生成的候选答案”, and `cross-domain data isolation` as “跨域数据隔离”. Name the actual technical entity and operation directly (智能体、模型、节点、样本、候选答案、由不同智能体分别处理); social or
    human nouns applied to agents, models, or their outputs (“成员”“同伴”“其余 $n-1$ 人”“少数派”“团队”“点名”) as well as bureaucratic or legalistic substitutes (“分置决策主体”“跨主体数据隔离”“受权限约束禁止拼入”) count as `需修`, unless the source itself formally defines that term.
-2. **Core foreign terms reused later: anchor them at first occurrence in the body as `**中文术语**（English Term，缩写，即……）`.** This
-   tier covers terms with no accepted unique Chinese translation, terms whose literal translation is not self-explanatory, and
-   standard terms from another discipline that the target audience may not know (for example “鞅” for a computer-science audience).
-   Bold only the
-   Chinese term; inside full-width parentheses give the English original (with its common abbreviation, if any), then a concise technical definition
-   introduced by “，即……”. Afterwards reuse the same Chinese term in plain text without repeating the
-   parentheses or bold. Examples:
-   - **同质智能体**（Homogeneous Agents，即各节点共享同一基础模型与相同提示词配置的智能体，对应 $\pi_i=\pi_0$）
-   - **异质智能体**（Heterogeneous Agents，即采用不同基础模型、不同角色提示词或经参数训练分化出独立策略 $\pi_i$ 的智能体）
-   - **鞅**（Martingale，即给定当前历史信息时，下一轮正确信念概率的条件期望恒等于当前轮信念概率的随机过程）
-   - **多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）
-   A non-common abbreviation used later follows the same anchor (`**多智能体辩论**（Multi-Agent Debate，MAD，即……）`) and is then
-   used in one fixed form. Abbreviations that are common knowledge in the field (for example GPU, CPU) need no anchor. Bold is the
-   anchor mark in formats that support it (Markdown, Word, LaTeX `\textbf`); in plain-text targets keep the parenthesized form only.
-   Use the anchor for core terms the argument relies on repeatedly; a term mentioned once is better written as a plain description.
-   The abstract and the body are read independently, so a term already explained in the abstract is still anchored at its first
-   occurrence in the body.
+2. **Reused core foreign terms and non-common abbreviations: annotate at first body occurrence as `中文术语（English Term）` or `中文术语（English Term，缩写）`, obeying the single-explanation rule (`需修`).** This
+   tier covers core domain concepts, protocols, methods, taxonomies, or metrics reused later whose foreign source or non-common abbreviation needs anchoring, as well as cross-discipline terms (for example “鞅” for a computer-science audience).
+   - **Single-explanation rule (严禁正文与括注双重释义，`需修`)**: explain what a concept means or does **at most once** at its first body introduction. When the surrounding clause or immediate equation already states the phenomenon, mathematical condition, or operational role, the parentheses hold **only the English original and optional abbreviation/code**—**never** append `，即……` to repeat the explanation inside parentheses, and never state the same defining property both before and after naming the term (`examples.md` §31, §45):
+     - Phenomenon/operation first, then name: `关键事实位于上下文中部时更容易被遗漏，这一现象称为“中间迷失”（Lost in the Middle）。` / `各节点在独立短窗口内处理分块并仅传递相关证据，这种做法称为上下文隔离（Context Isolation）。` / `少数智能体起初回答正确，但在后续讨论中容易改为接受多数智能体的错误答案，这种现象称为多数同化效应（Majority Conformity）。`
+     - Named protocol, method, taxonomy, or metric defined once in its predicate or immediate formula (after the section's problem context is established): `模型上下文协议（Model Context Protocol，MCP）为智能体应用访问外部工具和数据资源提供了统一接口。` / `研究者通过人工标注归纳出三大类共 14 种失效模式，构建了多智能体失效分类体系（Multi-Agent System Failure Taxonomy，MAST）。` / `该研究以任务准确率与加权词元消耗之比刻画单位成本收益，定义了词元—准确率比（Token-Accuracy Ratio，TAR）：[公式]` / `采用中心节点统一提炼摘要（Instructor-Curated Summary，C3）时，中心节点按步或按轮筛选相关记录，整理成摘要供后续节点读取。`
+     - Inline `（English Term，即……）` is permitted **only** when a cross-discipline term appears on a compact slide canvas or subordinate mention that has no adjacent defining clause or equation.
+   - **Restrained scope and plain typography**: omit boldface (`**……**`) on inline term introductions in running report prose unless the template styles a dedicated definition list. Afterwards reuse the same Chinese term (or anchored abbreviation) in one fixed form without repeating the parentheses. Common abbreviations in the field (for example GPU, CPU, SQL) need no expansion. Do **not** attach `（English Term，缩写，即……）` to self-explanatory Chinese operational phrases (`同时发言`, `按序发言`, `汇总节点`, `证据摘要`) or single-paper internal component labels (`Communication Unit`, `Manager`) when plain Chinese (`证据摘要`, `汇总节点`) or a local math symbol (`$CU_i$`) already conveys the role clearly; a term mentioned only once is written as a plain description.
+   - The abstract and the body are read independently, so a non-common abbreviation or core foreign term reused in the body still carries its concise `（English Term[，缩写]）` annotation at first body occurrence even if mentioned in the abstract.
 3. **Abstract, titles, and figure/table captions: self-explanatory on their own.** Readers often scan these first, so they carry no
    bare non-common abbreviation or unexplained rare term. In the abstract, prefer transparent descriptions (“各智能体”“少数智能体”); if a non-common
-   term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, and when a plain Chinese phrase alone risks obscuring the formal statistical or algorithmic mechanism (for example, writing “多次独立采样投票” for test-time ensembling), append the concise standard English concept in parentheses at first mention (`多次独立采样投票（Ensembling）`). Captions state the meaning directly (for example, 图 2.1 的图题写“五个共享同一模型与
-   提示词的同质智能体”). Titles avoid uncommon abbreviations, acronyms, codes, and formulas. Reserve the bold + English + definition
-   anchor (`**中文术语**（English Term，即……）`) for first definition in the body rather than the abstract, titles, or captions.
+   term or abbreviation is unavoidable there, give its full name or explanation at its first occurrence in the abstract, and when a plain Chinese phrase alone risks obscuring the formal statistical or algorithmic mechanism (for example, writing “多次独立采样投票” for test-time ensembling), append the concise standard English concept in parentheses at first mention (`独立采样投票（Ensembling）`). Captions state the meaning directly (for example, 图 2.1 的图题写“五个共享同一模型与
+   提示词的同质智能体”). Titles avoid uncommon abbreviations, acronyms, codes, and formulas. Never pair a defining sentence with a duplicate `，即……` parenthetical.
 
-Channel-specific use: slide canvases may use the parenthesized English (`同质智能体（Homogeneous Agents）`) with the definition in a
-short label or the speaker notes, without the bold anchor format; a cross-discipline standard term on which the page's conclusion
-depends (for example “鞅” for a computer-science audience) carries the full `（English Term，即……）` definition inline at its first
-canvas use and may be one of the page's key-phrase emphases (§7); speaker notes and spoken scripts state the Chinese meaning in speech and
-omit the parenthesized English (§1.6). A calque that is neither a standard term nor anchored at first use is an ad-hoc compression
+Channel-specific use: slide canvases may use parenthesized English (`同质智能体（Homogeneous Agents）`) with the definition in a
+short label or the speaker notes; a cross-discipline standard term on which the page's conclusion
+depends (for example “鞅” for a computer-science audience) may carry a concise `（English Term，即……）` gloss inline at its first
+canvas use when the bullet itself does not define it, and may be one of the page's key-phrase emphases (§7); speaker notes and spoken scripts state the Chinese meaning in speech and
+omit the parenthesized English (§1.6). A calque that is neither a standard term nor explained at first use is an ad-hoc compression
 under §3.1 (`需修`).
 
 ### 3.3 One concept, one name
@@ -323,22 +307,27 @@ the difference instead of merging their names.
 
 **问题先于答案**。研究问题只提出待解释的现象或待比较的对象。删去“递进的”等自明修饰。即使每个词都易懂，也禁止把后文才归纳出的自变量、分类、优胜方案或结论写成问题的前提。可问“何种情况下引入多智能体系统反而会导致算力冗余或性能下降？”，将任务特征和单模型能力水平留到相应证据出现后归纳。此条同样适用于摘要中的问题句与幻灯片开篇提问（`examples.md` §40）。标题和标签也不得提前使用后文才引入的方法名、任务形式或答案。
 
-**正文按阅读顺序建立概念**。摘要按 GB/T 7713.2—2022 独立自明，可概述全文结论。正文从第 1 章至末章重新建立论证，摘要或关键词中的出现记录不能代替正文定义。逐节只使用读者已获得的信息，绪论文献总览表、基线对比原则与各章导言按 `structure.md` §2.4 界定问题。实证结论须在对应问题、比较条件与证据之后给出。
+**正文按阅读顺序建立概念**。摘要按 GB/T 7713.2—2022 独立自明，可概述全文结论。正文从第 1 章至末章重新建立论证，摘要或关键词中的出现记录不能代替正文定义。逐节只使用读者已获得的信息，绪论文献总览表、基线对比原则与各章导言按 `structure.md` §2.4 界定问题（章首可用具体任务矛盾或前文/绪论总览表已引述文献的实证反差引出本章待解决的问题与判断依据，但禁止作目录预告或提前宣判本章未论证的总体结论）。实证结论须在对应问题、比较条件与证据之后给出。
 
-- **动机 → 作用 → 术语**。首次引入专业概念时，先写具体困难，再用已有词语说明需要实现的功能或需要刻画的现象，最后给出名称和定义。重复使用的陌生核心术语按 §3.2a 标注。括注只说明术语含义，不能代替前面的动机和作用。
-- **先正文后图表**。正文先完成术语定义并引出图表，再放置图、表及题注。图内标签、图例、表头和单元格同样不得抢先引入新术语。图表仍须独立可读（§7）。
-- **跨节引用**。举例与比较只能使用此前或本节已介绍的方法及相应证据。后文才定义的方法和配套数据留在该处，前文改用已有证据。若证据不足，后移判断或收窄论断，指向后文的章节号不能代替解释。
+- **单次界定（现象/作用 → 术语，或谓语/紧邻公式一次性定义）**。首次引入抽象概念或机制时，先交代具体困难、现象或做法，再给出名称与英文括注（`……这种做法称为上下文隔离（Context Isolation）`）；在问题语境已建立的小节中引入具名协议、框架、分类体系或评价指标时，可直接点出`中文名称（English Name，缩写）`并在本句谓语或紧邻公式中一次性说明其作用或定义（`模型上下文协议（Model Context Protocol，MCP）为……提供了统一接口`）。严禁抛出未经解释的陌生术语，亦严禁在正文已说明含义后又在括号内重复`“，即……”`（§3.2a）。
+- **先正文后图表**。正文先完成术语界定并引出图表，再放置图、表及题注。图内标签、图例、表头和单元格同样不得抢先引入新术语。图表仍须独立可读（§7）。
+- **跨节引用**。举例与比较只能使用此前或本节已介绍的方法及相应证据。后文才定义的专门方法和配套数据留在该处，前文改用已有证据。若证据不足，后移判断或收窄论断，指向后文的章节号不能代替解释。
 
-以上任一违规均为 `需修`（`review.md` §8.2 第 7、11 项，`examples.md` §§40–43）。非通用术语与缩写的首现标注遵循 §3.2a。保留来源正式定义的术语，按 §3.1 展开草稿中的临时简称，避免引入很少复用的非标准缩写。
+以上任一违规均为 `需修`（`review.md` §8.2 第 3、7、11 项，`examples.md` §§40–43、§45–46）。非通用术语与缩写的首现标注遵循 §3.2a。保留来源正式定义的术语，按 §3.1 展开草稿中的临时简称，避免引入很少复用的非标准缩写。
 
 ## 4. Claims, evidence, and degree
 
-### 4.1 Match claim strength to evidence
+### 4.1 Match claim strength and inference scope to evidence
 
 Choose degree words from the evidence. Do not strengthen “suggests” into “proves”, weaken a measured result into a vague impression,
 or turn a single-system observation into a general claim.
 
 A statement that holds for one system names that system. An unnamed example reads as a general claim.
+
+Tighten two high-risk inference leaps (`需修` if violated; `examples.md` §47):
+
+- **Individual property vs. collective decision accuracy**: a theorem establishing an invariant marginal expectation for a single agent (for example, single-agent posterior belief forming a Martingale whose expectation does not change across symmetric debate rounds) does **not** by itself prove an extremum for collective majority voting (`此时直接采用多次独立采样投票即可达到准确率峰值`), because collective vote accuracy also depends on inter-agent correlation and vote-flip asymmetry ($n_{01}$ vs. $n_{10}$). Attribute collective voting accuracy comparisons explicitly to their empirical measurements (`相关实验表明，多轮辩论相较于独立采样投票未能稳定提高准确率`) unless a formal collective theorem under those exact correlation assumptions is being cited.
+- **Empirical instability vs. universal impossibility**: when theoretical models cover restricted symmetric assumptions and empirical benchmarks show inconsistent, task-dependent, or small gains (`未能稳定提高准确率` / `未表现出稳定优势`), do **not** escalate the conclusion into an unrestricted universal negation (`正向期望净收益条件无法成立` / `不可能获得正收益`), which would require mathematical impossibility across all task subsets and payoff weights $V$. State the actual evidence-backed scope (`难以稳定提高成功率，仅在增益足以抵偿新增成本时方能取得正向期望净收益`).
 
 ### 4.2 Unreported is not absent
 
@@ -360,7 +349,7 @@ Distinguish:
 - interpretation: the author explains what the observation implies;
 - proposal or recommendation: the author argues what should be done.
 
-In methods, empirical results, and appendices, use wording that makes each category clear and retain a derived number's inputs and assumptions nearby (`references/structure.md` §2.6, §2.7); in abstracts and macro syntheses, state the substantive finding under its core premise without unattributed meta-lead-ins or local baseline-recomputation mechanics (§4.3, §4.5; `references/structure.md` §2.2).
+In methods, empirical results, conclusions (`5.1 主要结论`), and appendices, use wording that makes each category clear and retain a derived number's inputs and assumptions nearby (`references/structure.md` §2.6, §2.7, §2.9). In conclusion and synthesis sections (`5.1`), omit empty unattributed throat-clearing (`理论推导与实验复算表明`, §4.5) while **explicitly distinguishing three epistemic tiers (`需修` if blurred; `examples.md` §47)**: (1) **theoretical propositions** bound to their formal model assumptions (`在同质智能体的对称辩论模型中，单个智能体对正确答案的后验概率序列构成鞅，其期望不随讨论轮次变化 [13]`), (2) **empirical observations** bound to tested benchmarks and actual stability (`相关实验表明……` / `在图 2.1 所示的实验中……` / `在数学推理任务上也未表现出稳定优势 [13, 14]`), and (3) **the report's own architectural designs, criteria, or engineering recommendations** marked explicitly as proposals or recommendations (`宜优先采用……`、`本文提出……`、`本文将上述条件归纳为……`), never presenting author proposals in the same factual register as proven theorems or measured benchmark results.
 
 ### 4.5 Necessary limitations without defensive padding or double-retreat hedging
 
@@ -385,10 +374,11 @@ For a new finding, state the problem, establish the comparison or mechanism, pre
 
 Short paragraphs may contain only the steps that add information.
 
-### 5.2 Topic sentences carry content
+### 5.2 Topic sentences and section leads carry the core point immediately
 
-A topic sentence names the object and point of the paragraph. Replace “下面分析该方法的不足” with the open question or an established limitation. Replace
-“值得注意的是” with the observation itself.
+A topic sentence names the object and governing point of the paragraph immediately. Replace “下面分析该方法的不足” with the open question or established limitation; replace “值得注意的是” with the observation itself.
+
+In thematic sections (`1.2`, `1.3`, etc.), the **opening sentence of the section** must directly address the distinction, failure relation, or mechanism promised by the section heading (for example, `单智能体调用外部工具与多个智能体协作的关键区别，在于交互对端是否维护独立的上下文并自主决策` or `多智能体系统的任务失败往往与职责划分、节点间的信息交接及结果核验有关`). Spending an entire opening paragraph on a chronological tour of prior papers (`早期研究……Du 等……Liang 等……同期学界……然而……`) and delaying the section's titular topic until the end of the paragraph is `需修` (`structure.md` §2.4, `examples.md` §46).
 
 ### 5.3 Connectives express actual logic
 
@@ -427,11 +417,11 @@ Descriptions of how modules interact, hand off control, or transform signals mus
 
 ## 6. Density and concision
 
-### 6.1 Remove repetition
+### 6.1 Remove repetition and consolidate sub-mechanisms in syntheses
 
-State each point once at the appropriate level. Abstracts, introductions, and conclusions may serve different functions, but they must
-not recycle the same sentence with minor substitutions.
+State each point once at the appropriate level. Abstracts, introductions, and conclusions serve different functions and must neither recycle the same sentence with minor substitutions nor re-unpack lower-level sub-mechanisms where an upper-level synthesis is required:
 
+- **Consolidate parallel sub-mechanisms in abstracts and conclusion sections (`需修`)**: when several sub-phenomena or experimental variants establish the same macro conclusion (for example, minority correct answers assimilated by a wrong majority, majority correct answers disturbed by wrong derivations, and accuracy dropping over extra rounds even after role differentiation), synthesize them into one bounded macro finding in the abstract and `5.1 主要结论` (`多轮交互相较于独立采样投票未能稳定提高准确率；在部分数学推理任务中，即便引入角色分化与多智能体强化学习，增加轮次仍会导致准确率下降`), leaving granular sub-effect decompositions, proof-internal prior parameterizations (e.g., Dirichlet-Compound Multinomial details), and domain-specific screening thresholds (`45%`, whose cross-domain limits belong in `5.2`) to their dedicated sections (`structure.md` §2.2, §2.9).
 - **No repeating content owned by adjacent chapters or co-speakers**: in a multi-chapter report or team presentation, identify what neighboring chapters or speakers own before drafting. State only the brief handoff interface (what artifact is received or delivered) and omit restating checks, constraints, or mechanisms owned elsewhere (for example, do not re-explain authorization verification, safety-threshold loading, or limit-exceeded shutdown procedures in an execution chapter when a dedicated safety chapter already owns them).
 - **No re-introducing a shared running example**: once a report or deck establishes its shared task or running example at the outset (e.g., “以材料散热结构筛选为例”), later sections and slides enter the concrete object directly without reopening with “以……为例”.
 - **No mandatory wrapper restatements on slides**: bullets, top lead-ins, bottom banners, side panels, captions, and table titles must carry distinct information rather than restating one another. Delete any top lead-in or bottom summary that merely paraphrases the composition, inputs/outputs, or flow already visible in the figure or table; retain a closing statement only when it adds non-visual substance (physical causality, method limitation, handoff condition, or system-level consequence).
@@ -466,7 +456,7 @@ when the content does not require them.
 
 - **书面报告的标题体例**。同一报告全部章、节及下级标题和页眉统一采用无标点名词短语。逐级、跨章对照，禁用冒号、一字线连接号（—）、问号、顿号等标点，禁用“两类”“四类”等结构计数词。即使全篇统一使用同一种标点或计数也判为 `需修`。自动章、节编号与“单智能体”“多步”等对象限定词不属于结构计数。
 - **章名与页眉**。逐章比对标题与对应页眉的标题文字，必须逐字相同。LaTeX 同时核对 `\chapter`、`\chaptermark`、`\section`、可选短题及排版后的实际页眉。章名与对应页眉的标题文字有任何出入，包括残留旧题、缩写或同义改写，均为 `需修`。
-- **章、节标题的职责**。标题只点明核心研究对象并界定讨论范围。单独读标题须能识别研究对象和所讨论的问题。漏掉核心主语、写入具体实证结论、定理性质、优胜机制组合或正文尚未定义的专业术语，均为 `需修`。即使正文已经证明结论，也只在段落中陈述。大小标题分别界定整体对象与局部问题，幻灯片副标题的做法不适用于报告章、节标题（`examples.md` §17）。
+- **章、节标题的职责**。除“绪论”“总结与讨论”“主要结论”“研究局限与展望”等常规结构标题外，实质性章、节标题须保留核心研究对象并界定讨论范围，使读者单独读标题即可识别研究对象与所讨论的问题。实质性标题漏掉核心主语，或任何章、节标题（含末章）写入具体实证结论、定理性质、优胜机制组合或正文尚未定义的专业术语，均为 `需修`。即使正文已经证明结论，也只在段落中陈述。大小标题分别界定整体对象与局部问题，幻灯片副标题的做法不适用于报告章、节标题（`examples.md` §17）。
 - Other titles name their subject directly. Restrict “从 A 到 B” to a single entity progressing along one continuum, such as simulation to hardware. An input and its output do not form such a continuum (e.g., “从获准程序到可信记录”).
 - **Slide title hierarchy**: the main title (H1) names the scope the page focuses on, at the level of the question the page answers within the deck (“研究问题一：多智能体的适用条件”“多智能体通信方式设计”). It names a scope, not the page's content: picking representative mechanism or result words from the page (“异源分片控噪与拓扑裁剪节流”) or joining the page's panels into “A 与 B”“A、B 与 C” (“工程选型矩阵、真值核验黑板与跨模块展望”) fails. A coordinate main title is valid only when the scope itself consists of parallel items of equal rank, such as a module overview naming its two research questions. The subtitle bar (H2) states the page's condensed content (“两类适用条件与两类不适用情况”) or how the page unfolds (“关于按序发言、中心摘要提炼、交流拓扑成本核算、外部工具核验的讨论”) in plain words; listing the page's parts in reading order is a valid unfolding (“跨智能体协作定位、真实轨迹失效分布与核心研究问题”), and a loose `关于……的讨论` form is preferable to compressing labels to fit a short bar. The hierarchy holds under every presentation mode: when a mode favors assertion titles, the assertion goes into the subtitle bar and the main title keeps the scope. Panel headings name each panel's specific object or finding. Every level follows §3.1 and §3.4: no coined labels and no term that a later page introduces.
 - **Slide key-phrase emphasis**: in bullet cards, mark one or two decisive phrases per bullet (about 2–10 characters: the mechanism or result that decides the conclusion, such as “期望准确率不随讨论轮次增加而提高”“中心节点统一提炼摘要”) in the deck's accent color, bold. The emphasis stays on the phrase rather than the full sentence, replaces summary banners, and is separate from the §3.2a term anchor.
@@ -486,13 +476,13 @@ Use this index as a post-drafting self-check entry point. Detailed per-item trig
 
 1. **Grammar, translationese, collocations, comparisons & surface accuracy** (`review.md` §8.2 item 1): §§2.1–2.6, §2.8 (spoken clause subjects and noun heads: §1.6).
 2. **Causal, polar-contrast & general connective logic** (`review.md` §8.2 item 2): §1.1, §5.3 (orthogonal multi-factor applicability paragraphs: `structure.md` §3.3).
-3. **Anti-coinage, draft-label expansion, three-tier English terms & soft sentence-length restraint** (`review.md` §8.2 item 3): §2.7, §3.1, §3.2, §3.2a, §3.4.
+3. **Anti-coinage, draft-label expansion, single-explanation English terms & single-sentence information load** (`review.md` §8.2 item 3): §2.7, §3.1, §3.2, §3.2a, §3.4.
 4. **Spoken-prose naturalness, abbreviation calibration, transitions & rehearsal/notes format** (`review.md` §8.2 item 4): §1.5, §1.6, §2.6, §3.1a, §3.2.
 5. **Page-type skeleton, single-topic focus, report headings, slide title hierarchy & core-first substance** (`review.md` §8.2 item 5): §1.6, §3.1, §5.4, §6.1, §7.
-6. **Adjacent-chapter / co-speaker ownership & intra-document non-repetition** (`review.md` §8.2 item 6): §6.1 (`structure.md` §5).
-7. **Ordinary Chinese semantics, audience-calibrated terminology, open questions, definition order & self-explaining labels** (`review.md` §8.2 item 7): §3.1, §3.1b, §3.2, §3.3, §3.4, §4.6.
+6. **Adjacent-chapter / co-speaker ownership, macro-synthesis sub-mechanism consolidation & intra-document non-repetition** (`review.md` §8.2 item 6): §6.1 (`structure.md` §2.2, §2.9, §5).
+7. **Ordinary Chinese semantics, audience-calibrated terminology, open questions, single-pass definition order & self-explaining labels** (`review.md` §8.2 item 7): §3.1, §3.1b, §3.2, §3.3, §3.4, §4.6.
 8. **Cross-section mechanism consistency, canonical-term stability, chapter–running head identity & companion-view sync** (`review.md` §8.2 item 8): §1.6, §3.2a, §3.3, §5.5, §7 (`structure.md` §2.6, §2.10, §4).
-9. **Evidence fidelity, audience-resolvable citations & formal declarative register** (`review.md` §8.2 item 9): §§1.1–1.5, §1.7, §2.5, §§4.1–4.2, §4.4, §§6.2–6.6, §7.
+9. **Evidence fidelity, inference scope, epistemic tier separation, audience-resolvable citations & formal declarative register** (`review.md` §8.2 item 9): §§1.1–1.5, §1.7, §2.5, §§4.1–4.2, §4.4, §§6.2–6.6, §7 (`structure.md` §§2.7–2.9).
 10. **User-edit preservation & revision fidelity** (`review.md` §8.2 item 10): §1.6 (`review.md` §8.1; `SKILL.md` Working contract).
-11. **Macro structure, opening scope, reading order, methodological positioning, paragraph causality & keywords** (`review.md` §8.2 item 11): §3.4, §§5.1–5.2, §5.4 (`structure.md` §§1–4).
+11. **Macro structure, non-roadmap openings, topic-first leads, reading order, methodological positioning, paragraph causality & keywords** (`review.md` §8.2 item 11): §1.5, §3.4, §§5.1–5.2, §5.4, §6.1 (`structure.md` §§1–4).
 12. **Section-calibrated condition granularity, core-premise/limitation retention & defensive-qualifier stripping** (`review.md` §8.2 item 12): §2.7, §§4.3–4.5.

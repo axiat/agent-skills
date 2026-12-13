@@ -409,7 +409,7 @@ Revised (embedded PowerPoint speaker notes):
 
 Rule: (1) keep cover self-introductions compact when a dedicated requirements slide unpacks role scope later, allow concise spoken section signposts (`下面汇报……`、`下面介绍……`) in speaker notes while stating current doctoral focus neutrally (`方向是……`); (2) avoid cold cuts across macro-sections, connect industry tasks to the named role in job postings (`公开招聘启事`) and its typical scope (`一般覆盖……`), sample multi-card lists with `等` instead of reciting every card or abstract bucket (`跨团队工程治理`), and avoid redundant colloquial glosses (`让模型本地跑得快的`) on transparent technical terms (`端侧推理优化`); (3) on competency-match slides when the improvement-plan slide comes later, state supported fit plainly without self-undermining `有一定……还有一定……` repetition and close sampled capability gaps (`经验不足`) with a prospective forward commitment (`后续会……进一步加强储备`); (4) separate distinct test stages into clauses with valid human/system subjects (`完成了架车测试` vs. `在户外场地也完成了自动驾驶实车验证`, not `*现场自动驾驶完成了实车验证`) and ensure every coordinated item collocates with a shared head noun (`刹车油泄漏和充电故障`, not `*刹车油和充电故障`); (5) optionally close complementary research mechanisms with brief conceptual anchors (`完成“记忆”` / `完成“学习”`).
 
-## 30. Restrained sentence shortening without compression
+## 30. Single-sentence information load and clean splitting without compression
 
 Original:
 
@@ -417,32 +417,32 @@ Original:
 
 Revised:
 
-> 当各智能体使用相同输入时，多轮辩论不会提高期望正确率。此时直接对多次独立采样进行多数投票即可达到准确率峰值，继续增加辩论轮次不再提升准确率。
+> 在输入相同且缺少外部验证器的对称多轮辩论模型中，单个智能体对正确答案的期望信念不随讨论轮次变化。相关实验表明，多轮辩论相较于独立采样投票未能稳定提高准确率。
 
 Rejected shortening (compression):
 
 > 同质短输入、无验证器时辩论不增益；多基准投票即达峰值。
 
-Rule: sentence length is a soft preference ranked below meaning and the ban on compressed coinages (`language.md` §2.7). Shorten only by splitting at a clear logical joint—linking the new sentence with a natural deictic anchor (`此时`) rather than stiff boilerplate (`该设定下，在多项……基准上`)—and by deleting repeated qualifiers or non-decisive defensive caveats (`短文本`、`缺少外部验证器`、`理论分析表明`) while keeping the core premise (`language.md` §4.3, §4.5). Never shorten by coining labels (`同质短输入`、`不增益`) or dropping noun heads; if compression is the only way to shorten, keep the long sentence.
+Rule: keep each sentence focused on one primary proposition (`language.md` §2.7) and separate theoretical single-agent belief properties from empirical collective-voting results (`language.md` §4.1). Shorten by splitting at a clear logical joint and dropping redundant/unattributed lead-ins (`理论分析表明`, `language.md` §4.3, §4.5), never by coining compressed labels (`同质短输入`、`不增益`).
 
-## 31. English concepts: standard term, first-use anchor, self-explanatory captions
+## 31. English concepts: standard term, single-explanation first use, self-explanatory captions
 
 Original:
 
 > 摘要：实验表明，同质成员之间的多轮辩论容易出现少数派被多数派同化的现象。
-> 正文：同质成员之间的多轮辩论容易让少数派的正确答案被覆盖。
+> 正文：实验记录显示，少数智能体起初回答正确，但在后续讨论中容易改为接受多数智能体的错误答案。这种现象称为**多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）。
 > 图 2.1 图题：同质成员辩论示意图
 
 Revised:
 
 > 摘要：实验表明，当各智能体共享同一模型与提示词时，少数智能体生成的正确答案在多轮辩论中容易被占多数的错误结论覆盖。
-> 正文（首次定义处）　模型和提示词的差异可能影响各节点的回答。为控制这两项因素，实验让各节点使用相同的基础模型和提示词配置。这样的节点称为**同质智能体**（Homogeneous Agents，即共享同一基础模型与相同提示词配置的智能体）。若以 $\pi_i$ 表示节点 $i$ 的策略，以 $\pi_0$ 表示共同策略，则 $\pi_i=\pi_0$。图 2.1 展示了五个同质智能体的多轮辩论过程。
+> 正文（首次定义处）　模型和提示词的差异可能影响各节点的回答。为控制这两项因素，实验让各节点使用相同的基础模型和提示词配置，这类节点称为同质智能体（Homogeneous Agents）。若以 $\pi_i$ 表示节点 $i$ 的策略，以 $\pi_0$ 表示共同策略，则 $\pi_i=\pi_0$。图 2.1 展示了五个同质智能体的多轮辩论过程。
 >
 > 图 2.1 图题：五个共享同一模型与提示词的同质智能体的多轮辩论过程
 >
-> 正文（结合实验记录分析）　为判断讨论能否保留正确答案，研究者逐轮比较了各智能体的回答。实验记录显示，少数智能体起初回答正确，但在后续讨论中容易改为接受多数智能体的错误答案。这种现象称为**多数同化效应**（Majority Conformity，即少数智能体生成的正确答案在多轮交互中被占多数的错误结论覆盖的现象）。
+> 正文（结合实验记录分析）　为判断讨论能否保留正确答案，研究者逐轮比较了各智能体的回答。实验记录显示，少数智能体起初回答正确，但在后续讨论中容易改为接受多数智能体的错误答案，这种现象称为多数同化效应（Majority Conformity）。
 
-Rule: follow the three tiers in `language.md` §3.2a, aligned with GB/T 7713.2—2022. Ordinary objects use the field's standard word without personification (`智能体`, not `成员`/`少数派`). A reused core term is anchored once at its first body definition as `**中文术语**（English Term，缩写，即……）` and then reused as plain text. The abstract and captions state the meaning directly, so they stay self-explanatory without the bold anchor.
+Rule: follow the three tiers and single-explanation rule in `language.md` §3.2a, aligned with GB/T 7713.2—2022. Ordinary objects use the field's standard word without personification (`智能体`, not `成员`/`少数派`). When the surrounding sentence already defines a reused foreign term, parentheses hold **only** `(English Term)` or `(English Term，缩写)` without mandatory boldface and **never** repeat `，即……` (`需修`). The abstract and captions state the meaning directly so they stay self-explanatory.
 
 ## 32. Short-talk slides from one's own report: scope titles, questions without answers, expanded draft labels, static comparison
 
@@ -495,11 +495,11 @@ Original:
 
 Revised (synthesis after the body has defined the property and presented the evidence):
 
-> 针对适用条件问题，在各智能体接收相同输入的对称多轮辩论中，单个智能体对正确答案的后验信念概率满足鞅性质：期望正确率不随讨论轮次增加而增大。此时直接对多次独立采样进行多数投票即可达到准确率峰值，继续多轮讨论反而容易使少数智能体得出的正确答案被占多数的错误结论同化。
+> 在输入相同且缺少外部验证器的对称多轮辩论模型中，单个智能体对正确答案的后验信念满足鞅（Martingale）性质，其期望不随讨论轮次变化。相关实验表明，多轮辩论相较于独立采样投票未能稳定提高准确率。
 > ……
-> 针对通信方式设计，当任务输入分散于多个节点时，……但需依赖标注样本预先训练拓扑参数，且过度裁剪易切断关键信息路径。
+> 当任务输入分散于多个节点时，……但需依赖标注样本预先训练拓扑参数，且过度裁剪易切断关键信息路径。
 
-Rule: in abstracts and high-level mechanism syntheses, retain only the core premise that determines whether the property holds (`在各智能体接收相同输入的对称多轮辩论中`) and strip stacked defensive pre-qualifiers (`短文本`、`缺少外部验证器`、`未经额外训练的`、`该设定下，在多项推理与问答基准上`, `language.md` §2.7, §4.3). Omit unattributed evidential lead-ins (`理论推导与实验复算表明`) and paragraph-redundant `确需……` reminders once the paragraph topic already establishes the scenario, stating concrete conditions and directional trade-offs directly (`language.md` §4.5).
+Rule: in abstracts and high-level mechanism syntheses, retain the decisive core premise (`在输入相同且缺少外部验证器的对称多轮辩论模型中`, `language.md` §4.3) while stripping stacked non-decisive pre-qualifiers (`短文本`、`未经额外训练的`、`该设定下，在多项推理与问答基准上`), unattributed throat-clearing (`理论推导与实验复算表明`), and paragraph-redundant `确需……` reminders (`language.md` §4.5), and keep theoretical single-agent expectations distinct from empirical collective-voting observations (`language.md` §4.1).
 
 ## 35. Unpack relational translationese, align comparative collocations, and tighten comparative objects
 
@@ -597,22 +597,88 @@ Rule: choose keywords with literature-retrieval selectivity across the overarchi
 
 | 位置 | 反例（需修） | 正例 |
 |---|---|---|
-| 第 1.4 节基线对比原则 | 为比较长输入任务下的协作收益，先定义上下文隔离。 | 为区分增加采样次数与智能体交互各自的影响，比较时统一采样预算与工具权限。 |
-| 第 2 章导言 | 缺少外部验证器的多轮自然语言互评与角色分化难以带来稳定的准确率提升。 | 在各智能体接收相同输入或分别接收部分输入的场景中，协作如何影响准确率？在多步任务中，协作又如何影响执行结果？ |
-| 第 3 章导言 | 按序发言配合中心节点统一提炼摘要可先行传递关键证据并过滤局部干扰。 | 当证据分散在多个节点时，智能体之间的发言顺序与信息汇总方式如何影响证据传递和通信开销？ |
+| 第 1.4 节基线对比原则 | 为比较长输入任务下的协作收益，先定义上下文隔离。 | 同质智能体的多轮辩论应与独立采样投票比较。在输入相同的条件下，保持初始采样次数与投票规则一致，比较交互前后的准确率，即可评估后续讨论带来的增益。 |
+| 第 2 章导言（禁超前宣判与禁目录预告） | 缺少外部验证器的多轮自然语言互评与角色分化难以带来稳定的准确率提升。（或用 400 字写“首先，针对……本章依次考察……其次……最后……”） | 在相同的总词元与工具调用预算下，多智能体协作对不同任务的影响可能截然不同。Kim 等 [16] 发现，将单智能体改为由中心节点协调的多智能体系统后，九款模型在财报检索任务上的平均成功率由 34.9% 提高至 63.1%，在物品合成规划任务上则由 56.8% 降至 28.2%。两项任务对信息交接的要求不同……判断协作能否带来额外收益，需要结合任务的可拆分程度、节点间的信息依赖和单智能体自身的能力。 |
+| 第 3 章导言 | 按序发言配合中心节点统一提炼摘要可先行传递关键证据并过滤局部干扰。（或逐条复述 3.1–3.3 小节标题） | 多个智能体分头核查财务指标时，汇总节点需要获得指标数值及其对应的企业、报告期和数据出处。仅传递数值可能导致汇总节点误将不同报告期的数据相加，转发整份报表又会使其重复处理大量无关材料。通信机制需要根据下游任务确定消息内容、传递顺序和接收节点…… |
 
-导言可以界定要比较的场景与问题层次。哪种机制有效及其原因由相应章节的证据说明（`structure.md` §2.4）。
+导言保持紧凑（1–2 短段），用具体任务矛盾或前文/绪论总览表已引述的实证反差引出本章待解决的问题与判断依据，既不提前宣判本章尚未论证的总体结论，也不作目录式小节预告（`structure.md` §2.4）。
 
 ## 43. 术语首现与跨节举证
 
 **反例（需修）**。第 1.4 节在基线原则中引入“上下文隔离”，第 2.3 节先放示意图，再解释为什么需要分开处理输入。即使摘要已解释该词，正文仍缺少引入过程。
 
-**正例**。第 1.4 节只保留 §42 的比较原则。第 2.3 节从单窗口注意力稀释与静态检索盲区引出问题，按“动机 → 作用 → 术语”展开。正文完成术语定义并引用示意图后再排图。
+**正例**。第 1.4 节只保留 §42 的比较原则。第 2.3 节从单窗口注意力稀释与静态检索盲区引出问题，单次完成概念界定并引用示意图后再排图（括号内仅放英文原名，不重复“，即……”）。
 
-> 长文档与多个工具返回的材料集中在同一窗口时，模型对关键证据的注意力可能被无关内容稀释。若检索范围在任务开始前就已固定，后续步骤需要的新证据还可能落在检索范围之外。为减少无关材料的干扰，各智能体可以在各自的窗口中按需检索，只向其他节点传递相关证据。这里的**上下文隔离**（Context Isolation，即不同智能体分别维护各自的输入上下文）限制了每个窗口接收的信息范围。图 2.3 展示了各节点如何检索并传递证据。
+> 长文档与多个工具返回的材料集中在同一窗口时，模型对关键证据的注意力可能被无关内容稀释。若检索范围在任务开始前就已固定，后续步骤需要的新证据还可能落在检索范围之外。在多智能体系统中，各节点可以在独立的短窗口内处理各自分得的材料，仅向后续节点传递与任务相关的证据。这种做法称为上下文隔离（Context Isolation）。图 2.3 展示了各节点如何检索并传递证据。
 >
 > 图 2.3　多智能体在独立窗口中的检索与跨节点证据传递
 
 **反例（需修）**。第 2.4 节用第 3.2 节才定义的 AgentDropout 与 AgentPrune 的拓扑裁剪对比数据论证单模型能力与协作收益的关系。
 
 **正例**。第 2.4 节改用前文已介绍的同质多轮辩论与角色分化实验，例如“在已比较的同质多轮辩论与角色分化实验中，单模型成功率较高时，协作带来的额外收益有何变化？”随后引用可比结果，证据支持时再归纳饱和趋势。AgentDropout 与 AgentPrune 的对比数据随方法定义留在第 3.2 节（`language.md` §3.4，`structure.md` §4）。
+
+## 44. 控制单句信息负荷、拆解句中长括注并合并同向子机理
+
+Original (single abstract sentence packing 5 dimensions, plus body sentence stuffing multi-clause calibration steps and double glosses into parentheses):
+
+> 摘要：针对通信机制设计，当分散于各节点的局部材料信噪比差异显著且需围绕主干信息补充线索时，按序发言配合中心节点统一提炼摘要可抑制局部信息缺失引发的片面推测，较同框架下各节点同时发言显著提高准确率并大幅减少词元消耗。
+> 正文：在此基础上，为按统一标准归类复杂交互中的错误成因，该研究先由人类专家对其中 150 余条轨迹（单轨迹平均逾 1.5 万行）开展定性标注（在三人独立盲标的 15 条校准子集上标注一致性达 $\kappa=0.88$），将观测到的失效归纳为三大类 14 种模式并构建**多智能体失效分类体系**（Multi-Agent System Failure Taxonomy，MAST，即涵盖系统设计缺陷、跨节点协调失配与任务核验失效的实证分类框架），再利用经人工样本校准的大模型自动评估器完成全部 1 642 条轨迹的失效分布统计 [12]。
+
+Revised:
+
+> 摘要：通信机制的设计应充分考虑信息分布与任务状态依赖。当各节点掌握的信息质量差异显著且需围绕核心证据补充线索时，按序发言与集中摘要可提高准确率并降低通信开销。
+> 正文：Cemri 等 [12] 对七款多智能体框架的 1 642 条执行轨迹进行了分析。七款框架在各自评测基准上的任务失败率介于 41% 与 86.7% 之间。由于评测任务不同，这些失败率不宜用于跨框架排名。研究者通过人工标注归纳出三大类共 14 种失效模式，构建了多智能体失效分类体系（Multi-Agent System Failure Taxonomy，MAST）。
+> （表注补充：分类框架由 150 余条轨迹的人工定性标注归纳得出，全量轨迹的失效分布由校准后的大模型评估器统计。）
+
+Rule: one declarative sentence carries one primary proposition (`language.md` §2.7). Never stack ≥4 analytical dimensions (condition + mechanism + intermediate rationale + comparator + outcome) or embed clause-level methodological parentheticals into one sentence (`需修`); promote essential caveats to standalone sentences and move secondary sampling/calibration notes to table notes. In abstracts and conclusions, also consolidate parallel sub-mechanisms (minority conformity, majority interference, role-differentiated round degradation) into one upper-level takeaway (`多轮交互相较于独立采样投票未能稳定提高准确率`) rather than unpacking the same conclusion repeatedly (`language.md` §6.1).
+
+## 45. 术语单次解释原则：删除与正文重复的括注“即……”及同句多重描述
+
+Original (double/triple explanation across adjacent prose and parentheses — `需修`):
+
+> 当同质智能体的初始先验相同，且通信拓扑为包含自身的全连接图时，该交互过程称为**对称多轮辩论**（Symmetric Multi-Agent Debate，即同质智能体在对等连通邻域内开展的多轮辩论）。
+> 相邻节点间仅传递经逐段提炼更新的精简证据摘要，称为**通信单元**（Communication Unit，CU，即工作节点间按序交接的紧凑中间证据载体）。
+> 该研究以任务准确率与加权词元消耗之比刻画单位成本收益，定义了**词元—准确率比**（Token-Accuracy Ratio，TAR，即衡量单位加权词元消耗所获任务准确率的效率指标）：[式 3.1]
+> ……以及由中心节点统一筛选历史记录的**中心节点统一提炼摘要**（Instructor-Curated Summary，记为 C3，即由中心协调节点按步或按轮筛选整理全局相关摘要供后续节点读取的管理方式）。
+
+Revised:
+
+> 当同质智能体的初始先验相同，且通信拓扑为包含自身的全连接图时，该交互过程称为对称多轮辩论（Symmetric Multi-Agent Debate）。
+> 相邻节点间仅传递经逐段提炼更新的精简证据摘要，称为通信单元（Communication Unit，CU）。
+> 该研究以任务准确率与加权词元消耗之比刻画单位成本收益，定义了词元—准确率比（Token-Accuracy Ratio，TAR）：[式 3.1]
+> 采用中心节点统一提炼摘要（Instructor-Curated Summary，C3）时，中心节点按步或按轮筛选相关记录，整理成摘要供后续节点读取。
+
+Rule: every technical concept is explained **once** (`language.md` §3.2a, §3.4). When the preceding clause, main predicate, or adjacent equation already states the condition or definition, delete `，即……` inside parentheses (`需修`) and merge repetitive pre-/post-modifiers so the mechanism is described once in clean prose.
+
+## 46. 章首禁作目录预告、节首首句直答节题与摘要主判据前置
+
+Original (chronological throat-clearing in §1.3 delaying failure analysis to paragraph end, and burying the abstract's applicability thesis behind half a paragraph of debate sub-effects — `需修`):
+
+> 1.3　现有多智能体系统的失效分布与成因
+> 早期大语言模型多智能体研究多在短文本算术或常识问答任务上考察多节点交互：Du 等……提出了多智能体辩论 [8]；Liang 等设计了由正反方辩论节点与评判节点组成的多智能体架构 [9]。同期学界还将多角色对话编排推广至软件开发与通用交互场景，提出了 MetaGPT [10] 与 AutoGen [11]。然而，当评测任务由封闭式短文本问答转向多文件代码开发与多步有状态工具调用时，单纯增加角色数量与对话轮次的局限性随之显现。
+
+Revised:
+
+> 1.3　现有多智能体系统的失效分布与成因
+> 多智能体系统的任务失败往往与职责划分、节点间的信息交接及结果核验有关。随着任务从短文本问答扩展到多文件开发和连续工具调用，前序步骤遗漏的约束可能影响后续多个决策。
+> 早期的多智能体辩论（Multi-Agent Debate，MAD）研究主要考察节点间的互评能否纠正推理错误。Du 等 [8] 令多个智能体围绕同一问题反复评议并修正答案，Liang 等 [9] 则引入正反双方和独立评判节点。MetaGPT [10] 和 AutoGen [11] 分别面向软件开发和通用会话任务组织多角色协作。在这些任务中，后续节点往往需要依据上游交付的中间结果继续执行，因而还需判断该结果是否满足原始任务要求。
+
+Rule: the opening sentence of a thematic section must directly address the core object and relation named in its heading (`structure.md` §2.4, `language.md` §5.2), situating historical literature only after establishing the analytical claim. In abstracts, give each major research question or dimension its own paragraph whose first sentence states the governing factor list (`多智能体系统的适用性主要取决于上下文规模、数据访问权限、独立子任务推理时延、步骤间状态依赖及单模型能力。`, `structure.md` §2.2).
+
+## 47. 收紧推论跨度与绝对化否定，在总结节区分理论结论、实验观察与工程建议
+
+Original (individual martingale → collective peak leap, empirical instability → universal impossibility, and 120-char bold conclusion header mixing empirical facts with author proposals — `需修`):
+
+> 4.1 节：在单窗口足以容纳输入、各节点共享同一输入且缺少外部验证器的封闭式推理任务中，多轮交互既受后验信念鞅性质与多数同化效应制约而难以使 $q_{M,m}$ 稳定高于多次独立采样投票成功率 $q_{S,m}$，又因跨轮重复读取消息或离线训练拓扑而使 $C_M > C_S$，正向期望净收益条件无法成立。
+> 5.1 节：第二，**在通信与状态管理机制层面，按序发言配合中心节点统一提炼摘要可抑制局部信息缺失引发的片面推测，分阶段节点与有向边裁剪可按比例削减多轮通信开销，确定性外部真值核验配合读写隔离、带版本控制的共享黑板则可阻断错误中间结果扩散并防止异步状态回退**。……引入单元测试沙箱或约束求解器执行确定性外部真值核验可拦截错误中间结果，配合读写隔离、按底层数据源版本号拒收过期写入的共享黑板，能够保障跨节点状态单调一致。
+
+Revised:
+
+> 4.1 节（收紧推论范围）：在各节点共享同一输入且缺少外部验证器的推理任务中，多轮交互相较于独立采样投票难以稳定提高交付成功率 $q_{M,m}$，同时跨轮消息读取与拓扑训练还会抬高运行成本 $C_M$；除非特定任务上的微小准确率增益在高单次交付价值 $V$ 下足以抵偿新增成本，否则难以满足式（4.1）的正向期望净收益条件。
+> 5.1　主要结论
+> **（1）多智能体协作的适用条件**
+> ……对于可通过投票确定答案的推理任务，若各节点接收相同输入且缺少外部验证器，宜优先采用独立采样投票。在同质智能体的对称辩论模型中，单个智能体对正确答案的后验概率序列构成鞅，其期望不随讨论轮次变化 [13]。在图 2.1 所示的实验中，两款模型在七项基准上的平均投票准确率均在讨论前达到最高。引入角色分工或多智能体强化学习后，多轮讨论在数学推理任务上也未表现出稳定优势 [13, 14]。
+> **（2）智能体间的通信与状态管理**
+> ……对于多步有状态任务，本文提出将候选结果与已核验的状态分开存储。外部验证器检查候选结果是否满足任务约束，共享黑板依据数据源版本号拒收过期写入。本文将上述条件归纳为架构选型决策树（图 4.1）。
+
+Rule: (1) do not deduce collective majority-vote extrema directly from a single-agent marginal expectation theorem, and do not escalate empirical instability (`未能稳定提高`) into universal mathematical impossibility (`无法成立`, `language.md` §4.1); (2) conventional structural headings (`5.1 主要结论`, `5.2 研究局限与展望`) are valid (`language.md` §7), short bold sub-labels replace 100-character compound bold topic sentences (`language.md` §2.7), and conclusion sections explicitly separate model-bound theoretical properties, benchmark-scoped empirical observations, and author-marked engineering proposals or recommendations (`宜优先采用……`、`本文提出……`, `language.md` §4.4, `structure.md` §2.9).
