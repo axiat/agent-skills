@@ -463,7 +463,7 @@ Revised (adapted slide example, governed by the slide hierarchy in `language.md`
 > P4 主标题：研究问题二：多智能体通信方式设计
 > P4 副标题：关于按序发言、中心摘要提炼、交流拓扑成本核算、外部工具核验的讨论
 > P1 问题二：多智能体应如何通信以提高准确率并控制通信开销？
-> P4 要点：采用按序发言配合中心节点统一提炼摘要……且需 40 道校准样本学习拓扑
+> P4 要点：令各节点按序发言并由中心节点统一提炼摘要……且需 40 道校准样本学习拓扑
 > P3 要点：在长文档问答上仍显著优于单智能体（F1 得分 7.23 对比 24.38）。
 > P4 图内标签（改 .tex 后重新截图）：带版本控制的共享黑板；校验版本不回退
 
@@ -630,7 +630,7 @@ Revised:
 > 正文：Cemri 等 [12] 对七款多智能体框架的 1 642 条执行轨迹进行了分析。七款框架在各自评测基准上的任务失败率介于 41% 与 86.7% 之间。由于评测任务不同，这些失败率不宜用于跨框架排名。研究者通过人工标注归纳出三大类共 14 种失效模式，构建了多智能体失效分类体系（Multi-Agent System Failure Taxonomy，MAST）。
 > （表注补充：分类框架由 150 余条轨迹的人工定性标注归纳得出，全量轨迹的失效分布由校准后的大模型评估器统计。）
 
-Rule: one declarative sentence carries one primary proposition (`language.md` §2.7). Never stack ≥4 analytical dimensions (condition + mechanism + intermediate rationale + comparator + outcome) or embed clause-level methodological parentheticals into one sentence (`需修`); promote essential caveats to standalone sentences and move secondary sampling/calibration notes to table notes. In abstracts and conclusions, also consolidate parallel sub-mechanisms (minority conformity, majority interference, role-differentiated round degradation) into one upper-level takeaway (`多轮交互相较于独立采样投票未能稳定提高准确率`) rather than unpacking the same conclusion repeatedly (`language.md` §6.1).
+Rule: one declarative sentence carries one primary proposition (`language.md` §2.7). Never stack ≥4 analytical dimensions (condition + mechanism + intermediate rationale + comparator + outcome) or embed narrative/methodological multi-clause parentheticals into one sentence (`需修`); promote essential caveats to standalone sentences and move secondary sampling/calibration notes to table notes. In abstracts and conclusions, also consolidate parallel sub-mechanisms (minority conformity, majority interference, role-differentiated round degradation) into one upper-level takeaway (`多轮交互相较于独立采样投票未能稳定提高准确率`) rather than unpacking the same conclusion repeatedly (`language.md` §6.1).
 
 ## 45. 术语单次解释原则：删除与正文重复的括注“即……”及同句多重描述
 
@@ -681,4 +681,4 @@ Revised:
 > **（2）智能体间的通信与状态管理**
 > ……对于多步有状态任务，本文提出将候选结果与已核验的状态分开存储。外部验证器检查候选结果是否满足任务约束，共享黑板依据数据源版本号拒收过期写入。本文将上述条件归纳为架构选型决策树（图 4.1）。
 
-Rule: (1) do not deduce collective majority-vote extrema directly from a single-agent marginal expectation theorem, and do not escalate empirical instability (`未能稳定提高`) into universal mathematical impossibility (`无法成立`, `language.md` §4.1); (2) conventional structural headings (`5.1 主要结论`, `5.2 研究局限与展望`) are valid (`language.md` §7), short bold sub-labels replace 100-character compound bold topic sentences (`language.md` §2.7), and conclusion sections explicitly separate model-bound theoretical properties, benchmark-scoped empirical observations, and author-marked engineering proposals or recommendations (`宜优先采用……`、`本文提出……`, `language.md` §4.4, `structure.md` §2.9).
+Rule: (1) do not deduce collective majority-vote extrema directly from a single-agent marginal expectation theorem, and do not escalate empirical instability (`未能稳定提高`) into universal mathematical impossibility (`无法成立`, `language.md` §4.1); (2) conventional structural headings (`5.1 主要结论`, `5.2 研究局限与展望`) are valid (`language.md` §7), short numbered subheadings (`**（1）……**`) with focused 2–4 sentence paragraphs replace throat-clearing `本文归纳出以下主要结论` lead-ins and 80–120 character compound multi-mechanism `第一，……` topic sentences (`language.md` §2.7, `structure.md` §2.9), and conclusion sections explicitly separate model-bound theoretical properties, benchmark-scoped empirical observations, and author-marked engineering proposals or recommendations (`宜优先采用……`、`本文提出……`, `language.md` §4.4, `structure.md` §2.9).

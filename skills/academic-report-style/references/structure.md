@@ -28,7 +28,7 @@ Organize the main body around shared dimensions such as task formulation, role a
 budget, evaluation, and applicability. Per-paper summaries supply evidence for those dimensions; they do not constitute the whole report.
 
 Every comparison needs comparable conditions. Where papers differ in task or budget, explain the limitation of direct numerical
-comparison and compare mechanisms instead.
+comparison and compare mechanisms instead. When source papers evaluate multi-component or multi-agent methods only against weak baselines (such as single-pass generation or unpruned full-mesh communication), re-anchor the comparison against a budget-aligned strong baseline (such as multi-sample independent voting or asynchronous concurrent tool calls) and compute the resulting cost-gain trade-off from published token and score figures, marking the derived ratios clearly as the report's secondary calculation (§2.7, `language.md` §4.4).
 
 ### 1.3 Technical or project report
 
@@ -98,13 +98,13 @@ Select 3–8 established terms (GB/T 7713.2—2022) that carry genuine academic 
 
 ### 2.4 Introduction, chapter openings, and section leads
 
-**顺读与直入核心要求**。摘要按 §2.2 独立概述全文结论。正文从第 1 章至末章按读者已知信息展开。绪论开篇宜用具体任务场景点出核心权衡并在前两段内简明交代全文要解决的研究问题（勿以泛泛的领域通史拖延核心问题），随后分节展开并在问题节正式界定。问题句只提出待解释的现象或待比较的对象，删去自明修饰，禁止预设后文归纳的答案维度（`language.md` §3.4）。
+**顺读与直入核心要求**。摘要按 §2.2 独立概述全文结论。正文从第 1 章至末章按读者已知信息展开。绪论开篇宜用具体任务场景点出核心权衡并在前两段内简明交代全文要解决的研究问题（勿以泛泛的领域通史拖延核心问题），背景小节仅纳入后文论证实际依赖的执行机制与瓶颈（省去后文不使用的周边技术模块罗列），随后在问题节正式界定核心研究问题。问题句只提出待解释的现象或待比较的对象，删去自明修饰，禁止预设后文归纳的答案维度（`language.md` §3.4）。
 
 | 位置 | 应写内容（正面契约） | 判为 `需修` 的内容 |
 |---|---|---|
 | 绪论文献总览表 | 末列用“研究切入点与本文分析维度”。每行从文献的任务、实验设置或理论假设引出对应章节待分析的问题 | 用“核心机制与本文对比重点”提前列出定理性质、胜负、上限、阈值、费用倍数或未引入的机制。只改列名仍属违规 |
 | 基线对比原则 | 说明比较对象、需要对齐的条件、控制理由和待检验的差异 | 宣布哪种方案胜出，或为后文的具体场景提前定义专门机制 |
-| 各章与各节导言 | 保持紧凑（1–2 短段，通常约 80–180 字）：用具体任务操作矛盾，或前文/绪论总览表已引述文献的实证反差引出本章（节）亟待解决的核心问题与分析依据 | 充当目录预告，以“本章首先……其次……最后……”“本节依次考察……”“在[小节标题]层面，需考察/分析/探讨……”复述下级标题内容；或未经论证直接宣判本章总体结论、提前引入后章才定义的专门机制 |
+| 各章与各节导言 | 保持紧凑（1–2 短段，通常约 80–180 字）：用具体任务操作矛盾，或直接点名已引文献在通俗任务类别（如“财报检索任务”与“物品合成规划任务”，或前章已建立的派生结果表）上的实证反差，由任务差异引出本章（节）待分析的核心因素 | 充当目录预告，以“本章首先……其次……最后……”“本节依次考察……”“在[小节标题]层面，需考察……”“亟待从 A、B、C 等维度明确……”复述下级标题；用“以表 1.2 所列……为例”指向不含该数值的绪论总览表；提前抛出本节后文才界定的英文基准代号（如在章首直接写 `Finance Agent`、`PlanCraft`）、提前引入后节/后章才定义的专门机制与复算数据，或未经论证直接宣判本章总体结论 |
 | 各小节首句 | 首句直接点明本节标题核心对象的关键区别、成因维度或核心张力（如“单智能体调用外部工具与多个智能体协作的关键区别，在于……”“多智能体系统的任务失败往往与……有关”），再展开文献或证据 | 标题已承诺分析具体主题（如失效成因、协议分工），开头却用整段编年式文献回顾（“早期研究……Du 等……Liang 等……同期学界……然而……”）铺垫，直至段末才引出节题核心对象 |
 
 定量推导与机制展开放在对应分析节，保留原始数据、来源及决定性条件。具体改写见 `examples.md` §§40–42、§46。任一违反均为 `需修`。
@@ -143,7 +143,8 @@ and necessary limitations. Do not repeat the results section with stronger adjec
 
 Answer each research question concisely at the **macro synthesis level** (`5.1 主要结论`), introducing no new evidence or unsupported broad claim:
 
-- **Consolidate sub-mechanisms into upper-level takeaways (`需修`)**: merge parallel sub-phenomena that point to the same conclusion (such as minority conformity, majority interference, and multi-round degradation under role differentiation) into one synthesis statement. Omit proof-internal distributional assumptions (such as Dirichlet prior parameterizations), granular sub-effect decompositions, and domain-specific screening constants (`45%`, whose transferability belongs in `5.2 研究局限与展望`) so the conclusion stays crisp rather than re-telling body chapters. Avoid 80–120 character multi-mechanism bold topic sentences that the paragraph immediately repeats clause by clause (`language.md` §2.7, §6.1).
+- **Direct subheading structure without meta-lead-ins or monolith blocks (`需修`)**: enter directly under `5.1 主要结论` with short numbered topic subheadings (`**（1）……**`, `**（2）……**`) rather than an empty throat-clearing sentence repeating the heading (`围绕……本文归纳出以下主要结论：`), and divide distinct applicability regimes or mechanism layers into short focused paragraphs (2–4 sentences each) rather than opening with a 70–120 character multi-mechanism `第一，……` summary sentence (bolded or plain) followed by a 300+ character block repeating every clause (`language.md` §1.5, §2.7).
+- **Consolidate sub-mechanisms and omit body-level numerical tables (`需修`)**: merge parallel sub-phenomena that point to the same conclusion (such as minority conformity, majority interference, and multi-round degradation under role differentiation) into one synthesis statement. Omit per-benchmark/per-ablation accuracy and token breakdowns, proof-internal distributional assumptions (such as Dirichlet prior parameterizations), granular sub-effect decompositions, and domain-specific screening constants (`45%`, whose transferability belongs in `5.2 研究局限与展望`) so the conclusion synthesizes governing conditions rather than re-telling body chapters (`language.md` §6.1).
 - **Separate theoretical results, empirical observations, and author engineering proposals (`需修`)**: keep each statement's epistemic basis explicit (`language.md` §4.4)—bind theoretical properties to their model assumptions (`在同质智能体的对称辩论模型中，……构成鞅 [13]`), bind empirical trends to tested benchmarks (`在图 2.1 所示的实验中……` / `在数学推理任务上也未表现出稳定优势 [13, 14]`), and mark the report's own architectural rules, decision trees, or operational advice explicitly as proposals or recommendations (`宜优先采用……`、`本文提出……`、`本文将上述条件归纳为……`).
 
 Future work is included only when it follows from a specific unresolved issue (such as specifying a concrete controlled experiment in the closing paragraph of `5.2`) or is required by the assignment.
