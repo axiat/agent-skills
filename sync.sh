@@ -46,7 +46,7 @@ scrub() { # scrub <file> <sed-extended-script>
   local f="$1" script="$2" tmp
   [ -f "$f" ] || return 0
   tmp="$(mktemp)"
-  sed -E "$script" "$f" > "$tmp" && mv "$tmp" "$f"
+  sed -E "$script" "$f" > "$tmp" && chmod 0644 "$tmp" && mv "$tmp" "$f"
 }
 
 drop_md_sections() { # drop_md_sections <file> <heading-regex>
@@ -60,7 +60,7 @@ drop_md_sections() { # drop_md_sections <file> <heading-regex>
     end = NR
     while (end > 0 && lines[end] ~ /^[[:space:]]*$/) end--
     for (i = 1; i <= end; i++) print lines[i]
-  }' > "$tmp" && mv "$tmp" "$f"
+  }' > "$tmp" && chmod 0644 "$tmp" && mv "$tmp" "$f"
 }
 
 # 3a. Shared memory: strip machine/campus/cluster/personal sections and scrub remaining refs.
@@ -71,6 +71,7 @@ scrub "$MEM" 's|Reference sample: [^ ]* 组会 PPT \(`~/ppt-templates/references
 scrub "$MEM" 's|（[^）]*、冻结VLA）与 `~/Qbsidian|（组会样例两份）与 `~/Qbsidian|'
 scrub "$MEM" 's|未报销_2026-08-26_[^`]+_铁路电子客票_[0-9.]+元\.pdf|未报销_2026-08-26_<姓名>_G000_出发站-到达站_铁路电子客票_100.00元.pdf|; s|…_[0-9.]+元_出差审批表\.pdf|…_100.00元_出差审批表.pdf|'
 scrub "$MEM" 's|date \+ [^ +]+ \+ matter|date + <姓名> + matter|; s|2026-09-02_[^_]+_助教申请表_v02\.docx|2026-09-02_<姓名>_助教申请表_v02.docx|'
+scrub "$MEM" 's#^[A-Z][a-z]+ prefers #Prefer #; s#unless [A-Z][a-z]+ explicitly asks#unless the user explicitly asks#g; s#when [A-Z][a-z]+ explicitly (requests|asks)#when the user explicitly \1#g'
 
 scrub "$DST/memory/CLAUDE.md" "s|${HOME}/|~/|g"
 scrub "$DST/memory/claude-auto/MEMORY.md" '/(agent-skills-backup-repo|proxy)\.md/d; /proxy/d'
@@ -81,6 +82,7 @@ scrub "$DST/skills/vibe-research-workflow/references/tool-selection.md" \
 
 scrub "$DST/skills/academic-report-style/SKILL.md" "s|${HOME}/|~/|g"
 scrub "$DST/skills/academic-report-style/references/language.md" "s|${HOME}/|~/|g"
+scrub "$DST/skills/academic-report-style/references/review.md" "s|${HOME}/|~/|g"
 
 scrub "$DST/skills/ppt-master/workflows/expert-presentation.md" "s|${HOME}/|~/|g"
 
@@ -113,5 +115,83 @@ FORUM_SPEC="$DST/ppt-templates/buaa_forum_share/design_spec.md"
 scrub "$FORUM_SPEC" "s|${HOME}/|~/|g"
 scrub "$FORUM_SPEC" \
   's|2025-10-17_[^_]+_DSRL\.pptx|2025-10-17_<同学>_DSRL.pptx|g; s|；[^；。"]{2,4}DSRL|；同学 DSRL|g; s|；[^；。"]{2,4} 2025-10-17 DSRL|；同学 2025-10-17 DSRL|g; s|冻结VLA_RL控制面_[^."`]+\.pptx|冻结VLA_RL控制面_示例终稿.pptx|g; s|2026-07-11 博士论坛.{0,12}汇报《[^》]+》|2026-07-11 博士论坛同学汇报|'
+
+# 4. Build self-contained Gemini skill ZIP and mirror to ~/Downloads
+python3 - "$DST" "$HOME" <<'PY'
+import hashlib, os, pathlib, re, sys, tempfile, zipfile
+dst, home = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
+mem = (dst / "memory/AI_SHARED_MEMORY.md").read_text(encoding="utf-8")
+m = re.search(r"(?ms)^## Minimal, Bounded, Dense Outputs\n.*?(?=^## |\Z)", mem)
+assert m, "Missing 'Minimal, Bounded, Dense Outputs' section in scrubbed AI_SHARED_MEMORY.md"
+sec = m.group(0).rstrip()
+a1 = "Reference sample: a BUAA 组会 PPT template (`~/ppt-templates/references/buaa_forum_share/`) — bold blue lead-ins"
+a2 = "`~/.agents/skills/academic-report-style/references/language.md`"
+assert sec.count(a1) == 1 and sec.count(a2) == 1, "Unexpected anchors in shared writing style section"
+shared = (
+    "# Shared writing style\n\n"
+    "Personal register, density, banned stock phrasing, and formal declarative prose rules, "
+    "copied from the author's cross-agent shared-memory file so this skill is self-contained. "
+    "Sections: `Minimal, Bounded, Dense Outputs` and `Formal declarative register`.\n\n"
+    + sec.replace(a1, "Typical pattern: bold blue lead-ins").replace(a2, "`language.md`") + "\n"
+)
+assert all(k in shared for k in ("Writing style:", "Formal declarative register", "Seven positive rules:"))
+ADAPT = {
+    "SKILL.md": [
+        ("(`language.md`, `structure.md`, `review.md`, `examples.md`)", "(`language.md`, `structure.md`, `review.md`, `examples.md`, `shared-writing-style.md`)", 1),
+        ("1. `~/AI_SHARED_MEMORY.md`", "1. `references/shared-writing-style.md`", 1),
+        ("2. `~/.agents/skills/ppt-master/workflows/expert-presentation.md` §§2–3 (expert-facing slide decks only, non-language scope)",
+         "2. `ppt-master` skill, `workflows/expert-presentation.md` §§2–3 (expert-facing slide decks only, non-language scope; consult only when that skill is installed)", 1),
+    ],
+    "references/language.md": [
+        ("`~/AI_SHARED_MEMORY.md`; this file turns it into an operational checklist for reports.",
+         "`shared-writing-style.md` in this directory; this file turns it into an operational checklist for reports.", 1),
+        ("permitted by `AI_SHARED_MEMORY.md`;", "permitted by `shared-writing-style.md`;", 1),
+    ],
+    "references/review.md": [("`~/AI_SHARED_MEMORY.md`", "`shared-writing-style.md`", 2)],
+    "references/examples.md": [(" The full deck pair is in `~/ppt-templates/references/report_to_short_talk/对照示例/`.", "", 1)],
+    "references/structure.md": [],
+}
+ars = dst / "skills/academic-report-style"
+entries = [("references/shared-writing-style.md", shared)]
+for rel, rules in ADAPT.items():
+    txt = (ars / rel).read_text(encoding="utf-8")
+    for old, new, n in rules:
+        assert txt.count(old) == n, f"Expected {n} occurrence(s) of {old!r} in {rel}, found {txt.count(old)}"
+        txt = txt.replace(old, new)
+    entries.append((rel, txt))
+entries.sort(key=lambda x: x[0])
+for rel, body in entries:
+    low = body.lower()
+    for bad in (str(home).lower(), "/users/", "ai_shared_memory.md", home.name.lower()):
+        assert bad not in low, f"Leak {bad!r} found in ZIP entry {rel}"
+def write_atomic(target: pathlib.Path, writer) -> None:
+    target.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(prefix=".ars-", suffix=".zip", dir=target.parent)
+    os.close(fd)
+    try:
+        writer(pathlib.Path(tmp))
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, target)
+    finally:
+        if os.path.exists(tmp): os.unlink(tmp)
+def build_zip(p: pathlib.Path) -> None:
+    with zipfile.ZipFile(p, "w", compression=zipfile.ZIP_DEFLATED) as zf:
+        for rel, body in entries:
+            zi = zipfile.ZipInfo(rel, date_time=(2026, 1, 1, 0, 0, 0))
+            zi.compress_type, zi.external_attr = zipfile.ZIP_DEFLATED, 0o100644 << 16
+            zf.writestr(zi, body.encode("utf-8"))
+repo_zip = dst / "gemini/academic-report-style.zip"
+write_atomic(repo_zip, build_zip)
+targets = [repo_zip]
+if (home / "Downloads").is_dir():
+    dl_zip = home / "Downloads/academic-report-style.zip"
+    write_atomic(dl_zip, lambda p: p.write_bytes(repo_zip.read_bytes()))
+    targets.append(dl_zip)
+hashes = []
+for zpath in targets:
+    with zipfile.ZipFile(zpath) as zf: assert zf.testzip() is None, f"CRC check failed for {zpath}"
+    hashes.append(hashlib.sha256(zpath.read_bytes()).hexdigest())
+assert len(set(hashes)) == 1, f"ZIP SHA-256 mismatch: {hashes}"
+PY
 
 echo "Synced + scrubbed. Run 'git status' to review before committing."

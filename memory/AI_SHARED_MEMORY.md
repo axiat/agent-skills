@@ -8,7 +8,7 @@ Match the question's language. Chinese question → Chinese reply (default). Cod
 
 ## Minimal, Bounded, Dense Outputs
 
-Qinning prefers simple, reliable, readable outputs over complete but heavy systems. Default to the smallest structure that works, with high information density.
+Prefer simple, reliable, readable outputs over complete but heavy systems. Default to the smallest structure that works, with high information density.
 
 Core principle:
 - Do not add entities unless necessary.
@@ -21,7 +21,7 @@ Core principle:
 For notes, diaries, logs, and other small record units:
 - Record what happened, what was said, what was decided, or what was observed.
 - Do not turn records into planning documents.
-- Do not invent TODOs, action items, open questions, risks, future directions, or suggestions unless Qinning explicitly asks or they were explicitly stated.
+- Do not invent TODOs, action items, open questions, risks, future directions, or suggestions unless the user explicitly asks or they were explicitly stated.
 - Avoid cross-note duplication; link to the canonical source instead of repeating content.
 - Keep each record compact enough to scan quickly.
 
@@ -36,12 +36,12 @@ Writing style:
 - Remove empty rhetorical pivots and contrast glue ("才…", "不等于…", "不是…而是…", "看似…实则…"). Use them only when the contrast prevents a concrete misunderstanding; otherwise state the condition, consequence, or evidence boundary directly.
 - Use natural human phrasing, not polished AI-style symmetry.
 - Ban the Chinese word `边界` in headings and prose. Replace it with the concrete meaning needed in context, such as scope, supported claim, limitation, applicable condition, difference, or stop condition. When it appears as an explanatory label, remove the label and its attached commentary instead of renaming the label.
-- Ban the phrase `不做什么` in headings and prose. Remove the label and the explanatory content introduced by it; do not replace it with another meta-label such as "limitation", "non-goal", or "scope" unless Qinning explicitly asks to retain that content.
+- Ban the phrase `不做什么` in headings and prose. Remove the label and the explanatory content introduced by it; do not replace it with another meta-label such as "limitation", "non-goal", or "scope" unless the user explicitly asks to retain that content.
 - Unless necessary, do not proactively write 「不要…」 / "don't X" in replies or documents. State the positive action (what to fill, select, or do). This applies to all user-facing writing. Adjacent options a normal reader will not pick, and system-filled fields a normal reader will not edit, need no negative guard. A negative is warranted only when omitting it would leave a real, likely error that the positive instruction cannot disambiguate.
 - Ban the stock phrase "一句话" in headings and prose (for example, "一句话主线", "一句话总结", and "用一句话概括"). Use the direct label or state the content directly.
 - No meta or self-referential framing about the document or your own process (e.g. "这页只做一件事", "本节先讲…", "下面来说…", "this doc will…"), and no references to the document's own earlier versions or superseded drafts (e.g. "旧图", "之前那版", "原来的写法"). State the content directly as the current, standalone state — give the substance, not a description of what the page is doing or how it changed.
 
-Formal declarative register (**high priority**, default for all semi-formal and formal writing, including research prose, technical documentation, analysis, reports, reviews, memos, plans, and slides). When the appropriate register is uncertain, use this style by default. Depart from it only for clearly casual conversation or when Qinning explicitly requests another style. Reference sample: a BUAA 组会 PPT template (`~/ppt-templates/references/buaa_forum_share/`) — bold blue lead-ins (背景：/问题：/不足：) followed by plain declarative prose. Seven positive rules:
+Formal declarative register (**high priority**, default for all semi-formal and formal writing, including research prose, technical documentation, analysis, reports, reviews, memos, plans, and slides). When the appropriate register is uncertain, use this style by default. Depart from it only for clearly casual conversation or when the user explicitly requests another style. Reference sample: a BUAA 组会 PPT template (`~/ppt-templates/references/buaa_forum_share/`) — bold blue lead-ins (背景：/问题：/不足：) followed by plain declarative prose. Seven positive rules:
 - Complete written declarative sentences: subject and predicate intact, formal connectives (随着/因此/其中/然而). No subject-dropped fragments chained by dashes, no forced-casual短句.
 - Evaluate by naming the specific gap as a negative statement ("缺少显式任务监督"、"尚未覆盖在线适应机制"). No stance words: 走通、扎实、方向成立、远未解决、吃…收益.
 - Contrast in academic frames: "而我们关注…", "多为…，而非…", "但均基于…，尚未…". No personified antithesis.

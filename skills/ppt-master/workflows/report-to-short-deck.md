@@ -6,7 +6,7 @@ description: Condense the user's own long written report or paper into a few pag
 
 Use when the user already has a long written report or paper of their own (LaTeX, Word, or PDF) and needs their part of a deck that shares a group or course master: typically 3–6 pages and 2–5 minutes, for example one member's section of a group talk. The written report holds the full argument; the slides answer the report's research questions at listening speed. A talk about other authors' papers stays on the main pipeline; polishing an existing deck page by page without restructuring is `beautify`.
 
-Worked case (old and final deck, page-by-page comparison and the causes of the old draft): [`~/ppt-templates/references/report_to_short_talk/对照示例/README.md`](~/ppt-templates/references/report_to_short_talk/对照示例/README.md).
+Worked case (old and final deck, page-by-page comparison and the causes of the old draft): `~/ppt-templates/references/report_to_short_talk/对照示例/README.md`.
 
 ## 1. Task frame
 
@@ -42,7 +42,7 @@ Follow academic-report-style `language.md` §7 (title hierarchy). In this deck s
 - The overview page asks its questions with dimensions the audience understands on entry (发言时序、交流拓扑、上下文管理方式、结果核验机制). Method names and findings presented on later pages stay out of the question (`language.md` §3.4).
 - Expand every compressed label taken from the report, including labels inside its figures (`language.md` §3.1). That the user wrote the report does not make its labels established terms.
 - A cross-discipline standard term the page's conclusion depends on keeps its name with an inline definition at first canvas use (`language.md` §3.2a).
-- Scores of different systems are compared statically (“F1 得分 7.23 对比 24.38”), not with change verbs; switching one setting inside the same pipeline may take a change verb with the baseline named (“较同轮同时发言将准确率由 46.2% 提升至 58.8%”) (`language.md` §2.5).
+- Scores of different systems are compared statically (“F1 得分 7.23 对比 24.38”), not with change verbs; switching one setting inside the same pipeline may take a change verb with the baseline named (“较同框架同时发言将准确率由 46.2% 提升至 58.8%”) (`language.md` §2.5).
 - Emphasis: one or two decisive phrases per bullet in the deck's accent color (red bold in BUAA decks), as in `language.md` §7.
 
 ## 5. Figures
